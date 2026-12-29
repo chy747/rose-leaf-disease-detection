@@ -147,4 +147,6 @@ python3 -B scripts/build_release.py --skip-compile --skip-acceptance --skip-pred
 | Linux / WSL x64 | `artifacts/release/packages/rose-release-1.0.0-linux-x64.tar.gz` | tar.gz；含 `bin/linux/rose_engine` 与全部 Release 证据 |
 | 校验清单 | `artifacts/release/packages/PACKAGES.json` | 两个压缩包的字节数、SHA-256 与包内文件清单 |
 
+GitHub Release：<https://github.com/chy747/rose-leaf-disease-detection/releases/tag/v1.0.0-course>（已上传上述两个压缩包作为 Release 资产）。
+
 解压后可在包根目录执行 `sha256sum -c SHA256SUMS.txt`（Windows PowerShell 可用 `Get-FileHash` 逐项比对）复核包内文件完整性。

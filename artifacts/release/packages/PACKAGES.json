@@ -1,7 +1,7 @@
 {
   "schema": "rose_detect.release_packages.v1",
-  "generated_at": "2026-12-30T03:18:12+0800",
-  "base_commit": "ef6074aaed28c358548432c1ef8306bd96df15c0",
+  "generated_at": "2026-12-30T03:21:32+0800",
+  "base_commit": "76a45e6dd4799190af15fe441dc2fd98518d540d",
   "contents": [
     "acceptance/acceptance_report.json",
     "acceptance/c11_test_ae.json",
@@ -33,16 +33,16 @@
       "name": "rose-release-1.0.0-win-x64.zip",
       "platform": "windows-x64",
       "format": "zip",
-      "bytes": 3298215,
-      "sha256": "27b9370bc78f4f19d5181b6b6e5e594c5380b85f31e90c6482106aa83d7d92b1",
+      "bytes": 3298311,
+      "sha256": "18c85a8ed3701fb3cb1d6aaef9d238fc49d3d0358b84ea346d768fcd5aaa95e7",
       "path": "artifacts/release/packages/rose-release-1.0.0-win-x64.zip"
     },
     {
       "name": "rose-release-1.0.0-linux-x64.tar.gz",
       "platform": "linux-x64",
       "format": "tar.gz",
-      "bytes": 3291572,
-      "sha256": "9f8df400940561aec449610fabf4b6120294800fcfe8b5d8874f31486f5b268a",
+      "bytes": 3291667,
+      "sha256": "5950fca5f5c7a6b79aee007ba74180ed136302a0817d389b36027670d07d872a",
       "path": "artifacts/release/packages/rose-release-1.0.0-linux-x64.tar.gz"
     }
   ],

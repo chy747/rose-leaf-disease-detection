@@ -1,6 +1,6 @@
 {
   "schema": "rose_detect.course_acceptance.v1",
-  "timestamp": "2026-12-30T03:19:14+08:00",
+  "timestamp": "2026-12-30T03:23:36+08:00",
   "repo_root": "C:\\Users\\13998\\OneDrive\\Desktop\\123",
   "artifacts": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts",
   "passed": true,
@@ -292,7 +292,7 @@
       "id": "T01_dashboard_log_match",
       "requirement": "技术仪表盘：dashboard.html 与 build_report.log 的 bytes/sha256 一致",
       "passed": true,
-      "detail": "dashboard bytes=11514158, sha256=c7ec4443402a99bf8c3170eb3092a3864b29a443ce2ce01367a21a2bc1b90571，与 build_report.log 完全一致",
+      "detail": "dashboard bytes=11514879, sha256=e861908b9e0cd981c06f1f69fb2c0aebaa3d54414c036f3e418b02beb2d19f24，与 build_report.log 完全一致",
       "evidence": [
         "artifacts/report/dashboard.html",
         "artifacts/logs/build_report.log"
@@ -366,7 +366,7 @@
       "id": "M06_markdown_links",
       "requirement": "交付文档：README + docs/*.md 本地 Markdown 链接无缺失（排除行内代码/代码块）",
       "passed": true,
-      "detail": "检查 18 个 Markdown 文件、498 个本地链接，全部存在",
+      "detail": "检查 18 个 Markdown 文件、500 个本地链接，全部存在",
       "evidence": [
         "README.md",
         "docs/COURSE_DESIGN_REPORT.md",

@@ -1,11 +1,11 @@
-=== TIMESTAMP 2026-12-30T03:18:30+08:00 ===
+=== TIMESTAMP 2026-12-30T03:22:31+08:00 ===
 === package files ===
 total 6444
-drwxrwxrwx 1 chy chy    4096 Dec 30 03:18 .
-drwxrwxrwx 1 chy chy    4096 Dec 30 03:18 ..
--rwxrwxrwx 1 chy chy    1933 Dec 30 03:18 PACKAGES.json
--rwxrwxrwx 1 chy chy 3291572 Dec 30 03:18 rose-release-1.0.0-linux-x64.tar.gz
--rwxrwxrwx 1 chy chy 3298215 Dec 30 03:18 rose-release-1.0.0-win-x64.zip
+drwxrwxrwx 1 chy chy    4096 Dec 30 03:21 .
+drwxrwxrwx 1 chy chy    4096 Dec 30 03:21 ..
+-rwxrwxrwx 1 chy chy    1933 Dec 30 03:21 PACKAGES.json
+-rwxrwxrwx 1 chy chy 3291667 Dec 30 03:21 rose-release-1.0.0-linux-x64.tar.gz
+-rwxrwxrwx 1 chy chy 3298311 Dec 30 03:21 rose-release-1.0.0-win-x64.zip
 === extract zip ===
 unzip exit=0
 win sha256sum -c exit=0
@@ -28,8 +28,11 @@ linux test-ds exit=0
 win version exit=0
 win test-ds {'total': 34, 'passed': 34, 'failed': 0}
 win test-ds exit=0
+=== README contains GitHub Release URL ===
+/mnt/c/Users/13998/AppData/Local/Temp/rose_pkg_verify/win/README.md:150:GitHub Release：<https://github.com/chy747/rose-leaf-disease-detection/releases/tag/v1.0.0-course>（已上传上述两个压缩包作为 Release 资产）。
+/mnt/c/Users/13998/AppData/Local/Temp/rose_pkg_verify/linux/README.md:150:GitHub Release：<https://github.com/chy747/rose-leaf-disease-detection/releases/tag/v1.0.0-course>（已上传上述两个压缩包作为 Release 资产）。
+grep exit=0
 === Windows PowerShell Expand-Archive + native exe run ===
-EXPAND_ARCHIVE_EXIT=
 EXTRACTED_EXE_EXISTS=True
 VERSION_EXIT=0
 VERSION_OUTPUT={"command":"version","ok":true,"version":"1.0.0","protocol":"ROSE_ENGINE_JSON_V1"}

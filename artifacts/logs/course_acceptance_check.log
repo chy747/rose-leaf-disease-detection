@@ -26,7 +26,7 @@
 [PASS] C01_console_ui_html — build_html() 长度=38717 字符；7 个关键字全部存在；http://=0, https://=0, <script src=0
 [PASS] C02_screenshots — 6 张截图全部存在且 PNG 魔数正确: 6/6
 [PASS] C03_console_report — 报告存在，6318658 字符；五类中文名全部存在；“叶容量 = 16”存在；http://=0, https://=0, <script src=0
-[PASS] T01_dashboard_log_match — dashboard bytes=11512897, sha256=0039f0973978338b92efa76f49a53f352091ba54b40efdf3760aa217f68f68a9，与 build_report.log 完全一致
+[PASS] T01_dashboard_log_match — dashboard bytes=11514158, sha256=c7ec4443402a99bf8c3170eb3092a3864b29a443ce2ce01367a21a2bc1b90571，与 build_report.log 完全一致
 [PASS] T02_dashboard_content — sections=10, base64 图=33, http://=0, https://=0, <script src=0
 [PASS] T03_spec_integrity — lines=754, bytes=82077, sha256=b648b0acd5524032a4ca346748c8b64ec0d0c381f799a28c4fd20b5b7cb31d37
 [PASS] M01_readme_build_use — README 含“如何编译、如何使用”与 scripts\build.ps1、scripts/build.sh、rose-console.cmd
@@ -34,7 +34,7 @@
 [PASS] M03_optimization_console — 含“可视化操控台”
 [PASS] M04_course_report_files — COURSE_DESIGN_REPORT.md=100967 bytes, COURSE_DESIGN_REPORT.docx=6946179 bytes
 [PASS] M05_engineer_notes — 存在，115678 bytes
-[PASS] M06_markdown_links — 检查 17 个 Markdown 文件、495 个本地链接，全部存在
+[PASS] M06_markdown_links — 检查 18 个 Markdown 文件、498 个本地链接，全部存在
 [PASS] R01_release_binaries — Windows PE32+ 魔数 MZ 正确；Linux ELF 魔数 7f454c46 正确；win=248940 bytes, linux=168832 bytes
 [PASS] R02_release_manifest — schema=rose_detect.release_manifest.v1, built_at=2026-12-30T00:37:08+08:00, engines=['win', 'linux']
 [PASS] RP01_report_scheme_three — 报告含方案三专页；不含方案一/方案二勾选页或专页；仅选本方案的组保留本页不超过 1 次

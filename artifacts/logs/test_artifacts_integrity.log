@@ -1,4 +1,4 @@
-[test_all_artifacts_json_parse] parsed 123 JSON files under artifacts/ in 0.0424s
+[test_all_artifacts_json_parse] parsed 123 JSON files under artifacts/ in 0.0475s
 test_all_artifacts_json_parse (__main__.ArtifactsIntegrityTests.test_all_artifacts_json_parse) ... ok
 test_cli_version_help_and_leaf_size (__main__.ArtifactsIntegrityTests.test_cli_version_help_and_leaf_size) ... ok
 test_dashboard_matches_build_log (__main__.ArtifactsIntegrityTests.test_dashboard_matches_build_log) ... ok
@@ -7,8 +7,8 @@ test_embedded_docs_match_disk (__main__.ArtifactsIntegrityTests.test_embedded_do
 test_evidence_index_hashes (__main__.ArtifactsIntegrityTests.test_evidence_index_hashes) ... ok
 test_optimization_numbers_consistent (__main__.ArtifactsIntegrityTests.test_optimization_numbers_consistent) ... ok
 
+[test_artifacts_integrity] tests=7 failures=0 errors=0 skipped=0 elapsed=0.3889s
 ----------------------------------------------------------------------
-Ran 7 tests in 0.372s
+Ran 7 tests in 0.385s
 
-[test_artifacts_integrity] tests=7 failures=0 errors=0 skipped=0 elapsed=0.3759s
 OK

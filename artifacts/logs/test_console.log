@@ -12,6 +12,6 @@ test_ui_html_static_assets_and_chinese_buttons (__main__.ConsoleStaticTests.test
 test_zip_extraction_safe_and_dataset_import (__main__.ConsoleStaticTests.test_zip_extraction_safe_and_dataset_import) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 14.012s
+Ran 12 tests in 13.928s
 
 OK

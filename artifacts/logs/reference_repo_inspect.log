@@ -1,0 +1,126 @@
+TIMESTAMP=2026-12-30T02:58:17+08:00
+PATH=/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou
+=== git remote ===
+origin	https://github.com/MSZ047/datastructure.git (fetch)
+origin	https://github.com/MSZ047/datastructure.git (push)
+=== git log ===
+c50c25a Merge remote-tracking branch 'origin/main' into feat/chy-trad-viz-docs
+debbf98 feat(chy): add C11 CLI router, 18d trad features, demo bridge, plots, tests, and report assembler
+e6ad826 merge: 合入 main 上 YB 的深度特征与演示样本产物（PR #3）
+00dac60 feat: 按 YB 统一划分重生成全部结果、报告与说明文档
+2d2c6ea Merge pull request #3 from MSZ047/feat/yb-pipeline
+6021f51 feat(deep): extract FP32 ResNet18 512d features, RFEAT001 bin, and demo_samples
+83650da merge: 合并 main 上 YB 的数据集审计与 7:1:2 划分
+1031f35 Merge pull request #2 from MSZ047/feat/yb-pipeline
+ff03541 feat(data): add dataset audit and stratified 7:1:2 split (dhash thresh=0)
+caf570b feat: 迁入玫瑰花叶病虫害检测系统课程设计（C11+Python，方案三）
+=== top-level ===
+total 28
+drwxrwxrwx 1 chy chy 4096 Dec 29 14:33 .
+drwxrwxrwx 1 chy chy 4096 Dec 29 19:30 ..
+drwxrwxrwx 1 chy chy 4096 Dec 29 23:28 .git
+-rwxrwxrwx 1 chy chy  200 Dec 29 14:29 .gitattributes
+drwxrwxrwx 1 chy chy 4096 Dec 29 14:29 .github
+-rwxrwxrwx 1 chy chy  685 Dec 29 14:33 .gitignore
+-rwxrwxrwx 1 chy chy 1365 Dec 29 14:30 CMakeLists.txt
+-rwxrwxrwx 1 chy chy 8520 Dec 29 14:33 README.md
+-rwxrwxrwx 1 chy chy 5841 Dec 29 14:30 README_CHY.md
+drwxrwxrwx 1 chy chy 4096 Dec 29 14:29 artifacts
+drwxrwxrwx 1 chy chy 4096 Dec 29 14:33 build
+drwxrwxrwx 1 chy chy 4096 Dec 29 14:33 build-debug
+-rwxrwxrwx 1 chy chy  538 Dec 29 14:29 build.bat
+-rwxrwxrwx 1 chy chy  486 Dec 29 14:29 build.sh
+drwxrwxrwx 1 chy chy 4096 Dec 29 14:33 configs
+drwxrwxrwx 1 chy chy 4096 Dec 29 14:33 data
+drwxrwxrwx 1 chy chy 4096 Dec 29 14:29 docs
+drwxrwxrwx 1 chy chy 4096 Dec 29 14:33 native
+drwxrwxrwx 1 chy chy 4096 Dec 29 14:33 outputs
+drwxrwxrwx 1 chy chy 4096 Dec 29 13:56 repo-remote
+drwxrwxrwx 1 chy chy 4096 Dec 29 14:33 report
+-rwxrwxrwx 1 chy chy   43 Dec 29 14:30 requirements-core.txt
+-rwxrwxrwx 1 chy chy  206 Dec 29 14:29 requirements-extract.txt
+-rwxrwxrwx 1 chy chy  384 Dec 29 14:33 requirements.txt
+drwxrwxrwx 1 chy chy 4096 Dec 29 14:33 results
+drwxrwxrwx 1 chy chy 4096 Dec 29 14:33 src
+drwxrwxrwx 1 chy chy 4096 Dec 29 14:33 src_c
+drwxrwxrwx 1 chy chy 4096 Dec 29 14:29 src_py
+drwxrwxrwx 1 chy chy 4096 Dec 29 14:29 tests
+=== key module sizes ===
+992 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/.github/workflows/ci.yml
+3806 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/native/build.py
+16832 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/native/rose_core.c
+5656 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/native/rose_core.h
+14516 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/build_report.py
+16938 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/check_acceptance.py
+2106 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/check_dhash.py
+7026 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/demo_single.py
+2921 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/feature_library.py
+16061 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/features.py
+4562 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/hash_table.py
+8769 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/knn.py
+1931 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/label_map.py
+48349 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/make_figures.py
+15509 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/make_synthetic.py
+4249 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/max_heap.py
+2365 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/metrics.py
+16200 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/prepare_data.py
+33885 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/report_content_a.py
+22079 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/report_content_b.py
+28359 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/report_content_c.py
+17058 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/report_helpers.py
+17864 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/rose_core.py
+23545 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/run_experiments.py
+34275 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/run_hjc_plan.py
+12446 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/run_pipeline.py
+1455 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src/scaler.py
+0 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src_py/.gitkeep
+1117 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src_py/__init__.py
+56337 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src_py/assemble_report.py
+26657 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src_py/demo_cli.py
+6083 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src_py/extract_deep.py
+30477 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src_py/extract_trad.py
+7488 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src_py/inspect_raw.py
+5611 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src_py/normalize.py
+102796 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src_py/plots.py
+15884 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/src_py/prepare_split.py
+0 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/tests/.gitkeep
+749149 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/tests/_preview_plots/cm_dual_comparison.png
+906087 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/tests/_preview_plots/fig1_system_architecture.png
+701098 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/tests/_preview_plots/fig2_bench_comparison.png
+443921 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/tests/_preview_plots/fig3_single_predict_demo.png
+685046 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/tests/_preview_plots/figA1_knn_heap_flowchart.png
+558683 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/tests/_preview_plots/figS1_hash_collision.png
+616127 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/tests/_preview_plots/figS2_maxheap_siftdown.png
+16642 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/tests/stub_handlers.c
+58223 /mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/tests/test_integration.py
+=== told technologies ===
+/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/README.md:3:《数据结构》课程设计 · 方案三（创新型）：**预训练 ResNet18 冻结深度特征 + 自编 C11 K 近邻分类器**。  
+/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/README.md:8:数据为 Kaggle Rose Leaf Disease Dataset 的 **Original 原图 2,458 张**（不使用增强集 12,991 张，不使用 Processed 版），采用团队统一划分清单 `artifacts/split_manifest.csv`（YB，dHash 簇分组后分层 7∶1∶2，seed=42）：
+/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/README.md:72:- 只扫描 Original 原图，忽略增强/Processed 目录；逐张校验图像、MD5 精确去重、dHash 近重复检查（`--near-dup 1` 下排除 0 张；全库两两距离最小值 2，共 3 对，详见 `python src/check_dhash.py` → `results/dhash_pairs.txt`）。
+/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/README.md:81:python -X utf8 src/features.py --which deep   # ResNet18 冻结 512 维，约 78 s（CPU）
+/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/README.md:122:| `src/prepare_data.py` / `src/features.py` | 数据清点与统一清单映射；传统 58 维 / ResNet18 512 维特征与缓存 |
+/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/README.md:137:python -X utf8 src/check_dhash.py          # dHash 两两距离统计
+/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/README.md:144:- 深度特征是冻结的 ResNet18 全局平均池化特征，未微调、未做数据增强；单张图对 K 与特征较敏感（例如 S0184：深度 K=1/5 正确、K=3 误判，传统 K=1/5 均误判）。
+/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/README_CHY.md:17:| `src_py/extract_trad.py` | 纯 `NumPy + Pillow` 18 维传统特征提取器（`256×256` 统一缩放、单图与批量共享纯像素函数、`RFEAT001` 读写、训练集 `norm_stats` 零方差保护） |
+/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/README_CHY.md:20:| `tests/test_integration.py` | 全链路集成测试（兼容 `pytest` 与 `unittest`，覆盖 CLI 9 子命令、18 维一致性、改名防泄露、`demo_samples/`、7 张 300 DPI 图、报告严格发布门禁与 D10 审计） |
+/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/README_CHY.md:23:| `docs/report_drafts/CHY_sections.md` | CHY 主责章节（1.1 摘要、2.2.1 传统 18 维特征、4.3 实验对照设计、图 1/2/3 图注、答辩速查） |
+/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/README_CHY.md:42:# 查看 18 维传统特征完整定义表
+/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/README_CHY.md:45:# 批量提取传统 18 维特征（--out-npy 直接对接 YB 的 src_py/normalize.py --raw）
+/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/README_CHY.md:91:2. 当 XDH（`data_io.c`、`hash_table.c`、`seq_list.c`、`benchmark.c`、`confusion_graph.c`）、LWF（`max_heap.c`、`knn.c`、`test_suite.c`）、HJC（`label_map.c`、`confusion_matrix.c`）合入各自模块并添加薄桥接 `src_c/cli_bridge.c` 实现 `src_c/cli_handlers.h` 的 9 个入口后，重新运行 `./build.sh` 或 `build.bat` 即可自动切换为正式生产引擎，无需修改 `src_c/main.c`。
+/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/docs/CONTRACTS_CHY.md:9:- Bytes `16..19`: `uint32 dim` (`18` for traditional, `512` for ResNet18)
+/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/docs/CONTRACTS_CHY.md:13:## 2. Traditional 18-Dim Feature Order (`src_py/extract_trad.py`)
+/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/docs/CONTRACTS_CHY.md:58:    {"rank": 1, "row_idx": 12, "sample_id": "R00012", "label_id": 0, "label_en": "Black Spot", "label_zh": "黑斑病", "dist": 0.512345}
+/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/docs/CONTRACTS_CHY.md:72:  "dim": 512,
+/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/docs/CONTRACTS_CHY.md:100:## 7. HashTable S1 & MaxHeap S2 Trace JSON Schemas (from XDH / LWF)
+/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/docs/CONTRACTS_CHY.md:106:1. `outputs/figures/fig1_system_architecture.png` — 图 1：系统总体架构与跨语言数据流图（离线 Python vs 在线 C11、训练/验证/测试防泄露边界、HashTable & MaxHeap 位置）
+/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/docs/CONTRACTS_CHY.md:112:7. `outputs/figures/cm_dual_comparison.png` — 双 5×5 混淆矩阵热力图（传统 18 维 vs ResNet18 512 维，含行合计与总体准确率，读 `outputs/cm_trad.csv` 与 `outputs/cm_deep.csv`）
+/mnt/c/Users/13998/OneDrive/Desktop/Google shijian zhou/docs/CONTRACTS_CHY.md:116:- `artifacts/features_deep_512.bin` (train-normalized 512-dim ResNet18 features)
+=== own key facts ===
+8:数据为 Kaggle Rose Leaf Disease Dataset 的 **Original 原图 2,458 张**（不使用增强集 12,991 张，不使用 Processed 版），采用团队统一划分清单 `artifacts/split_manifest.csv`（YB，dHash 簇分组后分层 7∶1∶2，seed=42）：
+12:| 样本数 | 1,720 / 245 / 493 | 本组 `data/split.csv` 保留 `S0001…S2458` 稳定编号，按 `rel_path` 映射团队清单 |
+13:| 验证集选参（K∈{1,3,5}） | 深度 K=1：219/245 = 89.39%<br>传统 K=1：213/245 = 86.94% | 并列取较大 K；两种特征最终均选 K=1 |
+14:| 测试集（K=1） | 深度 453/493 = **91.89%**<br>传统 415/493 = **84.18%** | 深度比传统高 7.71 个百分点；逐图预测见 `results/predictions_*_test.csv` |
+15:| 结构对照（深度 K=5，493 查询，3 次中位数） | 邻居顺序 / 预测一致 493/493 | 仅筛选：110.57 → 11.17 ms（约 9.90×）<br>全流程：911.68 → 821.16 ms（约 9.9%） |
+17:| 哈希表 vs 顺序扫描（2,458 次查找） | ASL 1.3303 vs 1,229.5 | 中位数 2.544 ms vs 143.452 ms（约 56.4×） |
+73:- `--split-manifest artifacts/split_manifest.csv` 来自 `main` 上 YB 的 PR #2（清单 sha256 `18c6b55c…`）：严格校验 2,458 行、`rel_path`/标签/数量一致后，按相对路径映射 `split`；`data/inventory.json` 记录 `split_source=team_manifest`。
+146:- 深度特征提取离线耗时约 78 s（2,458 张，CPU），训练与测试均不包含该离线开销。

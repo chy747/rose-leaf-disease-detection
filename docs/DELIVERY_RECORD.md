@@ -150,6 +150,8 @@
      - 真实浏览器点击“结果对比/单图识别/生成报告”成功；Edge 160 `--print-to-pdf` 打印新报告 5,782,207 bytes、`%PDF-1.4`、8 页、exit 0；
      - GitHub 仓库页面用 Edge 160 headless 截图渲染成功（`docs/screenshots/github_repo_page.png`）；
      - 未重跑 `scripts/build_dist.py` / `scripts/run_dist_pipeline.py`（既有两套仓库外 dist 11/11 验收记录保留）；Microsoft Word 页面核对因本机无 Word 未验证（已用 LibreOffice 替代）。
+   - PR：通过 `gh pr create` 向 `chy747/rose-leaf-disease-detection` 的 `main` 发起 **PR #1**：<https://github.com/chy747/rose-leaf-disease-detection/pull/1>（head `feat/course-requirements-optimization`，base `main`，state OPEN）；`main` 仍为 `45d53da38796ca40fd236ec4d0d4304cfdbf1778`，未直接修改 main。
+   - 参考仓库审查：用户提示的 `C:\Users\13998\OneDrive\Desktop\Google shijian zhou`（`https://github.com/MSZ047/datastructure.git`，commit `c50c25a`）已完整只读检查；其 C11 大根堆/哈希、18 维传统特征、ResNet18 512 维特征、报告合稿和 CI 等模块与本仓库对比后未复制/合入（本仓库实现更完整且测试准确率更高），详见 [docs/REFERENCE_REPO_REVIEW.md](REFERENCE_REPO_REVIEW.md)。
 
 ## 3. 交付物与真实结果（非评分）
 
@@ -175,7 +177,7 @@
 | 操控台双平台实测 | Windows dist：`predict_sample 6` → `0 黑斑病`、`PASS (0 diffs)`、Top-1 22；自检 3 步 exit 0、test-ds 34。WSL dist：`predict_sample 6` → `0 黑斑病`、`PASS (0 diffs)`、Top-1 289；自检 3 步 exit 0、test-ds 34 | [docs/DUAL_PLATFORM_USER_MANUAL.md](DUAL_PLATFORM_USER_MANUAL.md)“零、零命令上手”、[docs/DIST_DELIVERY.md](DIST_DELIVERY.md) §5 |
 | 真实浏览器 GUI 实测 | Edge 160 headless + CDP 真实点击：概览/导入数据集/结果对比/样本识别/文件上传识别/批量测试/系统自检/生成报告/打印 PDF 全部通过；截图见 `docs/screenshots/`，日志见 `artifacts/logs/gui_browser_test.log` | [docs/screenshots/console_overview.png](../docs/screenshots/console_overview.png) |
 | 空 artifacts 一键完整训练（GUI 按钮） | `full_pipeline` `success` exit 0，10/10 步 exit 0，1371.708 s；训练 best epoch 8、VAL 0.995935；TEST 489/490；报告 6,331,194 bytes（临时产物） | [artifacts/logs/full_pipeline_gui_verify.json](../artifacts/logs/full_pipeline_gui_verify.json) |
-| GitHub 仓库（main 已上传） | <https://github.com/chy747/rose-leaf-disease-detection> | README + 全部源码/产物/文档；Git LFS 权重已上传 |
+| GitHub 仓库（main 已上传）与 PR #1 | <https://github.com/chy747/rose-leaf-disease-detection>；PR：<https://github.com/chy747/rose-leaf-disease-detection/pull/1> | README + 全部源码/产物/文档；Git LFS 权重已上传；PR #1 为 OPEN（base `main`，head `feat/course-requirements-optimization`） |
 | 证据索引自引用修复 | `files[]` 排除自身，`self_record` 说明；15 个文件哈希复核 0 不一致 | [artifacts/evidence/evidence_index.json](../artifacts/evidence/evidence_index.json) |
 | 多方向联网调研 | 4 个研究子代理（检索/C、度量学习、运行时/打包、可视化/测试）+ 1 个对比判断子代理；Brave Search 全部 HTTP 200；报告 docs/research/01…05（47 项候选 U01–U47） | [docs/research/05_COMPARISON_AND_DECISIONS.md](research/05_COMPARISON_AND_DECISIONS.md) |
 | 可选 AVX2 距离核 | 默认纯 C11 不启用；`-DROSE_ENABLE_AVX2_KERNEL=1` 时 Windows Linear 431.756→201.425 ms、BallTree 49.968→29.253 ms；WSL 453.020→164.445 ms、47.436→23.291 ms；确定性计数不变、0 差异 | [docs/OPTIMIZATION_REPORT.md](OPTIMIZATION_REPORT.md) §2.3、[artifacts/optimization/avx2_opt_in/avx2_opt_in_probe.json](../artifacts/optimization/avx2_opt_in/avx2_opt_in_probe.json) |
@@ -188,3 +190,4 @@
 | 课程证据附录与参数变更 | 参数变更 4 组（K=1/K=3、β=0.0/0.5、BallTree/Linear，全部 exit 0）；R02422 全量 K=8585 复核；C11 `test-ds` 34/34 与 `test-ae` 原始 JSON；证据附录 69,698 bytes | [docs/COURSE_EVIDENCE_APPENDIX.md](COURSE_EVIDENCE_APPENDIX.md)、[artifacts/analysis/](../artifacts/analysis/) |
 | 受限项补测（提交 PR 前） | Windows/WSL CMake 构建通过；隔离 venv `pip install -r requirements.txt`（官方 PyPI）exit 0；WSL 验收 11/11；完整 5× 训练 + 10 步全流程 success exit 0（1651.984 s）；真实浏览器点击 + PDF 打印（5,782,207 bytes，8 页）；DOCX 经 LibreOffice 渲染 38 页；GitHub 页面 Edge 截图成功 | [docs/RESTRICTED_ITEMS_VERIFICATION.md](RESTRICTED_ITEMS_VERIFICATION.md)、[artifacts/restricted_checks/](../artifacts/restricted_checks/) |
 | 课程交付独立 Critic | 初审判 REJECT（R-01～R-08）；全部修复后由 Critic 复核，最终报告见 `docs/CRITIC_REPORT_COURSE.md` | [docs/CRITIC_REPORT_COURSE.md](CRITIC_REPORT_COURSE.md) |
+| 参考仓库审查（Google shijian zhou） | 已检查 `MSZ047/datastructure`（commit `c50c25a`）：C11 大根堆/哈希 + 18 维传统特征 + ResNet18 512 维 + 报告合稿/CI；未采纳任何代码，理由与对比见文档 | [docs/REFERENCE_REPO_REVIEW.md](REFERENCE_REPO_REVIEW.md) |

@@ -57,10 +57,10 @@
 
 | 检查项 | 真实命令 | exit code | 真实输出摘要 | 结论 |
 | --- | --- | ---: | --- | --- |
-| 本地提交 | `git add -A`；`git commit -m "Initial commit: rose leaf disease detection system (C11 engine, Python pipeline, console, docs, artifacts)"` | 0 | `[main (root-commit) cbda797] Initial commit: rose leaf disease detection system (C11 engine, Python pipeline, console, docs, artifacts)`；`283 files changed, 78676 insertions(+)` | 通过 |
+| 本地提交 | `git add -A`；`git commit -m "Initial commit: rose leaf disease detection system (C11 engine, Python pipeline, console, docs, artifacts)"` | 0 | `[main (root-commit) cbda797] Initial commit: rose leaf disease detection system (C11 engine, Python pipeline, console, docs, artifacts)`；`283 files changed, 78676 insertions(+)`；随后为把本报告更新写入仓库追加了 docs 提交（`git log --oneline` 显示 `cbda797` 与后续 docs 提交） | 通过 |
 | 添加远端 | `git remote add origin https://github.com/chy747/rose-leaf-disease-detection.git` | 0 | `origin https://github.com/chy747/rose-leaf-disease-detection.git (fetch)`；`origin https://github.com/chy747/rose-leaf-disease-detection.git (push)` | 通过 |
-| 推送 main | `GIT_TERMINAL_PROMPT=0 git push -u origin main` | 0 | `Uploading LFS objects: 100% (1/1), 113 MB \| 2.3 MB/s, done.`；`branch 'main' set up to track 'origin/main'.`；stderr：`To https://github.com/chy747/rose-leaf-disease-detection.git` / `* [new branch] main -> main` | 通过 |
-| 远端确认 | `git ls-remote origin`；`git status --short --branch`；`git lfs ls-files -s` | 0 | `cbda7977279813851952327c6eb2031e40d9a218 HEAD`；`cbda7977279813851952327c6eb2031e40d9a218 refs/heads/main`；`## main...origin/main`；`0e2ec8067f * artifacts/train_encoder/models/metric_encoder_convnext_tiny.pt (113 MB)` | 通过 |
+| 推送 main | `GIT_TERMINAL_PROMPT=0 git push -u origin main` | 0 | `Uploading LFS objects: 100% (1/1), 113 MB \| 2.3 MB/s, done.`；`branch 'main' set up to track 'origin/main'.`；stderr：`To https://github.com/chy747/rose-leaf-disease-detection.git` / `* [new branch] main -> main`；报告更新提交的推送输出：`cbda797..4166360  main -> main` | 通过 |
+| 远端确认 | `git ls-remote origin`；`git status --short --branch`；`git lfs ls-files -s` | 0 | 首次推送后 `cbda7977279813851952327c6eb2031e40d9a218 refs/heads/main`；后续报告更新提交推送后 `## main...origin/main`（最后一笔提交哈希以 `git ls-remote origin` 为准，不再自指固化）；`0e2ec8067f * artifacts/train_encoder/models/metric_encoder_convnext_tiny.pt (113 MB)` | 通过 |
 
 > 注：由于本轮唯一允许写入的文件是本报告，`README.md`、`docs/OPTIMIZATION_REPORT.md`、`docs/DELIVERY_RECORD.md`、`docs/DIST_DELIVERY.md`、`docs/DUAL_PLATFORM_USER_MANUAL.md` 中“待上传 / 由用户自行上传 / 未 push”的文字未改动；它们描述的是用户 18:09 改变指示前的状态，现已与远端已推送的事实不一致，建议后续同步为已推送 commit `cbda797…`。
 

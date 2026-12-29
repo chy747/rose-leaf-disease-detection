@@ -1,0 +1,2 @@
+sample_id,display_id,true_label,true_label_zh,pred_label,pred_label_zh,top1_neighbor_id,top1_dist
+2423,R02422,4,虫孔,3,健康叶,7852,0.043463871116496085

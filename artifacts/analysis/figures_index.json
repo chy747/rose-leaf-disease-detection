@@ -1,0 +1,266 @@
+{
+  "generated_with": "PIL.Image (size/format/mode) + hashlib.sha256 over file bytes",
+  "requested_groups": [
+    "evidence",
+    "exp1_figures",
+    "exp2_figures",
+    "predict_one",
+    "docs_screenshots"
+  ],
+  "count": 23,
+  "entries": [
+    {
+      "group": "evidence",
+      "pattern": "artifacts/evidence/fig*.png",
+      "path": "artifacts/evidence/fig1_system_flow.png",
+      "bytes": 773799,
+      "sha256": "373eae04f1ed8a0bf39c82856b33d8931768b589445dd156988d2c92e91fade7",
+      "width": 4245,
+      "height": 2647,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "group": "evidence",
+      "pattern": "artifacts/evidence/fig*.png",
+      "path": "artifacts/evidence/fig2_exp2_bench.png",
+      "bytes": 981209,
+      "sha256": "37e053caad691dbb024238724b5ce654fd343bd61ae313cf4dd4e9613d5f6c36",
+      "width": 5277,
+      "height": 5534,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "group": "evidence",
+      "pattern": "artifacts/evidence/fig*.png",
+      "path": "artifacts/evidence/fig3_single_prediction.png",
+      "bytes": 3156883,
+      "sha256": "696036854f8d5d7225c71251df8f1f9271181a261092b1095baf57d6fceaaa4e",
+      "width": 4788,
+      "height": 2812,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "group": "evidence",
+      "pattern": "artifacts/evidence/fig*.png",
+      "path": "artifacts/evidence/fig_confusion_pair.png",
+      "bytes": 325033,
+      "sha256": "4b31deec9758bef003481056c3d01e60b21769e62adb878398d22f2c272f02fa",
+      "width": 4008,
+      "height": 1923,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "group": "evidence",
+      "pattern": "artifacts/evidence/fig*.png",
+      "path": "artifacts/evidence/fig_exp1_accuracy.png",
+      "bytes": 250511,
+      "sha256": "1fc7a91a5330b525840aac3727583467a10b627a7be598abc59ee5b5cc6ab92f",
+      "width": 3984,
+      "height": 1997,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "group": "evidence",
+      "pattern": "artifacts/evidence/fig*.png",
+      "path": "artifacts/evidence/figA1_ae_flow.png",
+      "bytes": 523749,
+      "sha256": "b0407a174f15c8a7e24dfd3cc6c61a307499e93b503f7c2ec5e72ff07bb10bf9",
+      "width": 4128,
+      "height": 2416,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "group": "evidence",
+      "pattern": "artifacts/evidence/fig*.png",
+      "path": "artifacts/evidence/figS1_balltree_state.png",
+      "bytes": 766343,
+      "sha256": "8bdd48df684670ffe039fab5f942f7e466aab995248ff885a04e2668cbe3d542",
+      "width": 7001,
+      "height": 2612,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "group": "evidence",
+      "pattern": "artifacts/evidence/fig*.png",
+      "path": "artifacts/evidence/figS2_heap_state.png",
+      "bytes": 437507,
+      "sha256": "dd73b74ab7dd91989f27281e38566ad7e6e97c94fbffc215452b5da45b3e46bf",
+      "width": 4189,
+      "height": 2607,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "group": "exp1_figures",
+      "pattern": "artifacts/exp1/figures/*.png",
+      "path": "artifacts/exp1/figures/fig_confusion_pair.png",
+      "bytes": 325033,
+      "sha256": "4b31deec9758bef003481056c3d01e60b21769e62adb878398d22f2c272f02fa",
+      "width": 4008,
+      "height": 1923,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "group": "exp1_figures",
+      "pattern": "artifacts/exp1/figures/*.png",
+      "path": "artifacts/exp1/figures/fig_exp1_accuracy.png",
+      "bytes": 250511,
+      "sha256": "1fc7a91a5330b525840aac3727583467a10b627a7be598abc59ee5b5cc6ab92f",
+      "width": 3984,
+      "height": 1997,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "group": "exp2_figures",
+      "pattern": "artifacts/exp2/figures/*.png",
+      "path": "artifacts/exp2/figures/fig2_exp2_bench.png",
+      "bytes": 981209,
+      "sha256": "37e053caad691dbb024238724b5ce654fd343bd61ae313cf4dd4e9613d5f6c36",
+      "width": 5277,
+      "height": 5534,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "group": "predict_one",
+      "pattern": "artifacts/predict_one/*.png",
+      "path": "artifacts/predict_one/fig3_single_prediction.png",
+      "bytes": 3156883,
+      "sha256": "696036854f8d5d7225c71251df8f1f9271181a261092b1095baf57d6fceaaa4e",
+      "width": 4788,
+      "height": 2812,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "group": "docs_screenshots",
+      "pattern": "docs/screenshots/*.png",
+      "path": "docs/screenshots/console_batch.png",
+      "bytes": 180103,
+      "sha256": "f3a6effdf2137399535cbaaf4389c8000598bc406f0756d07d1244274452916a",
+      "width": 1440,
+      "height": 1100,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "group": "docs_screenshots",
+      "pattern": "docs/screenshots/*.png",
+      "path": "docs/screenshots/console_dataset_imported.png",
+      "bytes": 166210,
+      "sha256": "d51a2e2561b3bd6ba72fcc454174aaa9441d88e8ba6d012427c987f1f709e358",
+      "width": 1440,
+      "height": 1100,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "group": "docs_screenshots",
+      "pattern": "docs/screenshots/*.png",
+      "path": "docs/screenshots/console_overview.png",
+      "bytes": 208436,
+      "sha256": "62a50d0280de405776d286c339c6537c95f1589e477b92516739879b28fba0a1",
+      "width": 1440,
+      "height": 1100,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "group": "docs_screenshots",
+      "pattern": "docs/screenshots/*.png",
+      "path": "docs/screenshots/console_predict.png",
+      "bytes": 256973,
+      "sha256": "68652bb33367fe40ddb01366f1e5b2e5f0d036fb1fb481ba0c3f00635e5e5de0",
+      "width": 1440,
+      "height": 1100,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "group": "docs_screenshots",
+      "pattern": "docs/screenshots/*.png",
+      "path": "docs/screenshots/console_report_page.png",
+      "bytes": 122154,
+      "sha256": "3a2d3e1fc24352137fb14faceac4435887e0cacb19d01564eeb9f666d6d3dd56",
+      "width": 1440,
+      "height": 1100,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "group": "docs_screenshots",
+      "pattern": "docs/screenshots/*.png",
+      "path": "docs/screenshots/console_results.png",
+      "bytes": 187720,
+      "sha256": "81a30fb6c95fcbec0f82d1fbc67548e60f99a5d48eb250930cee48055447d4f6",
+      "width": 1440,
+      "height": 1100,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "group": "analysis_generated",
+      "pattern": "artifacts/analysis/**/*.png",
+      "path": "artifacts/analysis/param_change/k1_beta0_balltree/fig.png",
+      "bytes": 3156883,
+      "sha256": "696036854f8d5d7225c71251df8f1f9271181a261092b1095baf57d6fceaaa4e",
+      "width": 4788,
+      "height": 2812,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "group": "analysis_generated",
+      "pattern": "artifacts/analysis/**/*.png",
+      "path": "artifacts/analysis/param_change/k1_beta0_linear/fig.png",
+      "bytes": 3155133,
+      "sha256": "1a3bcd4c72f2796273ff8637a63a73065ba1e9b5345797cce2a9cbbdd7c46493",
+      "width": 4788,
+      "height": 2812,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "group": "analysis_generated",
+      "pattern": "artifacts/analysis/**/*.png",
+      "path": "artifacts/analysis/param_change/k3_beta05_balltree/fig.png",
+      "bytes": 3200174,
+      "sha256": "7aa4d938db61e2530278b1d50eb9b38ca90e5bd7cd018cdd1d0f8415ac5cbd9c",
+      "width": 4788,
+      "height": 2812,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "group": "analysis_generated",
+      "pattern": "artifacts/analysis/**/*.png",
+      "path": "artifacts/analysis/param_change/k3_beta0_balltree/fig.png",
+      "bytes": 3196145,
+      "sha256": "7178bc9b8e5161d04c5a7c2c08d7cab22129f2e266b6f965c2c5d76f24c5b740",
+      "width": 4788,
+      "height": 2812,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "group": "analysis_generated",
+      "pattern": "artifacts/analysis/**/*.png",
+      "path": "artifacts/analysis/r02422_fig.png",
+      "bytes": 3043886,
+      "sha256": "2b9326afd2ea71eb5920fb03f75c103bf4b7237d8cd23b5fdeb7cb9cbea98ef0",
+      "width": 4757,
+      "height": 2812,
+      "format": "PNG",
+      "mode": "RGBA"
+    }
+  ]
+}

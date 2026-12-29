@@ -54,11 +54,42 @@ cmake --build build
 .\build\rose_engine.exe test-ae --e-dist 2.0 --trace
 ```
 
+### 2.1) Release 构建与工程师资料（补充）
+
+```powershell
+# Windows：编译 Release 引擎 → 引擎检查 → 11 项自动验收 → 单图预测 → 写 RELEASE_MANIFEST.json
+python -B scripts\build_release.py
+# 复用已构建的 Release 引擎（不重新编译）
+python -B scripts\build_release.py --skip-compile
+```
+
+WSL / Linux 使用 `python3 -B scripts/build_release.py`（默认编译 `artifacts/release/bin/linux/rose_engine`；`--skip-compile --skip-acceptance` 可复用已有二进制并跳过验收）。脚本只写 `artifacts/release/**` 与 `artifacts/logs/release_*.log`，不会覆盖 dist 引擎。
+
+- 工程师技术说明：[docs/ENGINEER_TECHNICAL_NOTES.md](docs/ENGINEER_TECHNICAL_NOTES.md)
+- 课程设计报告：[docs/COURSE_DESIGN_REPORT.md](docs/COURSE_DESIGN_REPORT.md)、[docs/COURSE_DESIGN_REPORT.docx](docs/COURSE_DESIGN_REPORT.docx)
+- 课程需求追溯矩阵：[docs/COURSE_REQUIREMENTS.md](docs/COURSE_REQUIREMENTS.md)
+- 课程报告证据附录：[docs/COURSE_EVIDENCE_APPENDIX.md](docs/COURSE_EVIDENCE_APPENDIX.md)
+- Release 包说明：[artifacts/release/README.md](artifacts/release/README.md)
+- Release 清单（`rose_detect.release_manifest.v1`）：[artifacts/release/RELEASE_MANIFEST.json](artifacts/release/RELEASE_MANIFEST.json)
+
+课程要求自动验收（42 项，输出 JSON 与日志）：
+
+```powershell
+python -B scripts\course_acceptance_check.py --repo-root . --artifacts artifacts --out artifacts\course_acceptance\course_acceptance_report.json
+```
+
 ### 3) 安装 Python 依赖
 
 ```powershell
+# 推荐：若本机默认 pip 镜像缺少 setuptools<82 等依赖，显式使用官方 PyPI
+python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+# 本机镜像可用时也可直接使用：
 python -m pip install -r requirements.txt
 ```
+
+> 首次在无 PyTorch 的环境安装 CUDA 12.8 版时，先执行：
+> `python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128`，
+> 再执行上面的 `pip install -r requirements.txt`。
 
 > 如果使用本机交付的 **Windows 成品系统** `C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win` 或 **WSL 成品系统** `/home/chy/rose-detect-dist-linux`，它们已自带隔离的 `.venv`、已编译引擎、已训练模型与预训练权重缓存，无需再安装依赖。
 

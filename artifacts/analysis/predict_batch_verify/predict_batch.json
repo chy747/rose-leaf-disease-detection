@@ -1,0 +1,76 @@
+{
+  "command": "predict-batch",
+  "ok": true,
+  "status": 0,
+  "split": "TEST",
+  "k": 1,
+  "beta": 0,
+  "mode": "balltree",
+  "total": 490,
+  "correct": 489,
+  "accuracy": 0.9979591836734694,
+  "confusion_matrix": [
+    [
+      67,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      63,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      142,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      134,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      83
+    ]
+  ],
+  "row_totals": [
+    67,
+    63,
+    142,
+    134,
+    84
+  ],
+  "per_class_recall": [
+    1,
+    1,
+    1,
+    1,
+    0.9880952380952381
+  ],
+  "out_pred": "artifacts\\analysis\\predict_batch_verify\\pred_test.csv",
+  "out_cm": "artifacts\\analysis\\predict_batch_verify\\confusion_matrix_test.csv",
+  "out_errors": "artifacts\\analysis\\predict_batch_verify\\misclassified_test.csv",
+  "filter_pair": null,
+  "ops_totals": {
+    "dist_calcs": 344647,
+    "comparisons": 346751,
+    "swaps_or_moves": 2939,
+    "nodes_visited": 122846,
+    "nodes_pruned": 28533,
+    "points_pruned_annular": 114293,
+    "extra_bytes": 23520
+  }
+}

@@ -1,0 +1,138 @@
+# 《数据结构》课程设计 · 独立只读 Critic（Red-Team 终审）报告（第 3 轮 · 最终）
+
+> 第 1 轮初审：REJECT（R-01～R-08）。第 2 轮复核：R-01～R-08 全部关闭；新发现 R-09～R-11，仍 REJECT。第 3 轮（本报告）：R-09～R-11 独立复核关闭，**最终裁决 APPROVE**。所有命令均为本机真实执行，输出为原始值摘录。
+
+## 0. 元信息
+
+| 字段 | 内容 |
+| --- | --- |
+| 角色 | 独立只读 Critic（Red-Team 终审），只审查、不实现、不修改被审产物 |
+| 被审仓库 | `C:\Users\13998\OneDrive\Desktop\123`（WSL：`/mnt/c/Users/13998/OneDrive/Desktop/123`） |
+| Git 状态（只读） | 分支 `feat/course-requirements-optimization`，HEAD `45d53da38796ca40fd236ec4d0d4304cfdbf1778`；`git status --porcelain` 60 条（本轮交付的未提交/未跟踪文件；未提交、未推送）。`gh pr list --repo chy747/rose-leaf-disease-detection --state all --json number,title,state` → `[]`，exit 0（PR 尚未创建，将在本报告给出最终结论后由 Lead 执行） |
+| 审查时间 | 第 1 轮：2026-12-30 00:53–01:25；第 2 轮：02:23–02:42；第 3 轮（最终）：02:44–02:55（Asia/Shanghai，HKT） |
+| 审查快照 | 第 3 轮最终复核 2026-12-30 02:45:41 +08:00；最后一次非本 Critic 的仓库文件写入：`artifacts/course_acceptance/course_acceptance_report.json`、`artifacts/logs/course_acceptance_check.log`（02:44:31），`docs/DUAL_PLATFORM_USER_MANUAL.md`（02:44:12），`artifacts/report/dashboard.html`、`artifacts/logs/build_report.log`（02:44:03）。之后无变化（02:47:08 复核时 `find . -path ./.git -prune -o -type f -newermt "2026-12-30 02:44:35"` 为空）。 |
+| 写入约束 | 仅写入 `docs/CRITIC_REPORT_COURSE.md`；未修改源码、测试、README、其它 docs、artifacts、Release、dist 或 Git 状态；未创建 PR；临时文件只写 `%TEMP%` 并已删除。验证过程说明见 §8。 |
+| 审查依据 | `docs/course_requirements/01_taskbook_extracted.txt`（任务书）、`02_requirements2_extracted.txt`（要求2.doc）、`03_report_template_extracted.txt`（报告模板，394 行）、`00_previous_user_requests_digest.md` |
+| **最终裁决** | **APPROVE** —— 第 1 轮 R-01～R-08 与第 2 轮 R-09～R-11 全部修复并经独立复核关闭；42/42 自动验收、`test_report.py` 8/8、`test_artifacts_integrity.py` 7/7 全部 exit 0；仪表盘哈希与日志一致；`docs/SPEC.md` 未变；无剩余阻塞项。 |
+
+## 1. 最终裁决摘要
+
+| 检查域 | 第 1 轮初审 | 第 2 轮复核 | 第 3 轮最终复核 |
+| --- | --- | --- | --- |
+| A. 硬性要求覆盖（任务书 / 模板 / 要求2.doc） | 通过（R-05） | 通过 | **通过**：仅方案三；模板 1–7 章、7.5、附录齐全；全部技术点有磁盘证据 |
+| B. 数字真实性抽查 | 除 R-04 外通过 | 通过 | **通过**：13 条文档行数/字节声明 0 不一致；关键数值与 JSON/CSV 一致 |
+| C. DOCX 可用性 | 部分（R-06） | 通过 | **通过**：191 段、38 表、9 图、42 标题；19 处 `〔请填写〕`；无方案一/二与模板提示 |
+| D. 链接与占位符 | 通过 | 通过 | **通过**：17 个 Markdown 文件、495 个本地链接、0 失效；无 PUA 评分/等级/绩效数值 |
+| E. Release 与验收 | 通过（R-08 观察） | 通过 | **通过**：Release 两平台引擎 exit 0；42/42 PASS；8/8 与 7/7 测试通过 |
+| F. 仪表盘一致性 | 通过 | 通过 | **通过**：11,512,897 bytes / `0039f097…`，与 `build_report.log` 一致；10 章节、33 图、零外链；手册第 293 行同步；`SPEC.md` 未变 |
+| G. 源码合规 | 通过 | 通过 | **通过**：`passed=True`、`banned_import_hits=[]`、`hardcoded_path_hits=[]`（36 个 `.py`） |
+| H. 限制/未验证项诚实性 | 部分（R-07） | 通过（R-07 关闭） | **通过**：R-09～R-11 已关闭；限制项如实披露 |
+| I. Git / PR 状态 | 符合现状 | 符合现状 | **符合现状**：PR 尚未创建（`[]`，exit 0）；文档已如实标注 |
+
+## 2. 全部问题闭环总表（R-01～R-11 全部 CLOSED）
+
+| 编号 | 首次提出 | 问题摘要 | 最终复核证据（独立运行） | 状态 |
+| --- | --- | --- | --- | --- |
+| R-01 | 第 1 轮 | `ENGINEER_TECHNICAL_NOTES.md` §10 称 `tests/test_report.py` 当前 1 项失败 | 第 990 行已改为“**`tests/test_report.py` 已恢复全部通过**：…随后 `tests/test_report.py` 8/8 通过、`tests/test_artifacts_integrity.py` 7/7 通过，完整 8 文件 86/86 通过（见 §7.1 与 `artifacts/logs/release_python_tests.log`，`ALL_EXIT_ZERO=True`）”；`python -B tests\test_report.py` → exit 0、`Ran 8 tests in 2.457s`、`OK` | **CLOSED** |
+| R-02 | 第 1 轮 | 工程师说明两处称 `python_files_scanned` 34 个 | 第 34 行“（扫描 36 个 `.py`，含 `scripts/build_release.py`、`scripts/build_course_report_docx.py`、`scripts/course_acceptance_check.py`）”、第 855 行“（`python_files_scanned` 36 个，…）”；`audit_source_compliance` 实测 `python_files_scanned 36`（exit 0） | **CLOSED** |
+| R-03 | 第 1 轮 | 文档中行数/字节数过期 | 最终大小：README 806 行 / 64,845 bytes；ENGINEER_TECHNICAL_NOTES 1,033 行 / 115,678 bytes；COURSE_DESIGN_REPORT.md 789 行 / 100,967 bytes；DOCX 6,946,179 bytes；COURSE_EVIDENCE_APPENDIX 702 行 / 69,698 bytes；DELIVERY_RECORD 190 行 / 27,523 bytes；DUAL_PLATFORM_USER_MANUAL 728 行 / 47,300 bytes；RESTRICTED_ITEMS_VERIFICATION 129 行 / 12,829 bytes。逐条比对 `OK rows: 13 mismatch rows: 0` | **CLOSED** |
+| R-04 | 第 1 轮 | 报告 §6.3 类间距 `1.4462249417` 与证据 JSON `1.446224942287484` 不一致 | 报告第 649 行：“…距离 `1.48968881340398`，类间距 `1.446224942287484`”；DOCX 中 `1.446224942287484`=1、`1.4462249417`=0；`artifacts/analysis/r02422_analysis.json::class3_to_class4_gap = 1.446224942287484` | **CLOSED** |
+| R-05 | 第 1 轮 | 图 S1/S2 缺“记录人”，图 A1 缺“作者/日期” | 报告第 259 行 `#### 图 S1　MetricBallTree 插入与满叶分裂　　记录人〔请填写〕`；第 273 行 `#### 图 S2　TopKMaxHeap 满堆替换下沉与等距拒绝　　记录人〔请填写〕`；第 356 行 `#### 图 A1　TopKMaxHeap 与 FW-KkNN 分支流程（步骤 01–04）　　作者〔请填写〕　　日期〔请填写〕`；DOCX 中 `记录人〔请填写〕`=3、`作者〔请填写〕`=1、`日期〔请填写〕`=1 | **CLOSED** |
+| R-06 | 第 1 轮 | `build_course_report_docx.py --out` 指向仓库外时 exit 1（`ValueError`） | `python -B scripts\build_course_report_docx.py --md docs\COURSE_DESIGN_REPORT.md --out %TEMP%\critic_recheck_docx2\out.docx --log %TEMP%\critic_recheck_docx2\build.log` → exit 0；`ok=True exit_code=0 md_bytes=100967 bytes=6946179 paragraphs=191 tables=38 inline_shapes=9 placeholders=〔请填写〕`；`--help` exit 0 | **CLOSED** |
+| R-07 | 第 1 轮 | 未披露 DOCX 未做页面级视觉渲染；`app.xml` 保留模板默认 `Microsoft Macintosh Word` / `<Pages>1</Pages>` | `app.xml`：`<Application>python-docx</Application>`、无 `<Pages>`/`<Words>`/`<Characters>`/`<Lines>`/`<Paragraphs>`/`<TotalTime>`；`core.xml` 写入 title/subject/creator/keywords/description/category/created；LibreOffice 26.2.7.3 headless 渲染 exit 0、38 页（PDF 2,895,900 bytes、sha256 `7d33a1463e141eb0203fbd4f809224621db639a427505c82f28eee590c963277`）；报告 §7.4（第 739 行）、附录 §8 第 8 条（第 702 行）、工程师说明 §10.6（第 993 行）均已披露 | **CLOSED** |
+| R-08 | 第 1 轮 | 验收脚本在 Windows 优先用 `build/rose_engine.exe`（`fbc1d288…`）而非 Release 引擎（`699fb714…`） | `find_engine` 已把 `artifacts/release/bin/win/rose_engine.exe` 放在首位；E01–E04 实测 `engine=...\artifacts\release\bin\win\rose_engine.exe sha256=699fb714d169774947c0e787b379b0c4396a1201e9c06cbc65f6b5497fc7f41e` | **CLOSED** |
+| R-09 | 第 2 轮 | `COURSE_REQUIREMENTS.md` 11 处报告行号引用失效（报告由 785 行增至 789 行） | 逐条解析全部 `第 N 行起` 与 `第 N 行` 引用，全部命中目标：第 58 行 368→`#### 表 A2`、385→`#### 图 A3`；第 59 行 692→`### 7.2`、741→`### 7.5`、745→`#### 表 P1`、755→`#### 图 P2`；第 87 行 368/385/350→`4.4`/表 A2/图 A3；第 88 行 503→`## 5`；第 89 行 584→`## 6`；第 90 行 657→`## 7`；第 83–86 行 20/64/154/286 仍正确 | **CLOSED** |
+| R-10 | 第 2 轮 | `ENGINEER_TECHNICAL_NOTES.md` §10.1/§10.2 仍称完整 5× 训练、CMake、GUI 点击、WSL 验收“未重跑” | §10.1 已改为“并按用户要求在提交 PR 前补测了 Windows 原生 CMake 4.5.2（临时 wheel，configure/build/version/test-ds 全部 exit 0）、WSL CMake 4.2.3（README 原始代码块 exit 0）、全新临时 artifacts 上的完整 5× 训练 + 10 步一键全流程（`full_pipeline` success、exit 0、1651.984 s）、真实浏览器 GUI 点击 + Edge 打印 PDF（8 页、5,782,207 bytes）、GitHub 仓库页面 Edge 渲染截图，详见 [`docs/RESTRICTED_ITEMS_VERIFICATION.md`](RESTRICTED_ITEMS_VERIFICATION.md)”，并保留“仍未重跑 `scripts/build_dist.py`、`scripts/run_dist_pipeline.py`”；§10.2 已改为“**WSL 完整 Python 验收已重跑**：…11/11 PASS、exit 0；日志 `artifacts/logs/restricted_wsl_acceptance.log`”。与 `docs/RESTRICTED_ITEMS_VERIFICATION.md` §1/§2/§4/§7/§8 一致 | **CLOSED** |
+| R-11 | 第 2 轮 | `COURSE_REQUIREMENTS.md:131` 快照时间 `02:20` 早于文件最后修改时间 `02:28:11` | 第 131 行已改为“当前快照（2026-12-30 02:45 Asia/Shanghai）：…`docs/ENGINEER_TECHNICAL_NOTES.md` 1,033 行 / 115,678 bytes…”；文件最后修改 02:43:56，快照时间晚于最后写入 | **CLOSED** |
+
+## 3. 第 3 轮（最终）复核命令与原始输出
+
+| # | 检查项 | 真实命令 | exit | 真实输出摘要 | 结论 |
+| ---: | --- | --- | ---: | --- | --- |
+| 1 | 课程自动验收（独立复跑，输出到临时文件，不覆盖正式报告） | `python -B scripts\course_acceptance_check.py --repo-root . --artifacts artifacts --out %TEMP%\critic_course_final3.json` | 0 | `[SUMMARY] total=42 passed=42 failed=0 overall=PASS`；`passed=42 failed=0 total=42 ts=12/30/2026 2:45:41`；`E01`–`E04` 使用 `artifacts\release\bin\win\rose_engine.exe sha256=699fb714…`；`T01` `dashboard bytes=11512897, sha256=0039f097…，与 build_report.log 完全一致`；`T02` `sections=10, base64 图=33, http://=0, https://=0, <script src=0`；`T03` `lines=754, bytes=82077, sha256=b648b0ac…`；`M04` `COURSE_DESIGN_REPORT.md=100967 bytes, COURSE_DESIGN_REPORT.docx=6946179 bytes` | 通过（42/42） |
+| 2 | 报告测试 | `python -B tests\test_report.py` | 0 | `Ran 8 tests in 2.457s`、`OK`（8 项 ok） | 通过（8/8） |
+| 3 | artifacts 完整性测试 | `python -B tests\test_artifacts_integrity.py` | 0 | `[test_all_artifacts_json_parse] parsed 123 JSON files under artifacts/ in 0.0411s`；`[test_artifacts_integrity] tests=7 failures=0 errors=0 skipped=0 elapsed=0.7657s`；`Ran 7 tests in 0.762s`、`OK` | 通过（7/7） |
+| 4 | R-09 行号引用逐条解析 | python 解析 `docs/COURSE_REQUIREMENTS.md` 全部 `第 N 行` 引用并打印 `docs/COURSE_DESIGN_REPORT.md` 对应行 | 0 | 368→`#### 表 A2　同一输入的手算与程序跟踪`；385→`#### 图 A3　代码与运行记录`；350→`### 4.4　算法流程图与逐步核验（所选方案填写）`；503→`## 5　对照实验与复杂度分析`；584→`## 6　分类结果与系统演示`；657→`## 7　总结、分工与运行复现`；692→`### 7.2　个人分工与答辩准备`；741→`### 7.5　个人过程记录与迭代佐证`；745→`#### 表 P1　阶段成果与个人贡献`；755→`#### 图 P2　一次修改或边界验证`；20/64/154/286 仍对应第 1–4 章 | 通过 |
+| 5 | 文档内所有行数/字节声明比对 | python 逐条比对 `（N 行 / M bytes）` 与 `（M bytes）` 与磁盘 | 0 | `OK rows: 13 mismatch rows: 0` | 通过 |
+| 6 | 仪表盘哈希与日志 | `sha256sum artifacts/report/dashboard.html`；`cat artifacts/logs/build_report.log` | 0 | `0039f0973978338b92efa76f49a53f352091ba54b40efdf3760aa217f68f68a9  artifacts/report/dashboard.html`；日志 `{"ok": true, "out": "artifacts\\report\\dashboard.html", "bytes": 11512897, "sha256": "0039f097…", "sections": […10 项…], "images_embedded": 33}` | 通过 |
+| 7 | 仪表盘内容独立解析 | python 解析 `dashboard.html` | 0 | `bytes 11512897`；`h2 10`；`img tags 33`；`base64 33`；`http 0 0`；`script src 0`；`link 0`；10 个 section id 全部存在 | 通过 |
+| 8 | 手册哈希同步 | `grep -n "0039f097" docs/DUAL_PLATFORM_USER_MANUAL.md` | 0 | 第 293 行：`当前最终构建（2026-12-30 02:46 左右，已包含课程设计优化轮与受限项补测交付）：**11,512,897 bytes**，SHA-256 0039f0973978338b92efa76f49a53f352091ba54b40efdf3760aa217f68f68a9，与 artifacts\logs\build_report.log 一致。` | 通过 |
+| 9 | `SPEC.md` 完整性 | `wc -l -c docs/SPEC.md`；`sha256sum docs/SPEC.md` | 0 | `754 82077 docs/SPEC.md`；`b648b0acd5524032a4ca346748c8b64ec0d0c381f799a28c4fd20b5b7cb31d37` | 通过 |
+| 10 | 本地 Markdown 链接 | python 链接检查（README + docs/*.md） | 0 | `files 17 links 495 broken 0` | 通过 |
+| 11 | PUA 评分/等级/绩效数值扫描 | python 正则扫描 README、COURSE_REQUIREMENTS、COURSE_DESIGN_REPORT、COURSE_EVIDENCE_APPENDIX、ENGINEER_TECHNICAL_NOTES、DELIVERY_RECORD、DUAL_PLATFORM_USER_MANUAL、RESTRICTED_ITEMS_VERIFICATION、release README | 0 | 全部 `pua_nums: []`；无任何 PUA 评分/等级/绩效数值 | 通过 |
+| 12 | DOCX 重新打开检查 | python-docx 读取 `docs\COURSE_DESIGN_REPORT.docx` | 0 | `paragraphs: 191 tables: 38 inline_shapes: 9 headings: 42`；`placeholders: 19 {'〔请填写〕'}`；`〔概括五分类任务`=0、`建议完成实验后填写`=0、`〔填写〕`=0、`〔插入`=0、`仅选本方案的组保留本页`=0、`□　方案一`=0、`□　方案二`=0；`scheme_three: True`；`1.446224942287484`=1、`1.4462249417`=0、`记录人〔请填写〕`=3、`作者〔请填写〕`=1、`日期〔请填写〕`=1、`LibreOffice 26.2.7.3`=1 | 通过 |
+| 13 | DOCX 包内 `app.xml` | python zipfile 读取 `docProps/app.xml` | 0 | `Application: python-docx`；`app.xml has Pages: False` | 通过 |
+| 14 | Windows Release 引擎 4 项 | `artifacts\release\bin\win\rose_engine.exe version` / `test-ds` / `test-ae --e-dist 2.0 --trace` / `test-ae --e-dist 1.5` | 0（4 条） | `win sha256=699fb714d169774947c0e787b379b0c4396a1201e9c06cbc65f6b5497fc7f41e`；`version_exit=0`；`win_test_ds_exit=0`，`{"total":34,"passed":34,"failed":0}`；`win_test_ae20_exit=0`，`k3=1/霜霉病 k1=3/健康叶`；`win_test_ae15_exit=0`，`k3=1/霜霉病 tie=3` | 通过 |
+| 15 | Linux Release 引擎 4 项（WSL） | `./artifacts/release/bin/linux/rose_engine version` / `test-ds` / `test-ae --e-dist 2.0 --trace` / `test-ae --e-dist 1.5` | 0（4 条） | `1729cafad56d483fa753d0ad9e104c7d3296dd04aa7906b54c64441a64593ed0`；`linux_version_exit=0`；`linux_test_ds_exit=0`，`{'total': 34, 'passed': 34, 'failed': 0}`；`linux_test_ae20_exit=0`，`k3= 1 霜霉病 k1= 3 健康叶`；`linux_test_ae15_exit=0`，`k3= 1 霜霉病 tie= 3` | 通过 |
+| 16 | PR 状态 | `/home/chy/.local/bin/gh pr list --repo chy747/rose-leaf-disease-detection --state all --json number,title,state` | 0 | `[]` | PR 尚未创建（如实记录；本审查未创建 PR） |
+
+## 4. 前两轮实测记录（仍然有效，二进制/产物未变）
+
+### 4.1 第 2 轮关键命令（R-01～R-08 复核）
+
+| 检查项 | 真实命令 | exit | 真实输出摘要 | 结论 |
+| --- | --- | ---: | --- | --- |
+| 课程自动验收（第 2 轮，02:25:06） | `python -B scripts\course_acceptance_check.py --repo-root . --artifacts artifacts --out %TEMP%\critic_course_recheck.json` | 0 | 42/42 PASS；与仓库正式报告逐 check 对比 `detail diffs: 0` | 通过 |
+| 源码合规 | `python -B -c "from rose_detect.evidence import audit_source_compliance; r=audit_source_compliance(r'C:\Users\13998\OneDrive\Desktop\123'); print('passed', r['passed']); print('python_files_scanned', len(r['python_files_scanned'])); print('banned', r['banned_import_hits']); print('hardcoded', r['hardcoded_path_hits'])"` | 0 | `passed True`；`python_files_scanned 36`；`banned []`；`hardcoded []` | 通过 |
+| 单图在线预测 | `python -B -m rose_detect predict-one --image "C:\Users\13998\OneDrive\Desktop\选题3-数据集\ros\Original_Rose_leaf_Disease_Dataset\Test\Black Sport\Black_Sport (14).jpg" --encoder-ckpt artifacts\train_encoder\models\metric_encoder_convnext_tiny.pt --train-bank artifacts\features\deep_trained\features_deep_trained256.bin --scaler artifacts\validate\scaler.bin --k 1 --beta 0.0 --retrieval-mode balltree --leaf-size 16 --device auto --compare-modes --out-json %TEMP%\critic_pred_k1_recheck.json` | 0 | `pred=0 黑斑病 top1=22 dist=0.010224860657728131 scores=9474.38253006709,0,0,0,0 votes=1,0,0,0,0 tie=1 compare=PASS (0 diffs)`；`query_norm=0.99999999050745` | 通过 |
+| DOCX 构建到仓库外临时目录 | `python -B scripts\build_course_report_docx.py --md docs\COURSE_DESIGN_REPORT.md --out %TEMP%\critic_recheck_docx2\out.docx --log %TEMP%\critic_recheck_docx2\build.log` | 0 | `ok=True exit_code=0 md_bytes=100967 bytes=6946179 paragraphs=191 tables=38 inline_shapes=9 placeholders=〔请填写〕` | 通过 |
+| Release manifest 字节数/SHA-256 | python 现算 `artifacts/release/bin/win/rose_engine.exe` 与 `artifacts/release/bin/linux/rose_engine` | 0 | win `248940/248940 match True`、`699fb714… match True`；linux `168832/168832 match True`、`1729cafa… match True` | 通过 |
+| Release 引擎 11 项验收（`ROSE_ENGINE`=Windows Release） | `python -B scripts\acceptance_check.py --dataset-root "C:\Users\13998\OneDrive\Desktop\选题3-数据集\ros" --artifacts artifacts --out-dir %TEMP%\critic_release_acceptance` | 0 | `{"passed": true, "total": 11, "passed_count": 11, "failed_count": 0}` | 通过 |
+| LibreOffice 渲染 / PDF | `cat artifacts/logs/restricted_docx_render.log`；`pdfinfo artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf` | 0 | `SOFFICE_EXIT=0`；`Pages: 38`；`Producer: LibreOffice 26.2.7.3 (X86_64)`；A4；`File size: 2895900 bytes`；sha256 `7d33a146…` | 通过 |
+| 受限项补测日志核对 | 读取 `artifacts/logs/restricted_*.log`、`pip_requirements_dry_run*.log`、`artifacts/restricted_checks/*.json` | 0 | Windows CMake 4.5.2 build + `test-ds 34/34`；WSL CMake `CONFIGURE_EXIT=0 BUILD_EXIT=0 VERSION_EXIT=0`；pip `Successfully installed setuptools-81.0.0`、`No broken requirements found.`；WSL 验收 `passed=True 11/11`（2026-12-30 01:40:02）；实验二重跑 `equivalence_gate.passed=true, differences=0`，Linear 473.6032000007108 ms / BallTree 52.20019999984652 ms（9.0728×）；完整流程 `state success exit 0 elapsed 1651.984`、10/10 步 exit 0、新 checkpoint `191b31ed…`、VAL 0.9959349632263184、TEST 489/490；GUI PDF 5,782,207 bytes、8 页 | 与 `docs/RESTRICTED_ITEMS_VERIFICATION.md` 一致 |
+
+### 4.2 硬性要求覆盖与数字真实性（最终汇总）
+
+| 检查项 | 真实命令 / 证据 | exit | 真实输出摘要 | 结论 |
+| --- | --- | ---: | --- | --- |
+| 仅方案三、无方案一/二勾选行或专页 | `course_acceptance_check.py`（RP01–RP03）；python-docx 文本统计 | 0 | RP01/RP02/RP03 PASS；DOCX `方案一`=0、`方案二`=0、`□`=0、`仅选本方案的组保留本页`=0、`〔概括五分类任务`=0、`建议完成实验后填写`=0 | 通过 |
+| 模板 1–7 章、7.5、附录全部落点 | python-docx：191 段、38 表、9 图、42 标题；报告 789 行；`COURSE_REQUIREMENTS.md` RT-01～RT-10 | 0 | 1.1/1.2/1.3、2.1/2.2、3.1/3.2/3.3/3.4（图 S1/S2）、4.1/4.2/4.3、4.4（图 A1/表 A2/图 A3）、5.1/5.2/5.3（图 2）、6.1（图 3）/6.2/6.3、7.1–7.5（表 P1/图 P2/答辩准备）、两个教师附录均在报告中 | 通过 |
+| 任务书硬性技术点 | `artifacts/work_data/accounting.json`、`split_manifest.csv`、`artifacts/exp1/exp1_summary.json`、`artifacts/exp2/verify_equiv.json`、`artifacts/exp2/bench.json`、`artifacts/validate/validate_summary.json`、`metric_encoder_metadata.json`、`pred_one.json`、`predict_batch.json` | 0 | 五类 0–4（335/316/712/668/427）；2,458/5/1,717/246/490/6,868/9,321；seed 42、7:1:2、VAL/TEST 增强 0、增强父样本全部 TRAIN_ORIG；标准化仅训练集 n_train=8585、zero_variance_dims=0；arch=convnext_tiny、embedding_dim=256、backbone_dim=768、best_epoch=8、checkpoint `0e2ec806…`、`test_rows_used_for_training=false`；≥2 种非线性结构（MetricBallTree、TopKMaxHeap、SampleHashIndex、ConfusionGraph）；A–E：K=3→C/D/B→1 霜霉病，K=1→C→3 健康叶，1.5→tie_break_level=3；实验一 450/481/489/489（/490）；实验二 490 样本 0 差异、linear 425.13920000195503 ms vs balltree 47.2774999961257 ms、平均距离 8585→703.361224489796、剪枝率 0.23226641486088273；VAL 14 组 245/246、K*=1/β*=0.0；批量 489/490=0.9979591836734694、行合计 `[67,63,142,134,84]`、唯一误分 2423（4→3） | 通过 |
+| 要求2.doc 四项 | `docs/research/01…05_*.md`、`docs/OPTIMIZATION_REPORT.md`、`docs/DELIVERY_RECORD.md`、`docs/DUAL_PLATFORM_USER_MANUAL.md`、`docs/ENGINEER_TECHNICAL_NOTES.md`、`docs/COURSE_DESIGN_REPORT.md`、`artifacts/release/**`、`docs/RESTRICTED_ITEMS_VERIFICATION.md` | 0 | 联网检索与 47 项候选裁决、Supervisor–Worker–Critic 记录、指定数据集 `…\选题3-数据集\ros` 训练测试、两平台 Release 引擎实际编译（win 248,940 bytes / linux 168,832 bytes）、README/乙方说明书/工程师说明/实验报告（独立完成）均存在；PR 尚未创建 | 通过（PR 待 Lead 执行） |
+| 仪表盘与 SPEC | `sha256sum artifacts/report/dashboard.html docs/SPEC.md` | 0 | 仪表盘 11,512,897 bytes / `0039f0973978338b92efa76f49a53f352091ba54b40efdf3760aa217f68f68a9`，与 `build_report.log` 一致，10 章节 / 33 图 / 0 外链；SPEC 754 行 / 82,077 bytes / `b648b0acd5524032a4ca346748c8b64ec0d0c381f799a28c4fd20b5b7cb31d37` | 通过 |
+
+## 5. 最终快照（被审查交付物）
+
+| 文件 | bytes | 行 | SHA-256 | 最后修改 |
+| --- | ---: | ---: | --- | --- |
+| `docs/COURSE_DESIGN_REPORT.md` | 100,967 | 789 | `2cebc6ee33cd1a2dbebb1792fbc5f4e9bce9f3d9da235a74bd18ca6d89484644` | 2026-12-30 01:59:25 |
+| `docs/COURSE_DESIGN_REPORT.docx` | 6,946,179 | — | `004c0d8866e1bb3366ac2cdc3a059ab205185ed6055d4e4cd9bfa5b58a7be393` | 2026-12-30 02:00:22 |
+| `docs/COURSE_REQUIREMENTS.md` | 63,021 | 134 | `e8f6b3b547294d9cdf6dedef051289f91b9b21088e7c541f9ddc970049251083` | 2026-12-30 02:43:56 |
+| `docs/COURSE_EVIDENCE_APPENDIX.md` | 69,698 | 702 | `8443f57e9c1dd04948ee8f6af790054f469aaab933d35944bce813faf75d9ace` | 2026-12-30 01:59:25 |
+| `docs/ENGINEER_TECHNICAL_NOTES.md` | 115,678 | 1,033 | `af3a1b5b01abb1ac905526baa308d98cece7bc42200951ae6b99b0fd656e5ffa` | 2026-12-30 02:43:29 |
+| `docs/DELIVERY_RECORD.md` | 27,523 | 190 | `999c15cf128531380c37f4c2d36aa363314a1583760cda52491f67403286c69a` | 2026-12-30 02:43:56 |
+| `docs/DUAL_PLATFORM_USER_MANUAL.md` | 47,300 | 728 | `eca864231c7a07025ec06a4a68b0a42d061c851f34502de6e2545f115a3da044` | 2026-12-30 02:44:12 |
+| `docs/RESTRICTED_ITEMS_VERIFICATION.md` | 12,829 | 129 | `1f88d1d91cae5d6748bcdcf30a44d24ebd548582ae1838b01a18c35efb1877b2` | 2026-12-30 02:27:53 |
+| `README.md` | 64,845 | 806 | `7fed97f2e766d61978942ed5d431681c0123d2a795cceeef98f0865c1b5e5997` | 2026-12-30 02:18:35 |
+| `artifacts/report/dashboard.html` | 11,512,897 | — | `0039f0973978338b92efa76f49a53f352091ba54b40efdf3760aa217f68f68a9` | 2026-12-30 02:44:03 |
+| `docs/SPEC.md` | 82,077 | 754 | `b648b0acd5524032a4ca346748c8b64ec0d0c381f799a28c4fd20b5b7cb31d37` | 2026-12-28 22:53:35 |
+| `scripts/course_acceptance_check.py` | 80,013 | — | `f1b8b0b37a9f7d5006746f140ae78778b1b1cd9fc72fb76935ee2e320ef40d04` | 2026-12-30 01:31:51 |
+| `scripts/build_course_report_docx.py` | 22,763 | — | `5783287cde9315e8498042f9dd6a56d130d2077d8ce7e806ef6866379878c39d` | 2026-12-30 01:32:35 |
+| `scripts/build_release.py` | 27,753 | — | `c9c9fde215d13dd07f5d9d5afd873d11b3baa63f2c491b61bda82e2ce2e03582` | 2026-12-30 00:31:08 |
+| `artifacts/course_acceptance/course_acceptance_report.json` | 20,105 | — | `b407de555572435f845838c3bc28f4849c084c4cc056dd0e9c0415415ae0a130` | 2026-12-30 02:44:31 |
+| `artifacts/release/RELEASE_MANIFEST.json` | 12,643 | — | `e9650a362caec7f0bc4c73f59983b97ced8ce169d0a2b789a54784e1e847aa7c` | 2026-12-30 00:37:08 |
+
+> 审查快照时间：2026-12-30 02:45:41 +08:00。`docs/CRITIC_REPORT_COURSE.md` 自身在写入后不再参与被测文件哈希。
+
+## 6. 受限 / 未验证项（如实记录）
+
+1. **Microsoft Word 页面级分页未核对**：本机未安装 Microsoft Word；已用 LibreOffice 26.2.7.3 headless 渲染 38 页 PDF（exit 0，`artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf`，sha256 `7d33a146…`）并抽查 `docs/screenshots/course_report_page_01/10/17.png`（本审查目视核对第 1 页：封面基本信息表与“☑ 方案三”）。报告 §7.4、附录 §8 第 8 条、工程师说明 §10.6 均已披露。注：`soffice` 为 Lead 通过 apt 系统级安装（`/usr/bin/soffice`，Ubuntu 26.04.1 LTS），不属于仓库文件变更。
+2. **`scripts/build_dist.py` / `scripts/run_dist_pipeline.py` 未在本轮重跑**：两套仓库外 dist 的既有证据保留在 `docs/DIST_DELIVERY.md`、`artifacts/dist/dist_status.json`（Windows/WSL 均 `pipeline_passed=true`、`all_steps_exit_zero=true`、TEST 489/490）。
+3. **未重新执行 GPU 训练 / 真实浏览器点击 / WSL 验收**：本轮通过读取与核对 Lead 生成的原始日志、JSON、PDF、截图验证（见 §4.1、`docs/RESTRICTED_ITEMS_VERIFICATION.md`）；未由本 Critic 重新跑 GPU 训练或浏览器（报告 §5 的受限项补测为 Lead 执行）。
+4. **未重跑完整 86 项 Python 测试**：本审查两次独立运行 `tests/test_report.py`（8/8，exit 0）与 `tests/test_artifacts_integrity.py`（7/7，exit 0）；`artifacts/logs/python_tests.log` 记录 8 个文件 86/86 全部通过，`artifacts/logs/release_python_tests.log` 记录 `TOTAL_FILES=8 ... ALL_EXIT_ZERO=True`。
+5. **GitHub PR 尚未创建**：`gh pr list ... --state all` → `[]`，exit 0；Lead 将在本报告给出最终结论后创建 PR 并更新记录。
+6. **现场答辩 / 教师填写附录**：属课程现场环节，不适用自动验证。
+
+## 7. 验证过程说明（透明记录）
+
+- 第 2 轮复核时，为验证 R-06 执行过一次 `build_course_report_docx.py --out %TEMP%\…` 但未显式传 `--log`，脚本默认写入 `artifacts/logs/course_report_build.log`（02:25:51）；随即恢复为正式构建应有内容（`command` 为正式命令、`docx` 为 `docs/COURSE_DESIGN_REPORT.docx`、`sha256` 为正式 DOCX 的 `004c0d88…`、2,597 bytes 与原始一致），之后临时构建均显式把 `--log` 指向 `%TEMP%`。第 3 轮未再写入除 `docs/CRITIC_REPORT_COURSE.md` 以外的任何文件。
+- 第 3 轮所有临时输出（`%TEMP%\critic_course_final3.json`、`%TEMP%\critic_recheck_docx2\`、`%TEMP%\critic_docx_final3.py` 等）均已删除。
+- 本报告所有结论基于 2026-12-30 02:45:41 +08:00 的磁盘快照；审查期间 Lead 的并发修改（最后为 02:44:31 的 `artifacts/course_acceptance/course_acceptance_report.json` 与 02:44:12 的 `docs/DUAL_PLATFORM_USER_MANUAL.md`）已包含在快照内。
+
+## 8. 最终结论
+
+**最终裁决：APPROVE**
+
+- 第 1 轮 R-01～R-08 与第 2 轮 R-09～R-11 **全部修复并经独立复核关闭**（§2）。
+- 42/42 课程自动验收在本审查独立运行下通过（exit 0，02:45:41，与仓库正式报告一致）；`tests/test_report.py` 8/8（exit 0）；`tests/test_artifacts_integrity.py` 7/7（exit 0）；Release 两平台引擎 4 项检查全部 exit 0；`RELEASE_MANIFEST.json` 的字节数/SHA-256 与磁盘一致；`docs/SPEC.md` 仍为 754 行 / 82,077 bytes / `b648b0ac…`；`artifacts/report/dashboard.html` 为 11,512,897 bytes / `0039f097…`，与 `build_report.log` 一致，10 章节、33 张 base64 图、零外链；`docs/DUAL_PLATFORM_USER_MANUAL.md:293` 已同步；无 PUA 评分/等级/绩效数值。
+- **剩余风险（不阻塞放行）**：Microsoft Word 中的页面级分页未在 Word 中核对（LibreOffice 38 页替代，已披露）；`scripts/build_dist.py` / `scripts/run_dist_pipeline.py` 未在本轮重跑（既有两套 dist 证据保留）；GitHub PR 尚未创建，待 Lead 执行。

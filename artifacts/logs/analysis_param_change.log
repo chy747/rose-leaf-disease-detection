@@ -1,0 +1,116 @@
+================================================================================
+[CONFIG] k1_beta0_balltree
+[COMMAND] python -B -m rose_detect predict-one --image "C:\Users\13998\OneDrive\Desktop\选题3-数据集\ros\Original_Rose_leaf_Disease_Dataset\Test\Black Sport\Black_Sport (14).jpg" --encoder-ckpt artifacts\train_encoder\models\metric_encoder_convnext_tiny.pt --train-bank artifacts\features\deep_trained\features_deep_trained256.bin --scaler artifacts\validate\scaler.bin --k 1 --beta 0.0 --retrieval-mode balltree --leaf-size 16 --device auto --out-json artifacts\analysis\param_change\k1_beta0_balltree\pred_one.json --trace-out artifacts\analysis\param_change\k1_beta0_balltree\trace_one.json --figure-out artifacts\analysis\param_change\k1_beta0_balltree\fig.png --compare-modes
+[EXIT_CODE] 0
+[ELAPSED_MS] 8484
+[STDOUT_FILE] artifacts\analysis\param_change\k1_beta0_balltree\stdout.txt (11668 chars)
+[STDERR_FILE] artifacts\analysis\param_change\k1_beta0_balltree\stderr.txt (0 chars)
+[STDOUT_TAIL]
+          }
+        },
+        "equivalent": true,
+        "differences": 0,
+        "max_distance_diff": 0,
+        "equivalence": "PASS (0 diffs)"
+      }
+    },
+    "trace_out": "artifacts\\analysis\\param_change\\k1_beta0_balltree\\trace_one.json",
+    "figure": "artifacts\\analysis\\param_change\\k1_beta0_balltree\\fig.png"
+  }
+}
+[STDERR_TAIL]
+
+[OUT_FILES]
+fig.png 3156883
+pred_one.json 10376
+stderr.txt 0
+stdout.txt 11714
+trace_one.json 67774
+
+================================================================================
+[CONFIG] k1_beta0_linear
+[COMMAND] python -B -m rose_detect predict-one --image "C:\Users\13998\OneDrive\Desktop\选题3-数据集\ros\Original_Rose_leaf_Disease_Dataset\Test\Black Sport\Black_Sport (14).jpg" --encoder-ckpt artifacts\train_encoder\models\metric_encoder_convnext_tiny.pt --train-bank artifacts\features\deep_trained\features_deep_trained256.bin --scaler artifacts\validate\scaler.bin --k 1 --beta 0.0 --retrieval-mode linear --leaf-size 16 --device auto --out-json artifacts\analysis\param_change\k1_beta0_linear\pred_one.json --trace-out artifacts\analysis\param_change\k1_beta0_linear\trace_one.json --figure-out artifacts\analysis\param_change\k1_beta0_linear\fig.png --compare-modes
+[EXIT_CODE] 0
+[ELAPSED_MS] 7852
+[STDOUT_FILE] artifacts\analysis\param_change\k1_beta0_linear\stdout.txt (11657 chars)
+[STDERR_FILE] artifacts\analysis\param_change\k1_beta0_linear\stderr.txt (0 chars)
+[STDOUT_TAIL]
+          }
+        },
+        "equivalent": true,
+        "differences": 0,
+        "max_distance_diff": 0,
+        "equivalence": "PASS (0 diffs)"
+      }
+    },
+    "trace_out": "artifacts\\analysis\\param_change\\k1_beta0_linear\\trace_one.json",
+    "figure": "artifacts\\analysis\\param_change\\k1_beta0_linear\\fig.png"
+  }
+}
+[STDERR_TAIL]
+
+[OUT_FILES]
+fig.png 3155133
+pred_one.json 10365
+stderr.txt 0
+stdout.txt 11703
+trace_one.json 3359
+
+================================================================================
+[CONFIG] k3_beta0_balltree
+[COMMAND] python -B -m rose_detect predict-one --image "C:\Users\13998\OneDrive\Desktop\选题3-数据集\ros\Original_Rose_leaf_Disease_Dataset\Test\Black Sport\Black_Sport (14).jpg" --encoder-ckpt artifacts\train_encoder\models\metric_encoder_convnext_tiny.pt --train-bank artifacts\features\deep_trained\features_deep_trained256.bin --scaler artifacts\validate\scaler.bin --k 3 --beta 0.0 --retrieval-mode balltree --leaf-size 16 --device auto --out-json artifacts\analysis\param_change\k3_beta0_balltree\pred_one.json --trace-out artifacts\analysis\param_change\k3_beta0_balltree\trace_one.json --figure-out artifacts\analysis\param_change\k3_beta0_balltree\fig.png
+[EXIT_CODE] 0
+[ELAPSED_MS] 8204
+[STDOUT_FILE] artifacts\analysis\param_change\k3_beta0_balltree\stdout.txt (9732 chars)
+[STDERR_FILE] artifacts\analysis\param_change\k3_beta0_balltree\stderr.txt (0 chars)
+[STDOUT_TAIL]
+        "comparisons": 612,
+        "swaps_or_moves": 18,
+        "nodes_visited": 199,
+        "nodes_pruned": 36,
+        "points_pruned_annular": 249,
+        "extra_bytes": 144
+      }
+    },
+    "trace_out": "artifacts\\analysis\\param_change\\k3_beta0_balltree\\trace_one.json",
+    "figure": "artifacts\\analysis\\param_change\\k3_beta0_balltree\\fig.png"
+  }
+}
+[STDERR_TAIL]
+
+[OUT_FILES]
+fig.png 3196145
+pred_one.json 8674
+stderr.txt 0
+stdout.txt 9766
+trace_one.json 71508
+
+================================================================================
+[CONFIG] k3_beta05_balltree
+[COMMAND] python -B -m rose_detect predict-one --image "C:\Users\13998\OneDrive\Desktop\选题3-数据集\ros\Original_Rose_leaf_Disease_Dataset\Test\Black Sport\Black_Sport (14).jpg" --encoder-ckpt artifacts\train_encoder\models\metric_encoder_convnext_tiny.pt --train-bank artifacts\features\deep_trained\features_deep_trained256.bin --scaler artifacts\validate\scaler.bin --k 3 --beta 0.5 --retrieval-mode balltree --leaf-size 16 --device auto --out-json artifacts\analysis\param_change\k3_beta05_balltree\pred_one.json --trace-out artifacts\analysis\param_change\k3_beta05_balltree\trace_one.json --figure-out artifacts\analysis\param_change\k3_beta05_balltree\fig.png
+[EXIT_CODE] 0
+[ELAPSED_MS] 8007
+[STDOUT_FILE] artifacts\analysis\param_change\k3_beta05_balltree\stdout.txt (9736 chars)
+[STDERR_FILE] artifacts\analysis\param_change\k3_beta05_balltree\stderr.txt (0 chars)
+[STDOUT_TAIL]
+        "comparisons": 612,
+        "swaps_or_moves": 18,
+        "nodes_visited": 199,
+        "nodes_pruned": 36,
+        "points_pruned_annular": 249,
+        "extra_bytes": 144
+      }
+    },
+    "trace_out": "artifacts\\analysis\\param_change\\k3_beta05_balltree\\trace_one.json",
+    "figure": "artifacts\\analysis\\param_change\\k3_beta05_balltree\\fig.png"
+  }
+}
+[STDERR_TAIL]
+
+[OUT_FILES]
+fig.png 3200174
+pred_one.json 8678
+stderr.txt 0
+stdout.txt 9770
+trace_one.json 71510
+

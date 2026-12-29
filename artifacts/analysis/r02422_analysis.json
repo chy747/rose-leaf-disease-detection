@@ -1,0 +1,255 @@
+{
+  "sample_id": 2423,
+  "display_id": "R02422",
+  "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (70).jpg",
+  "image_path": "C:\\Users\\13998\\OneDrive\\Desktop\\选题3-数据集\\ros\\Original_Rose_leaf_Disease_Dataset\\Train\\Insect Hole\\Insect_Hole (70).jpg",
+  "split": "TEST",
+  "true_label": 4,
+  "true_label_en": "Insect Hole",
+  "true_label_zh": "虫孔",
+  "pred_label": 3,
+  "pred_label_en": "Healthy Leaf",
+  "pred_label_zh": "健康叶",
+  "top1_neighbor_id": 7852,
+  "top1_dist": 0.043463871116496085,
+  "top1_dist_online_predict_one": 0.0434638465131437,
+  "top1_dist_source": "C 引擎 predict-one --k 8585 --mode linear（查询向量取自 bank 行 sample_id=2423 的原始 256 维特征，经 scaler.bin 变换）与 trace-one --sample-id 2423 --k 5 一致；predict-one --image 在线编码得到 0.0434638465131437，差异来自在线查询向量与 bank 存取向量的最大绝对差 4.470348358154297e-08。",
+  "top5_neighbors": [
+    {
+      "rank": 1,
+      "sample_id": 7852,
+      "label": 3,
+      "label_en": "Healthy Leaf",
+      "label_zh": "健康叶",
+      "dist": 0.043463871116496085,
+      "display_id": "A01929_3",
+      "split": "TRAIN_AUG",
+      "parent_orig_id": 1930,
+      "aug_tag": 3,
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (489).jpg",
+      "online_dist": 0.0434638465131437
+    },
+    {
+      "rank": 2,
+      "sample_id": 1588,
+      "label": 3,
+      "label_en": "Healthy Leaf",
+      "label_zh": "健康叶",
+      "dist": 0.0507508823754076,
+      "display_id": "R01587",
+      "split": "TRAIN_ORIG",
+      "parent_orig_id": 0,
+      "aug_tag": 0,
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (180).jpg",
+      "online_dist": 0.05075064564742503
+    },
+    {
+      "rank": 3,
+      "sample_id": 6879,
+      "label": 3,
+      "label_en": "Healthy Leaf",
+      "label_zh": "健康叶",
+      "dist": 0.05133996559503303,
+      "display_id": "A01587_2",
+      "split": "TRAIN_AUG",
+      "parent_orig_id": 1588,
+      "aug_tag": 2,
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (180).jpg",
+      "online_dist": 0.05133970700947453
+    },
+    {
+      "rank": 4,
+      "sample_id": 6514,
+      "label": 3,
+      "label_en": "Healthy Leaf",
+      "label_zh": "健康叶",
+      "dist": 0.051989594789006485,
+      "display_id": "A01448_1",
+      "split": "TRAIN_AUG",
+      "parent_orig_id": 1449,
+      "aug_tag": 1,
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (55).jpg",
+      "online_dist": 0.051989317684819424
+    },
+    {
+      "rank": 5,
+      "sample_id": 6593,
+      "label": 3,
+      "label_en": "Healthy Leaf",
+      "label_zh": "健康叶",
+      "dist": 0.05199218171763104,
+      "display_id": "A01480_4",
+      "split": "TRAIN_AUG",
+      "parent_orig_id": 1481,
+      "aug_tag": 4,
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (84).jpg",
+      "online_dist": 0.05199210304988569
+    }
+  ],
+  "nearest_class4_sample_id": 8403,
+  "nearest_class4_dist": 1.48968881340398,
+  "nearest_class3_sample_id": 7852,
+  "nearest_class3_dist": 0.043463871116496085,
+  "class4_count": 1480,
+  "class3_count": 2335,
+  "class_prior_counts_in_train_pool": {
+    "total": 8585,
+    "class_0": 1170,
+    "class_1": 1105,
+    "class_2": 2495,
+    "class_3": 2335,
+    "class_4": 1480
+  },
+  "top5_label_counts": {
+    "class_3": 5,
+    "class_4": 0
+  },
+  "top10_all_class3": true,
+  "class3_to_class4_gap": 1.446224942287484,
+  "online_query_vector_vs_bank_row_max_abs_diff": 4.470348358154297e-08,
+  "online_predict_one": {
+    "k": 5,
+    "beta": 0.0,
+    "mode": "balltree",
+    "leaf_size": 16,
+    "query_vector_norm": 0.9999999903155993,
+    "pred_label": 3,
+    "pred_zh": "健康叶",
+    "k_used": 5,
+    "tie_break_level": 1,
+    "scores": [
+      0,
+      0,
+      0,
+      2036.063220804347,
+      0
+    ],
+    "votes": [
+      0,
+      0,
+      0,
+      5,
+      0
+    ],
+    "dist_sum": [
+      0,
+      0,
+      0,
+      0.24953561990474837,
+      0
+    ],
+    "ops": {
+      "dist_calcs": 287,
+      "comparisons": 442,
+      "swaps_or_moves": 39,
+      "nodes_visited": 135,
+      "nodes_pruned": 40,
+      "points_pruned_annular": 112,
+      "extra_bytes": 240
+    },
+    "out_json": "artifacts/analysis/r02422_predict.json"
+  },
+  "full_k_linear_from_bank_row": {
+    "k_requested": 8585,
+    "k_used": 8585,
+    "mode": "linear",
+    "pred_label": 3,
+    "pred_zh": "健康叶",
+    "scores": [
+      434.96710091986023,
+      401.413809581037,
+      815.9282239418108,
+      259438.00156532627,
+      624.1846919230871
+    ],
+    "votes": [
+      1170,
+      1105,
+      2495,
+      2335,
+      1480
+    ],
+    "dist_sum": [
+      1918.9422828712986,
+      1833.4132834527304,
+      4362.998645355429,
+      233.99769760444863,
+      2279.078159207724
+    ],
+    "neighbors_total": 8585,
+    "ops": {
+      "dist_calcs": 8585,
+      "comparisons": 200419,
+      "swaps_or_moves": 125295,
+      "nodes_visited": 0,
+      "nodes_pruned": 0,
+      "points_pruned_annular": 0,
+      "extra_bytes": 412080
+    },
+    "out_json": "artifacts/analysis/r02422_fullk_predict_one.json",
+    "query_bin": "artifacts/analysis/r02422_query_from_bank.bin"
+  },
+  "trace_one_bank": {
+    "steps_count": 138,
+    "pred_label": 3,
+    "pred_zh": "健康叶",
+    "k_used": null,
+    "dist_sum": [
+      0,
+      0,
+      0,
+      0.24953649559357421,
+      0
+    ],
+    "out_json": "artifacts/analysis/r02422_trace_bank.json"
+  },
+  "method": {
+    "feature_bank": "artifacts/features/deep_trained/features_deep_trained256.bin",
+    "scaler": "artifacts/validate/scaler.bin",
+    "scaler_reference": "rose_detect.features_io.apply_scaler_like_c（与 C 引擎 rose_scaler_transform_one 相同的 double 计算后转 float32，再按 C 引擎 rose_l2_distance 的双精度累加计算欧氏距离）",
+    "search_pool": "TRAIN_ORIG (split=0) + TRAIN_AUG (split=3)，共 8585 行；VAL (split=1) 与 TEST (split=2) 已被引擎过滤，查询样本 sample_id=2423 (split=2 TEST) 不在检索库中"
+  },
+  "commands": {
+    "predict_one_image": "C:\\Users\\13998\\OneDrive\\Desktop\\选题3-数据集\\ros\\Original_Rose_leaf_Disease_Dataset\\Train\\Insect Hole\\Insect_Hole (70).jpg",
+    "log_file": "artifacts/logs/analysis_r02422.log"
+  },
+  "outputs": {
+    "predict_one_json": "artifacts/analysis/r02422_predict.json",
+    "trace_one_json": "artifacts/analysis/r02422_trace.json",
+    "figure": "artifacts/analysis/r02422_fig.png",
+    "full_k_json": "artifacts/analysis/r02422_fullk_predict_one.json",
+    "trace_bank_json": "artifacts/analysis/r02422_trace_bank.json",
+    "log": "artifacts/logs/analysis_r02422.log"
+  },
+  "explanation": "可观察证据：sample_id=2423 / R02422 的真实标签为 4 虫孔（manifest: label_id=4, label_zh=虫孔, split=TEST, Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (70).jpg）。用 predict-one 对真实图片做在线预测（K=5, beta=0.0, retrieval-mode=balltree, leaf-size=16）得到 pred_label=3 Healthy Leaf 健康叶，k_used=5，votes=[0,0,0,5,0]，scores=[0,0,0,2036.063220804347,0]，dist_sum=[0,0,0,0.24953561990474837,0]，tie_break_level=1。C 引擎从 bank 行取查询特征做 K=8585 线性全量检索（与 trace-one --sample-id 2423 --k 5 的 Top-5 逐位一致）：Top-5 邻居为 7852(健康叶, 0.043463871116496085)、1588(健康叶, 0.0507508823754076)、6879(健康叶, 0.05133996559503303)、6514(健康叶, 0.051989594789006485)、6593(健康叶, 0.05199218171763104)；Top-10 全部为健康叶。最近健康叶（label=3）为 sample_id=7852，距离 0.043463871116496085（训练池 class 3 共 2335 个样本）；最近虫孔（label=4）为 sample_id=8403，距离 1.48968881340398（训练池 class 4 共 1480 个样本），两者间隔 1.4462249422874839。可能原因：在微调后的 256 维 ConvNeXt-Tiny 度量特征空间里，这张虫孔图像的整图特征与训练集健康叶特征高度接近（Top-5/Top-10 近邻全是健康叶，最近健康叶距离仅为最近虫孔距离的约 1/34），模型对整图做全局平均池化，没有虫孔位置的定位或局部特征分支；同时训练集含 5× 增强，Top-10 中 1588、6879、6881、6878 为同一父原图(1588)的多个增强版本，7852、7853 为父原图(1930)的增强版本。以上为距离与索引中可直接观察的事实；至于虫孔本身是否太小/叶面整体更接近健康叶，属于对图像内容的可能解释，未做像素级定位验证，不能作为已证结论。",
+  "batch_verification": {
+    "command": "python -B -m rose_detect predict-batch --feature-bank artifacts\\features\\deep_trained\\features_deep_trained256.bin --manifest artifacts\\work_data\\split_manifest.csv --k 1 --beta 0.0 --retrieval-mode balltree --out-dir artifacts\\analysis\\predict_batch_verify --scaler artifacts\\validate\\scaler.bin",
+    "exit_code": 0,
+    "total": 490,
+    "correct": 489,
+    "accuracy": 0.9979591836734694,
+    "unique_misclassified": {
+      "sample_id": 2423,
+      "display_id": "R02422",
+      "true_label": 4,
+      "pred_label": 3,
+      "top1_neighbor_id": 7852,
+      "top1_dist": 0.043463871116496085
+    },
+    "out_dir": "artifacts/analysis/predict_batch_verify",
+    "misclassified_csv": "artifacts/analysis/predict_batch_verify/misclassified_test.csv",
+    "stdout_file": "artifacts/analysis/predict_batch_verify_stdout.json",
+    "matches_official_artifacts_predict_batch": true
+  },
+  "image_size": [
+    3056,
+    3056
+  ],
+  "image_mode": "RGB",
+  "image_format": "JPEG",
+  "image_bytes": 625483,
+  "image_sha256": "20f2d996de4f0c51d2c763ea6bfad78464894dfdb08c93e0b203411f8aa3668b",
+  "manifest_sha256": "20f2d996de4f0c51d2c763ea6bfad78464894dfdb08c93e0b203411f8aa3668b",
+  "image_sha256_matches_manifest": true,
+  "class4_over_class3_distance_ratio": 34.274186241054586
+}

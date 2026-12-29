@@ -747,7 +747,15 @@ def collect_report_data(artifacts_dir: Path) -> Dict[str, Any]:
     extra_images: List[Dict[str, Any]] = []
     known_hashes = {f.get("sha256") for f in figures.values() if f.get("sha256")}
     if root.is_dir():
-        _console_runtime_dirs = {"console_outputs", "console_uploads", "console_reports"}
+        # Auxiliary runtime/research directories are intentionally excluded from
+        # the static dashboard: console scratch dirs are regenerated on demand
+        # and analysis figures are indexed in the course evidence appendix.
+        _auxiliary_dirs = {
+            "console_outputs",
+            "console_uploads",
+            "console_reports",
+            "analysis",
+        }
         for png_path in sorted(root.rglob("*.png")):
             if len(extra_images) >= 12:
                 break
@@ -755,7 +763,7 @@ def collect_report_data(artifacts_dir: Path) -> Dict[str, Any]:
                 _rel_parts = png_path.relative_to(root).parts
             except Exception:
                 _rel_parts = ()
-            if _rel_parts and _rel_parts[0] in _console_runtime_dirs:
+            if _rel_parts and _rel_parts[0] in _auxiliary_dirs:
                 continue
             info = _file_info(png_path, root, source="discovered")
             if not info.get("exists"):

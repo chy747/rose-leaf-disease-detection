@@ -1,0 +1,12 @@
+Requirement already satisfied: numpy==2.3.5 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from -r requirements.txt (line 4)) (2.3.5)
+Requirement already satisfied: pillow==12.3.0 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from -r requirements.txt (line 5)) (12.3.0)
+Requirement already satisfied: matplotlib==3.11.2 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from -r requirements.txt (line 6)) (3.11.2)
+Requirement already satisfied: scipy==1.18.1 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from -r requirements.txt (line 7)) (1.18.1)
+Requirement already satisfied: pandas==3.0.1 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from -r requirements.txt (line 8)) (3.0.1)
+Requirement already satisfied: scikit-image==0.26.0 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from -r requirements.txt (line 9)) (0.26.0)
+Requirement already satisfied: torch==2.11.0+cu128 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from -r requirements.txt (line 11)) (2.11.0+cu128)
+Requirement already satisfied: torchvision==0.26.0+cu128 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from -r requirements.txt (line 12)) (0.26.0+cu128)
+Requirement already satisfied: pytest in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from -r requirements.txt (line 15)) (9.2.0)
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3.1
+[notice] To update, run: python.exe -m pip install --upgrade pip

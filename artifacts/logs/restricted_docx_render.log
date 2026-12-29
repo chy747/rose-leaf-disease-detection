@@ -1,0 +1,7 @@
+convert /mnt/c/Users/13998/OneDrive/Desktop/123/docs/COURSE_DESIGN_REPORT.docx as a Writer document -> /mnt/c/Users/13998/AppData/Local/Temp/rose_lo_out/COURSE_DESIGN_REPORT.pdf using filter : writer_pdf_Export
+SOFFICE_EXIT=0
+Title:           《数据结构》课程设计报告：基于机器视觉的玫瑰花叶病虫害检测系统
+Author:          〔请填写〕
+Producer:        LibreOffice 26.2.7.3 (X86_64)
+Pages:           38
+7d33a1463e141eb0203fbd4f809224621db639a427505c82f28eee590c963277  /mnt/c/Users/13998/AppData/Local/Temp/rose_lo_out/COURSE_DESIGN_REPORT.pdf

@@ -1,0 +1,110 @@
+{
+  "command": "exp2-structures",
+  "ok": true,
+  "summary": {
+    "experiment": "exp2-structures",
+    "deep_trained_bank": "artifacts\\features\\deep_trained\\features_deep_trained256.bin",
+    "scaler_bin": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_exp2_rerun\\scaler.bin",
+    "fit_scaler": {
+      "command": "fit-scaler",
+      "ok": true,
+      "status": 0,
+      "feat_dim": 256,
+      "num_samples_in_bank": 9321,
+      "n_train": 8585,
+      "include_aug": 1,
+      "enable_fisher": 1,
+      "train_class_counts": [
+        1170,
+        1105,
+        2495,
+        2335,
+        1480
+      ],
+      "zero_variance_dims": 0,
+      "fisher_weight_min": 0.4093947777659364,
+      "fisher_weight_max": 1.8053382159946032,
+      "fisher_weight_mean": 0.9635780090468146,
+      "eps_std": 1e-08,
+      "fisher_gamma": 0.25,
+      "out": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_exp2_rerun\\scaler.bin"
+    },
+    "verify_equiv_json": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_exp2_rerun\\verify_equiv.json",
+    "bench_json": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_exp2_rerun\\bench.json",
+    "bench_stdout": "{\"command\":\"bench\",\"ok\":true,\"status\":0,\"out\":\"C:\\\\Users\\\\13998\\\\AppData\\\\Local\\\\Temp\\\\rose_exp2_rerun\\\\bench.json\",\"linear_median_ms\":473.60320000071079,\"balltree_median_ms\":52.200199999846518,\"linear_avg_dist_calcs\":8585,\"balltree_avg_dist_calcs\":703.36122448979597,\"prune_rate\":0.23226641486088273,\"equivalence_gate\":\"PASS\"}",
+    "figure_exp2": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_exp2_rerun\\figures\\fig2_exp2_bench.png",
+    "verify_equiv": {
+      "command": "verify-equiv",
+      "ok": true,
+      "status": 0,
+      "k": 1,
+      "beta": 0,
+      "split": "test",
+      "samples_checked": 490,
+      "modes": [
+        "linear",
+        "balltree",
+        "fullsort"
+      ],
+      "differences": 0,
+      "prediction_mismatches": 0,
+      "topk_mismatches": 0,
+      "max_distance_diff": 0,
+      "tolerance": 1e-09,
+      "pairwise": [
+        {
+          "left": "linear",
+          "right": "balltree",
+          "prediction_mismatches": 0,
+          "topk_mismatches": 0,
+          "max_distance_diff": 0
+        },
+        {
+          "left": "linear",
+          "right": "fullsort",
+          "prediction_mismatches": 0,
+          "topk_mismatches": 0,
+          "max_distance_diff": 0
+        },
+        {
+          "left": "balltree",
+          "right": "fullsort",
+          "prediction_mismatches": 0,
+          "topk_mismatches": 0,
+          "max_distance_diff": 0
+        }
+      ],
+      "lookup_check": {
+        "samples_checked": 9321,
+        "seq_vs_hash_mismatches": 0,
+        "hash_mismatches": 0,
+        "seq_comparisons": 43445181,
+        "hash_comparisons": 10685,
+        "hits": 9321
+      }
+    }
+  },
+  "bench_key_metrics": {
+    "k": 1,
+    "beta": 0,
+    "trials": 3,
+    "preprocess_ms": 0.13080000039190054,
+    "index_build_ms": 105.39129999931902,
+    "equivalence_gate": {
+      "passed": true,
+      "samples_checked": 490,
+      "differences": 0,
+      "max_distance_diff": 0.0,
+      "modes": [
+        "linear",
+        "balltree",
+        "fullsort"
+      ]
+    },
+    "linear_median_ms": 473.6032000007108,
+    "balltree_median_ms": 52.20019999984652,
+    "linear_avg_dist_calcs": 8585,
+    "balltree_avg_dist_calcs": 703.361224489796,
+    "balltree_prune_rate": 0.23226641486088273
+  }
+}

@@ -1,0 +1,177 @@
+================================================================================
+[CONFIG] r02422_predict_k5
+[COMMAND] python -B -m rose_detect predict-one --image "C:\Users\13998\OneDrive\Desktop\选题3-数据集\ros\Original_Rose_leaf_Disease_Dataset\Train\Insect Hole\Insect_Hole (70).jpg" --encoder-ckpt artifacts\train_encoder\models\metric_encoder_convnext_tiny.pt --train-bank artifacts\features\deep_trained\features_deep_trained256.bin --scaler artifacts\validate\scaler.bin --k 5 --beta 0.0 --retrieval-mode balltree --leaf-size 16 --device auto --out-json artifacts\analysis\r02422_predict.json --trace-out artifacts\analysis\r02422_trace.json --figure-out artifacts\analysis\r02422_fig.png
+[EXIT_CODE] 0
+[ELAPSED_MS] 8517
+[STDOUT_FILE] artifacts\analysis\r02422_stdout.txt (10136 chars)
+[STDERR_FILE] artifacts\analysis\r02422_stderr.txt (0 chars)
+[STDOUT_TAIL]
+      ],
+      "ops": {
+        "dist_calcs": 287,
+        "comparisons": 442,
+        "swaps_or_moves": 39,
+        "nodes_visited": 135,
+        "nodes_pruned": 40,
+        "points_pruned_annular": 112,
+        "extra_bytes": 240
+      }
+    },
+    "trace_out": "artifacts\\analysis\\r02422_trace.json",
+    "figure": "artifacts\\analysis\\r02422_fig.png"
+  }
+}
+[STDERR_TAIL]
+
+[OUT_FILES]
+r02422_fig.png 3043886
+r02422_predict.json 9036
+r02422_stderr.txt 0
+r02422_stdout.txt 10182
+r02422_trace.json 50871
+
+================================================================================
+[CONFIG] r02422_trace_one_bank_sample
+[COMMAND] .\build\rose_engine.exe trace-one --bank artifacts\features\deep_trained\features_deep_trained256.bin --sample-id 2423 --k 5 --beta 0.0 --mode balltree --include-aug 1 --out artifacts\analysis\r02422_trace_bank.json
+[EXIT_CODE] 0
+[ELAPSED_MS] 142
+[STDOUT_FILE] artifacts\analysis\r02422_trace_bank_stdout.txt (202 chars)
+[STDERR_FILE] artifacts\analysis\r02422_trace_bank_stderr.txt (0 chars)
+[STDOUT_TAIL]
+{"command":"trace-one","ok":true,"status":0,"out":"artifacts\\analysis\\r02422_trace_bank.json","pred_label":3,"pred_en":"Healthy Leaf","pred_zh":"健康叶","k_used":5,"tie_break_level":1,"steps_count":138}
+[STDERR_TAIL]
+
+
+================================================================================
+[CONFIG] r02422_trace_one_bank_sample
+[COMMAND] .\build\rose_engine.exe trace-one --bank artifacts\features\deep_trained\features_deep_trained256.bin --sample-id 2423 --k 5 --beta 0.0 --mode balltree --include-aug 1 --out artifacts\analysis\r02422_trace_bank.json
+[EXIT_CODE] 0
+[ELAPSED_MS] 142
+[STDOUT_FILE] artifacts\analysis\r02422_trace_bank_stdout.txt (202 chars)
+[STDERR_FILE] artifacts\analysis\r02422_trace_bank_stderr.txt (0 chars)
+[STDOUT_TAIL]
+{"command":"trace-one","ok":true,"status":0,"out":"artifacts\\analysis\\r02422_trace_bank.json","pred_label":3,"pred_en":"Healthy Leaf","pred_zh":"健康叶","k_used":5,"tie_break_level":1,"steps_count":138}
+[STDERR_TAIL]
+
+
+================================================================================
+[CONFIG] r02422_fullk_linear_from_bank_row
+[COMMAND] .\build\rose_engine.exe predict-one --train-bank artifacts\features\deep_trained\features_deep_trained256.bin --scaler artifacts\validate\scaler.bin --query-bin artifacts\analysis\r02422_query_from_bank.bin --k 8585 --beta 0.0 --mode linear --include-aug 1 --leaf-size 16
+[EXIT_CODE] 0
+[ELAPSED_MS] 44
+[STDOUT_FILE] artifacts\analysis\r02422_fullk_predict_one.json (1099416 bytes)
+[STDERR_FILE] artifacts\analysis\r02422_fullk_stderr.txt (0 chars)
+[STDOUT_HEAD]
+{"command":"predict-one","ok":true,"status":0,"mode":"linear","k_requested":8585,"k_used":8585,"beta":0,"feat_dim":256,"pred_label":3,"pred_en":"Healthy Leaf","pred_zh":"健康叶","scores":[434.96710091986023,401.41380958103701,815.92822394181076,259438.00156532627,624.18469192308714],"votes":[1170,1105,2495,2335,1480],"dist_sum":[1918.9422828712986,1833.4132834527304,4362.9986453554293,233.99769760444863,2279.0781592077242],"tie_break_level":1,"neighbors":[{"rank":1,"sample_id":7852,"row_idx":7851,"
+[STDERR_TAIL]
+
+
+================================================================================
+[CONFIG] predict_batch_verify
+[COMMAND] python -B -m rose_detect predict-batch --feature-bank artifacts\features\deep_trained\features_deep_trained256.bin --manifest artifacts\work_data\split_manifest.csv --k 1 --beta 0.0 --retrieval-mode balltree --out-dir artifacts\analysis\predict_batch_verify --scaler artifacts\validate\scaler.bin
+[EXIT_CODE] 0
+[ELAPSED_MS] 3168.088
+[STDOUT_BYTES] 2000
+[STDERR_BYTES] 0
+[STDOUT_TAIL]
+
+  "accuracy": 0.9979591836734694,
+  "confusion_matrix": [
+    [
+      67,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      63,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      142,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      134,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      83
+    ]
+  ],
+  "row_totals": [
+    67,
+    63,
+    142,
+    134,
+    84
+  ],
+  "per_class_recall": [
+    1,
+    1,
+    1,
+    1,
+    0.9880952380952381
+  ],
+  "graph_summary": {
+    "num_edges": 1,
+    "total_misclassified": 1,
+    "conservation_ok": true,
+    "top_edges": [
+      {
+        "from": 4,
+        "to": 3,
+        "weight": 1
+      }
+    ],
+    "mutual_pairs": null
+  },
+  "cm_verification": {
+    "manifest_test_counts": [
+      67,
+      63,
+      142,
+      134,
+      84
+    ],
+    "manifest_test_total": 490,
+    "cm_row_totals": [
+      67,
+      63,
+      142,
+      134,
+      84
+    ],
+    "cm_total": 490,
+    "cm_correct": 489,
+    "accuracy_from_cm": 0.9979591836734694,
+    "accuracy_reported": 0.9979591836734694,
+    "checks": {
+      "row_totals_match_manifest_test": true,
+      "total_matches_manifest_test": true,
+      "accuracy_matches_cm": true,
+      "graph_conservation_ok": true,
+      "graph_misclassified_matches_cm": true
+    },
+    "passed": true
+  },
+  "online_offline_json": null,
+  "online_offline_passed": null
+}
+
+[STDERR_TAIL]
+

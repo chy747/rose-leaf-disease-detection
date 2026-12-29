@@ -1,0 +1,67 @@
+================================================================================
+[CONFIG] version
+[COMMAND] .\build\rose_engine.exe version
+[EXIT_CODE] 0
+[ELAPSED_MS] 7.981
+[STDOUT_BYTES] 83
+[STDOUT_SHA256] 867056cda7599697e3ee84648b97b81c48186fd4892c4fe648f3b75bd7fe219c
+[STDERR_BYTES] 0
+[STDOUT_TAIL]
+{"command":"version","ok":true,"version":"1.0.0","protocol":"ROSE_ENGINE_JSON_V1"}
+
+[STDERR_TAIL]
+
+
+================================================================================
+[CONFIG] test_ds
+[COMMAND] .\build\rose_engine.exe test-ds
+[EXIT_CODE] 0
+[ELAPSED_MS] 17.028
+[STDOUT_BYTES] 10690
+[STDOUT_SHA256] adb7e7f7cb618624d1accab254207a1ce966417ce925573dadbab5c36d739dcc
+[STDERR_BYTES] 0
+[STDOUT_TAIL]
+4":[8.6333332061767578,0.13333334028720856],"members":[4,6,5]},{"node_id":3,"left_child":-1,"right_child":-1,"start_idx":0,"count":1,"radius_min":0,"radius_max":0,"depth":2,"is_leaf":true,"center_first4":[5,0],"members":[3]},{"node_id":4,"left_child":7,"right_child":8,"start_idx":1,"count":3,"radius_min":0.26925824091014045,"radius_max":1.967866864733941,"depth":2,"is_leaf":false,"center_first4":[0.25,0.10000000149011612],"members":[7,1,2]},{"node_id":5,"left_child":-1,"right_child":-1,"start_idx":4,"count":1,"radius_min":0,"radius_max":0,"depth":2,"is_leaf":true,"center_first4":[5.5,0.10000000149011612],"members":[4]},{"node_id":6,"left_child":-1,"right_child":-1,"start_idx":5,"count":2,"radius_min":0.24999985098841648,"radius_max":0.24999985098841648,"depth":2,"is_leaf":true,"center_first4":[10.199999809265137,0.15000000596046448],"members":[6,5]},{"node_id":7,"left_child":-1,"right_child":-1,"start_idx":1,"count":1,"radius_min":0,"radius_max":0,"depth":3,"is_leaf":true,"center_first4":[2,1],"members":[7]},{"node_id":8,"left_child":-1,"right_child":-1,"start_idx":2,"count":2,"radius_min":0.26925824091014045,"radius_max":0.26925824091014045,"depth":3,"is_leaf":true,"center_first4":[0.25,0.10000000149011612],"members":[1,2]}]},"s2_heap_before":{"k":3,"size":3,"capacity":3,"invariant_ok":true,"extra_bytes":72,"items":[{"sample_id":1001,"row_idx":0,"label":0,"label_en":"Black Spot","label_zh":"黑斑病","dist":4},{"sample_id":1002,"row_idx":1,"label":1,"label_en":"Downy Mildew","label_zh":"霜霉病","dist":2},{"sample_id":1003,"row_idx":2,"label":3,"label_en":"Healthy Leaf","label_zh":"健康叶","dist":1}]},"s2_heap_after_replace":{"k":3,"size":3,"capacity":3,"invariant_ok":true,"extra_bytes":72,"items":[{"sample_id":1002,"row_idx":1,"label":1,"label_en":"Downy Mildew","label_zh":"霜霉病","dist":2},{"sample_id":1004,"row_idx":3,"label":1,"label_en":"Downy Mildew","label_zh":"霜霉病","dist":1},{"sample_id":1003,"row_idx":2,"label":3,"label_en":"Healthy Leaf","label_zh":"健康叶","dist":1}]}}}
+
+[STDERR_TAIL]
+
+
+================================================================================
+[CONFIG] test_ae_2_0_trace
+[COMMAND] .\build\rose_engine.exe test-ae --e-dist 2.0 --trace
+[EXIT_CODE] 0
+[ELAPSED_MS] 6.504
+[STDOUT_BYTES] 25120
+[STDOUT_SHA256] d9b6f65dfdad45af5bd64906f9052315a09ae8eb243c1b14c4e9182e41e866c2
+[STDERR_BYTES] 0
+[STDOUT_TAIL]
+p_offer","sample":"B","sample_id":1002,"dist":2,"action":"insert","reason":"堆未满，尾插并 sift_up","heap_array_after":[{"sample_id":1001,"name":"A","label":0,"label_en":"Black Spot","label_zh":"黑斑病","dist":4},{"sample_id":1002,"name":"B","label":1,"label_en":"Downy Mildew","label_zh":"霜霉病","dist":2}]},{"step":"04","event":"heap_offer","sample":"C","sample_id":1003,"dist":1,"action":"insert","reason":"堆未满，尾插并 sift_up","heap_array_after":[{"sample_id":1001,"name":"A","label":0,"label_en":"Black Spot","label_zh":"黑斑病","dist":4},{"sample_id":1002,"name":"B","label":1,"label_en":"Downy Mildew","label_zh":"霜霉病","dist":2},{"sample_id":1003,"name":"C","label":3,"label_en":"Healthy Leaf","label_zh":"健康叶","dist":1}]},{"step":"05","event":"heap_offer","sample":"D","sample_id":1004,"dist":1,"action":"replace","reason":"新元素距离更小，替换堆顶并 sift_down","heap_array_after":[{"sample_id":1002,"name":"B","label":1,"label_en":"Downy Mildew","label_zh":"霜霉病","dist":2},{"sample_id":1004,"name":"D","label":1,"label_en":"Downy Mildew","label_zh":"霜霉病","dist":1},{"sample_id":1003,"name":"C","label":3,"label_en":"Healthy Leaf","label_zh":"健康叶","dist":1}]},{"step":"06","event":"heap_offer","sample":"E","sample_id":1005,"dist":2,"action":"reject","reason":"等距且 sample_id 更大，拒绝保留","heap_array_after":[{"sample_id":1002,"name":"B","label":1,"label_en":"Downy Mildew","label_zh":"霜霉病","dist":2},{"sample_id":1004,"name":"D","label":1,"label_en":"Downy Mildew","label_zh":"霜霉病","dist":1},{"sample_id":1003,"name":"C","label":3,"label_en":"Healthy Leaf","label_zh":"健康叶","dist":1}]},{"step":"Final","event":"equal_vote_decision","sorted_neighbors":[{"sample_id":1003,"name":"C","label":3,"label_en":"Healthy Leaf","label_zh":"健康叶","dist":1},{"sample_id":1004,"name":"D","label":1,"label_en":"Downy Mildew","label_zh":"霜霉病","dist":1},{"sample_id":1002,"name":"B","label":1,"label_en":"Downy Mildew","label_zh":"霜霉病","dist":2}],"votes":[0,2,0,1,0],"pred_label":1,"pred_en":"Downy Mildew","pred_zh":"霜霉病","tie_break_level":1}]}
+
+[STDERR_TAIL]
+
+
+================================================================================
+[CONFIG] test_ae_1_5
+[COMMAND] .\build\rose_engine.exe test-ae --e-dist 1.5
+[EXIT_CODE] 0
+[ELAPSED_MS] 7.066
+[STDOUT_BYTES] 22603
+[STDOUT_SHA256] ae73675735ee8dff14ebd49e95bd7f404cbfdf065ada03805c2a6c2672e76da0
+[STDERR_BYTES] 0
+[STDOUT_TAIL]
+","dist":2}]},{"round":3,"sample":"C","sample_id":1003,"label":3,"dist":1,"action":"replace","reason":"新元素距离更小，替换堆顶并 sift_down","heap_size_before":1,"heap_size_after":1,"heap_array_before":[{"sample_id":1002,"name":"B","label":1,"label_en":"Downy Mildew","label_zh":"霜霉病","dist":2}],"heap_array_after":[{"sample_id":1003,"name":"C","label":3,"label_en":"Healthy Leaf","label_zh":"健康叶","dist":1}]},{"round":4,"sample":"D","sample_id":1004,"label":1,"dist":1,"action":"reject","reason":"等距且 sample_id 更大，拒绝保留","heap_size_before":1,"heap_size_after":1,"heap_array_before":[{"sample_id":1003,"name":"C","label":3,"label_en":"Healthy Leaf","label_zh":"健康叶","dist":1}],"heap_array_after":[{"sample_id":1003,"name":"C","label":3,"label_en":"Healthy Leaf","label_zh":"健康叶","dist":1}]},{"round":5,"sample":"E","sample_id":1005,"label":0,"dist":1.5,"action":"reject","reason":"新元素不优于堆顶，丢弃","heap_size_before":1,"heap_size_after":1,"heap_array_before":[{"sample_id":1003,"name":"C","label":3,"label_en":"Healthy Leaf","label_zh":"健康叶","dist":1}],"heap_array_after":[{"sample_id":1003,"name":"C","label":3,"label_en":"Healthy Leaf","label_zh":"健康叶","dist":1}]}],"heap_array_final":[{"sample_id":1003,"name":"C","label":3,"label_en":"Healthy Leaf","label_zh":"健康叶","dist":1}],"sorted_neighbors":[{"rank":1,"sample_id":1003,"name":"C","label":3,"label_en":"Healthy Leaf","label_zh":"健康叶","dist":1}],"votes":[0,0,0,1,0],"dist_sum":[0,0,0,1,0],"score":[0,0,0,1,0],"pred_label":3,"pred_en":"Healthy Leaf","pred_zh":"健康叶","tie_break_level":1,"all_items":[{"sample_id":1001,"name":"A","label":0,"label_en":"Black Spot","label_zh":"黑斑病","dist":4},{"sample_id":1002,"name":"B","label":1,"label_en":"Downy Mildew","label_zh":"霜霉病","dist":2},{"sample_id":1003,"name":"C","label":3,"label_en":"Healthy Leaf","label_zh":"健康叶","dist":1},{"sample_id":1004,"name":"D","label":1,"label_en":"Downy Mildew","label_zh":"霜霉病","dist":1},{"sample_id":1005,"name":"E","label":0,"label_en":"Black Spot","label_zh":"黑斑病","dist":1.5}]}}}}
+
+[STDERR_TAIL]
+
+================================================================================
+[CONFIG] verify_equiv_now
+[COMMAND] C:\Users\13998\OneDrive\Desktop\123\build\rose_engine.exe verify-equiv --bank artifacts\features\deep_trained\features_deep_trained256.bin --scaler artifacts\validate\scaler.bin --k 1 --beta 0.0 --modes linear,balltree,fullsort --split test
+[EXIT_CODE] 0
+[ELAPSED_MS] 1444.283
+[STDOUT_BYTES] 723
+[STDERR_BYTES] 0
+[STDOUT_TAIL]
+{"command":"verify-equiv","ok":true,"status":0,"k":1,"beta":0,"split":"test","samples_checked":490,"modes":["linear","balltree","fullsort"],"differences":0,"prediction_mismatches":0,"topk_mismatches":0,"max_distance_diff":0,"tolerance":1e-9,"pairwise":[{"left":"linear","right":"balltree","prediction_mismatches":0,"topk_mismatches":0,"max_distance_diff":0},{"left":"linear","right":"fullsort","prediction_mismatches":0,"topk_mismatches":0,"max_distance_diff":0},{"left":"balltree","right":"fullsort","prediction_mismatches":0,"topk_mismatches":0,"max_distance_diff":0}],"lookup_check":{"samples_checked":9321,"seq_vs_hash_mismatches":0,"hash_mismatches":0,"seq_comparisons":43445181,"hash_comparisons":10685,"hits":9321}}
+
+[STDERR_TAIL]
+

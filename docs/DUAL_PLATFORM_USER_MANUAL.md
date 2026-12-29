@@ -134,7 +134,7 @@ SELFCHECK_LOG_HAS_34 True
 - **一键完整训练（空 artifacts）**：在全新空 artifacts 上点击概览页“🚀 一键完整训练并评测（约 24 分钟）”，任务 `state=success`、`exit_code=0`，10/10 步全部 exit 0，总耗时 **1371.708 秒（约 22.86 分钟）**；其中训练 best epoch 8、VAL 0.995935、TEST 489/490、等价门禁 0 差异。完整任务快照：`artifacts/logs/full_pipeline_gui_verify.json`。
 - **真实截图**：`docs/screenshots/console_overview.png`、`console_dataset_imported.png`、`console_results.png`、`console_predict.png`、`console_batch.png`、`console_report_page.png`；完整 GUI 测试日志：`artifacts/logs/gui_browser_test.log`。
 - **修复的集成问题**：当已有 manifest 的 `rel_image_key` 相对内层 `ros` 目录记录、而操控台导入的是父目录时，`predict-batch --verify-online-subset` 会找不到图片；现已用 `RoseConsole.manifest_dataset_root()` 自动探测正确基准目录，重新点击后批量测试通过。
-- **目标 GitHub 仓库（已创建空仓库，按用户要求由用户自行上传）**：<https://github.com/chy747/rose-leaf-disease-detection>。
+- **GitHub 仓库（main 分支已上传）**：<https://github.com/chy747/rose-leaf-disease-detection>。
 
 ### 0.6 常见问题
 
@@ -290,7 +290,7 @@ C:\Users\13998\OneDrive\Desktop\123\artifacts\report\dashboard.html
 - 单文件、纯内联 CSS/JS，33 张图片全部以 base64 内嵌（8 张 300 DPI 图 + 25 张演示缩略图），**零外链**（无 `http://` / `https://` 字面量、无 `<script src=`、无 `<link rel="stylesheet"`），断网可看；
 - 10 个章节：总览与核心指标、数据治理、编码器与特征、VAL 选参、实验一、实验二基准、单图预测与批量评测、C11 引擎与证据、验收与优化、文件索引；
 - “验收与优化”章节已包含：11 项验收、叶容量扫描 6 档、TTA/跨轨融合探针、`channels_last` 探针、优化前后 bench 对照、优化轮 Critic 报告、9.4 成品系统与隔离构建状态；
-- 当前最终构建（2026-12-29 18:05 左右，已包含操控台交付后的更新）：**11,504,356 bytes**，SHA-256 `44371aa19ff83db798a917ca2d8b76541fcf3a013a94fd12dfcc62e6b8524386`，与 `artifacts\logs\build_report.log` 一致。
+- 当前最终构建（2026-12-29 18:32 左右，已包含操控台交付后的更新）：**11,504,362 bytes**，SHA-256 `04b28cb67fbc6c0d2d122902d5e019ba1a3ac868cc5e8c358d26694325c91c72`，与 `artifacts\logs\build_report.log` 一致。
 - 如需重新生成报告：
 
 ```powershell

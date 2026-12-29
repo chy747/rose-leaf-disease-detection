@@ -237,4 +237,4 @@ WSL Linux：
 
 给乙方的完整点击说明见 [DUAL_PLATFORM_USER_MANUAL.md](DUAL_PLATFORM_USER_MANUAL.md)“零、零命令上手：可视化操控台”。
 
-补充（2026-12-29 17:00）：真实 Edge 浏览器 GUI 点击、打印 PDF 与空 artifacts 一键完整 GPU 训练已实测并通过，详见 [DUAL_PLATFORM_USER_MANUAL.md](DUAL_PLATFORM_USER_MANUAL.md) §0.5.1、[OPTIMIZATION_REPORT.md](OPTIMIZATION_REPORT.md) §11.5 与 `artifacts/logs/gui_browser_test.log`、`artifacts/logs/full_pipeline_gui_verify.json`。目标 GitHub 仓库（已创建空仓库，按用户要求由用户自行上传）：<https://github.com/chy747/rose-leaf-disease-detection>。
+补充（2026-12-29 17:00）：真实 Edge 浏览器 GUI 点击、打印 PDF 与空 artifacts 一键完整 GPU 训练已实测并通过，详见 [DUAL_PLATFORM_USER_MANUAL.md](DUAL_PLATFORM_USER_MANUAL.md) §0.5.1、[OPTIMIZATION_REPORT.md](OPTIMIZATION_REPORT.md) §11.5 与 `artifacts/logs/gui_browser_test.log`、`artifacts/logs/full_pipeline_gui_verify.json`。GitHub 仓库（main 分支已上传）：<https://github.com/chy747/rose-leaf-disease-detection>。

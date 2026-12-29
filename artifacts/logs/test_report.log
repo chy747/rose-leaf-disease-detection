@@ -8,6 +8,6 @@ test_synthetic_dashboard_structure_and_missing_tolerance (__main__.ReportSynthet
 test_synthetic_optional_reports_and_dist_status (__main__.ReportSyntheticTests.test_synthetic_optional_reports_and_dist_status) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 2.077s
+Ran 8 tests in 2.093s
 
 OK

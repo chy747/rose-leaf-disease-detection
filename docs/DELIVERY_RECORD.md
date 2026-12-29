@@ -109,7 +109,7 @@
    - 点击生成检测报告后用 Edge `Page.printToPDF` 真实打印：生成 `artifacts/console_reports/rose_leaf_detection_report_printed.pdf`，**5,777,133 bytes**，文件头 `%PDF-1.4`。页面截图保存于 `docs/screenshots/console_{overview,dataset_imported,results,predict,batch,report_page}.png`，完整日志见 `artifacts/logs/gui_browser_test.log`。
    - 在**空 artifacts** 上通过概览页按钮启动“一键完整训练并评测”：任务 `full_pipeline` **`success`、exit 0**，10/10 步全部 exit 0，总耗时 **1371.708 s（约 22.86 分钟）**：数据预处理 283.05 s；训练编码器 707.655 s（best epoch 8，`best_val_acc=0.9959349632263184`，margin_ratio=1154.974109020147，28,346,208 参数）；提取三轨特征 334.113 s；VAL 选参 0.753 s（K*=1、β*=0.0）；实验一 3.791 s（450/481/489/489）；实验二 12.164 s（Linear 468.3205 ms / BallTree 52.1321 ms，约 8.98×，等价门禁 0 差异）；单图预测 8.195 s；批量测试 12.532 s（TEST 489/490）；导出证据 9.311 s；生成报告 0.143 s。完整任务快照见 `artifacts/logs/full_pipeline_gui_verify.json`。
    - 仓库示例检测报告最终版：`artifacts/console_reports/rose_leaf_detection_report_20261229_164747.html`（及 `latest`），6,321,878 bytes，SHA-256 `49fe3a6b0b95456299559e1866fb4a7cd9e5043bf72294186e1b4d7384637f62`。
-   - 目标 GitHub 仓库：<https://github.com/chy747/rose-leaf-disease-detection>（已通过 GitHub API 创建空仓库，public；本地 Git 仓库已准备好完整提交，按用户最新要求“我自行将仓库上传上去”，由用户自行 push，未执行 push）。
+   - GitHub 仓库：<https://github.com/chy747/rose-leaf-disease-detection>（public；main 分支已上传，包含源码、C11 引擎、离线中文可视化操控台、两套 dist 构建脚本、完整 README 编译/使用说明；113 MB 权重通过 Git LFS 上传；`docs/SPEC.md` 未修改）。
 
 ## 3. 交付物与真实结果（非评分）
 
@@ -135,7 +135,7 @@
 | 操控台双平台实测 | Windows dist：`predict_sample 6` → `0 黑斑病`、`PASS (0 diffs)`、Top-1 22；自检 3 步 exit 0、test-ds 34。WSL dist：`predict_sample 6` → `0 黑斑病`、`PASS (0 diffs)`、Top-1 289；自检 3 步 exit 0、test-ds 34 | [docs/DUAL_PLATFORM_USER_MANUAL.md](DUAL_PLATFORM_USER_MANUAL.md)“零、零命令上手”、[docs/DIST_DELIVERY.md](DIST_DELIVERY.md) §5 |
 | 真实浏览器 GUI 实测 | Edge 160 headless + CDP 真实点击：概览/导入数据集/结果对比/样本识别/文件上传识别/批量测试/系统自检/生成报告/打印 PDF 全部通过；截图见 `docs/screenshots/`，日志见 `artifacts/logs/gui_browser_test.log` | [docs/screenshots/console_overview.png](../docs/screenshots/console_overview.png) |
 | 空 artifacts 一键完整训练（GUI 按钮） | `full_pipeline` `success` exit 0，10/10 步 exit 0，1371.708 s；训练 best epoch 8、VAL 0.995935；TEST 489/490；报告 6,331,194 bytes（临时产物） | [artifacts/logs/full_pipeline_gui_verify.json](../artifacts/logs/full_pipeline_gui_verify.json) |
-| 目标 GitHub 仓库（空仓库，待用户自行上传） | <https://github.com/chy747/rose-leaf-disease-detection> | 本地提交包含 README + 全部源码/产物/文档；未 push |
+| GitHub 仓库（main 已上传） | <https://github.com/chy747/rose-leaf-disease-detection> | README + 全部源码/产物/文档；Git LFS 权重已上传 |
 | 证据索引自引用修复 | `files[]` 排除自身，`self_record` 说明；15 个文件哈希复核 0 不一致 | [artifacts/evidence/evidence_index.json](../artifacts/evidence/evidence_index.json) |
 | 多方向联网调研 | 4 个研究子代理（检索/C、度量学习、运行时/打包、可视化/测试）+ 1 个对比判断子代理；Brave Search 全部 HTTP 200；报告 docs/research/01…05（47 项候选 U01–U47） | [docs/research/05_COMPARISON_AND_DECISIONS.md](research/05_COMPARISON_AND_DECISIONS.md) |
 | 可选 AVX2 距离核 | 默认纯 C11 不启用；`-DROSE_ENABLE_AVX2_KERNEL=1` 时 Windows Linear 431.756→201.425 ms、BallTree 49.968→29.253 ms；WSL 453.020→164.445 ms、47.436→23.291 ms；确定性计数不变、0 差异 | [docs/OPTIMIZATION_REPORT.md](OPTIMIZATION_REPORT.md) §2.3、[artifacts/optimization/avx2_opt_in/avx2_opt_in_probe.json](../artifacts/optimization/avx2_opt_in/avx2_opt_in_probe.json) |

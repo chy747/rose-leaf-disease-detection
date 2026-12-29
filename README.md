@@ -3,7 +3,7 @@
 > 方案三 —— 深度视觉特征提取与数据结构优化（创新型）  
 > 技术栈：ISO C11 核心数据结构/高维精确索引/监督判别特征加权/核加权自主分类/有向混淆图/原生计时独立引擎 `rose_engine` + Python 3.10+ 编排层（花叶数据治理、仅训练集 5× 增强、ConvNeXt-Tiny 监督度量微调、64 维传统病理特征、子进程通信与 300 DPI 可视化）
 
-目标代码仓库（本地已准备好，待上传）：<https://github.com/chy747/rose-leaf-disease-detection>  
+代码仓库（main 分支已上传）：<https://github.com/chy747/rose-leaf-disease-detection>  
 原始甲方工程设计规格书（754 行）完整保留在 [docs/SPEC.md](docs/SPEC.md)。本 README 说明系统的实际落地结构、构建/运行命令、真实实验数据与验收证据索引。  
 补充文档：[双平台使用说明书（乙方版）](docs/DUAL_PLATFORM_USER_MANUAL.md)、[Critic 终审对抗审查报告](docs/CRITIC_REPORT.md)、[优化与增强报告](docs/OPTIMIZATION_REPORT.md)、[优化轮 Critic 终审（APPROVE）](docs/CRITIC_REPORT_OPTIMIZATION.md)、[最终交付 Critic 审查](docs/CRITIC_REPORT_FINAL.md)、[可视化操控台 Critic 终审（历史快照）](docs/CRITIC_REPORT_CONSOLE.md)、[发布前 Critic 终审](docs/CRITIC_REPORT_RELEASE.md)、[双平台成品系统交付报告](docs/DIST_DELIVERY.md)、[多方向调研与对比裁决](docs/research/05_COMPARISON_AND_DECISIONS.md)、[交付记录（可见 PUA 输出，不含评分）](docs/DELIVERY_RECORD.md)、离线可视化仪表盘 [artifacts/report/dashboard.html](artifacts/report/dashboard.html)。
 

@@ -1,0 +1,1235 @@
+{
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.14",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "cuda_device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "metadata_file": {
+    "path": "artifacts/train_encoder/models/metric_encoder_metadata.json",
+    "bytes": 9209,
+    "sha256": "c2f2bb40a6f08c9df6dc99b5eae6d9af644ccb0355600cadaad5acd75e797b2d"
+  },
+  "metric_encoder_metadata": {
+    "format": "ROSE_METRIC_ENCODER_V1",
+    "arch": "convnext_tiny",
+    "version": "1.0.0",
+    "embedding_dim": 256,
+    "backbone_dim": 768,
+    "train_mode": "full",
+    "device": "cuda",
+    "seed": 42,
+    "epochs_warmup": 5,
+    "epochs_finetune": 25,
+    "best_epoch": 8,
+    "best_stage": "finetune",
+    "best_val_acc": 0.9959349632263184,
+    "best_val_margin_ratio": 1154.974109020147,
+    "train_rows": 8585,
+    "val_rows": 246,
+    "test_rows_excluded_from_training": 490,
+    "preprocess": {
+      "image_size": 224,
+      "resize": "bilinear",
+      "center_crop": false,
+      "color": "RGB",
+      "normalize_mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "normalize_std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "num_backbone_params": 27820128,
+    "num_neck_params": 526080,
+    "num_params_total": 28346208,
+    "checkpoint_sha256": "0e2ec8067f5be8767ea4d47b957d10bdacb1a63cc839afcc0a0917ff1d5e4a1a",
+    "state_dict_sha256": "fd1d283e4d76299277bd9a9a4d4c001fbfa9acfefa3b504d32eb1a2cd00fd70a",
+    "created_at": "2026-12-28T18:03:05.393008+00:00",
+    "train_class_counts": [
+      1170,
+      1105,
+      2495,
+      2335,
+      1480
+    ],
+    "class_weights_alpha": [
+      1.1598858833312988,
+      1.1935127973556519,
+      0.7942787408828735,
+      0.8210408687591553,
+      1.03128182888031
+    ],
+    "loss": {
+      "arcface_scale": 30.0,
+      "arcface_margin": 0.3,
+      "supcon_temperature": 0.1,
+      "supcon_weight": 0.3
+    },
+    "online_augmentation": {
+      "applied_to": "TRAIN_ORIG+TRAIN_AUG only (full mode)",
+      "hflip_p": 0.5,
+      "vflip_p": 0.5,
+      "rotation_deg": 25.0,
+      "rotation_fill": "reflect",
+      "scale_min": 0.9,
+      "scale_max": 1.05,
+      "translate_max": 0.03,
+      "brightness_delta": 0.12,
+      "contrast_delta": 0.12,
+      "hue_jitter_max": 0.02
+    },
+    "early_stopping_patience": 6,
+    "margin_ratio_definition": "mean_inter_class_centroid_cosine_distance / max(mean_intra_class_cosine_distance_to_own_centroid, 1e-8)",
+    "val_acc_definition": "VAL cosine nearest-neighbour accuracy against all TRAIN embeddings (TRAIN_ORIG+TRAIN_AUG), no augmentation",
+    "test_rows_used_for_training": false,
+    "test_rows_used_for_early_stopping": false,
+    "head_strip_audit": {
+      "forbidden_tokens": [
+        "classifier",
+        "arcface",
+        "fc",
+        "logits",
+        "logit",
+        "class_head",
+        "classification_head"
+      ],
+      "checked_keys": [
+        "backbone.0.0.weight",
+        "backbone.0.0.bias",
+        "backbone.0.1.weight",
+        "backbone.0.1.bias",
+        "backbone.1.0.layer_scale",
+        "backbone.1.0.block.0.weight",
+        "backbone.1.0.block.0.bias",
+        "backbone.1.0.block.2.weight",
+        "backbone.1.0.block.2.bias",
+        "backbone.1.0.block.3.weight",
+        "backbone.1.0.block.3.bias",
+        "backbone.1.0.block.5.weight",
+        "backbone.1.0.block.5.bias",
+        "backbone.1.1.layer_scale",
+        "backbone.1.1.block.0.weight",
+        "backbone.1.1.block.0.bias",
+        "backbone.1.1.block.2.weight",
+        "backbone.1.1.block.2.bias",
+        "backbone.1.1.block.3.weight",
+        "backbone.1.1.block.3.bias",
+        "backbone.1.1.block.5.weight",
+        "backbone.1.1.block.5.bias",
+        "backbone.1.2.layer_scale",
+        "backbone.1.2.block.0.weight",
+        "backbone.1.2.block.0.bias",
+        "backbone.1.2.block.2.weight",
+        "backbone.1.2.block.2.bias",
+        "backbone.1.2.block.3.weight",
+        "backbone.1.2.block.3.bias",
+        "backbone.1.2.block.5.weight",
+        "backbone.1.2.block.5.bias",
+        "backbone.2.0.weight",
+        "backbone.2.0.bias",
+        "backbone.2.1.weight",
+        "backbone.2.1.bias",
+        "backbone.3.0.layer_scale",
+        "backbone.3.0.block.0.weight",
+        "backbone.3.0.block.0.bias",
+        "backbone.3.0.block.2.weight",
+        "backbone.3.0.block.2.bias",
+        "backbone.3.0.block.3.weight",
+        "backbone.3.0.block.3.bias",
+        "backbone.3.0.block.5.weight",
+        "backbone.3.0.block.5.bias",
+        "backbone.3.1.layer_scale",
+        "backbone.3.1.block.0.weight",
+        "backbone.3.1.block.0.bias",
+        "backbone.3.1.block.2.weight",
+        "backbone.3.1.block.2.bias",
+        "backbone.3.1.block.3.weight",
+        "backbone.3.1.block.3.bias",
+        "backbone.3.1.block.5.weight",
+        "backbone.3.1.block.5.bias",
+        "backbone.3.2.layer_scale",
+        "backbone.3.2.block.0.weight",
+        "backbone.3.2.block.0.bias",
+        "backbone.3.2.block.2.weight",
+        "backbone.3.2.block.2.bias",
+        "backbone.3.2.block.3.weight",
+        "backbone.3.2.block.3.bias",
+        "backbone.3.2.block.5.weight",
+        "backbone.3.2.block.5.bias",
+        "backbone.4.0.weight",
+        "backbone.4.0.bias",
+        "backbone.4.1.weight",
+        "backbone.4.1.bias",
+        "backbone.5.0.layer_scale",
+        "backbone.5.0.block.0.weight",
+        "backbone.5.0.block.0.bias",
+        "backbone.5.0.block.2.weight",
+        "backbone.5.0.block.2.bias",
+        "backbone.5.0.block.3.weight",
+        "backbone.5.0.block.3.bias",
+        "backbone.5.0.block.5.weight",
+        "backbone.5.0.block.5.bias",
+        "backbone.5.1.layer_scale",
+        "backbone.5.1.block.0.weight",
+        "backbone.5.1.block.0.bias",
+        "backbone.5.1.block.2.weight",
+        "backbone.5.1.block.2.bias",
+        "backbone.5.1.block.3.weight",
+        "backbone.5.1.block.3.bias",
+        "backbone.5.1.block.5.weight",
+        "backbone.5.1.block.5.bias",
+        "backbone.5.2.layer_scale",
+        "backbone.5.2.block.0.weight",
+        "backbone.5.2.block.0.bias",
+        "backbone.5.2.block.2.weight",
+        "backbone.5.2.block.2.bias",
+        "backbone.5.2.block.3.weight",
+        "backbone.5.2.block.3.bias",
+        "backbone.5.2.block.5.weight",
+        "backbone.5.2.block.5.bias",
+        "backbone.5.3.layer_scale",
+        "backbone.5.3.block.0.weight",
+        "backbone.5.3.block.0.bias",
+        "backbone.5.3.block.2.weight",
+        "backbone.5.3.block.2.bias",
+        "backbone.5.3.block.3.weight",
+        "backbone.5.3.block.3.bias",
+        "backbone.5.3.block.5.weight",
+        "backbone.5.3.block.5.bias",
+        "backbone.5.4.layer_scale",
+        "backbone.5.4.block.0.weight",
+        "backbone.5.4.block.0.bias",
+        "backbone.5.4.block.2.weight",
+        "backbone.5.4.block.2.bias",
+        "backbone.5.4.block.3.weight",
+        "backbone.5.4.block.3.bias",
+        "backbone.5.4.block.5.weight",
+        "backbone.5.4.block.5.bias",
+        "backbone.5.5.layer_scale",
+        "backbone.5.5.block.0.weight",
+        "backbone.5.5.block.0.bias",
+        "backbone.5.5.block.2.weight",
+        "backbone.5.5.block.2.bias",
+        "backbone.5.5.block.3.weight",
+        "backbone.5.5.block.3.bias",
+        "backbone.5.5.block.5.weight",
+        "backbone.5.5.block.5.bias",
+        "backbone.5.6.layer_scale",
+        "backbone.5.6.block.0.weight",
+        "backbone.5.6.block.0.bias",
+        "backbone.5.6.block.2.weight",
+        "backbone.5.6.block.2.bias",
+        "backbone.5.6.block.3.weight",
+        "backbone.5.6.block.3.bias",
+        "backbone.5.6.block.5.weight",
+        "backbone.5.6.block.5.bias",
+        "backbone.5.7.layer_scale",
+        "backbone.5.7.block.0.weight",
+        "backbone.5.7.block.0.bias",
+        "backbone.5.7.block.2.weight",
+        "backbone.5.7.block.2.bias",
+        "backbone.5.7.block.3.weight",
+        "backbone.5.7.block.3.bias",
+        "backbone.5.7.block.5.weight",
+        "backbone.5.7.block.5.bias",
+        "backbone.5.8.layer_scale",
+        "backbone.5.8.block.0.weight",
+        "backbone.5.8.block.0.bias",
+        "backbone.5.8.block.2.weight",
+        "backbone.5.8.block.2.bias",
+        "backbone.5.8.block.3.weight",
+        "backbone.5.8.block.3.bias",
+        "backbone.5.8.block.5.weight",
+        "backbone.5.8.block.5.bias",
+        "backbone.6.0.weight",
+        "backbone.6.0.bias",
+        "backbone.6.1.weight",
+        "backbone.6.1.bias",
+        "backbone.7.0.layer_scale",
+        "backbone.7.0.block.0.weight",
+        "backbone.7.0.block.0.bias",
+        "backbone.7.0.block.2.weight",
+        "backbone.7.0.block.2.bias",
+        "backbone.7.0.block.3.weight",
+        "backbone.7.0.block.3.bias",
+        "backbone.7.0.block.5.weight",
+        "backbone.7.0.block.5.bias",
+        "backbone.7.1.layer_scale",
+        "backbone.7.1.block.0.weight",
+        "backbone.7.1.block.0.bias",
+        "backbone.7.1.block.2.weight",
+        "backbone.7.1.block.2.bias",
+        "backbone.7.1.block.3.weight",
+        "backbone.7.1.block.3.bias",
+        "backbone.7.1.block.5.weight",
+        "backbone.7.1.block.5.bias",
+        "backbone.7.2.layer_scale",
+        "backbone.7.2.block.0.weight",
+        "backbone.7.2.block.0.bias",
+        "backbone.7.2.block.2.weight",
+        "backbone.7.2.block.2.bias",
+        "backbone.7.2.block.3.weight",
+        "backbone.7.2.block.3.bias",
+        "backbone.7.2.block.5.weight",
+        "backbone.7.2.block.5.bias",
+        "top_norm.weight",
+        "top_norm.bias",
+        "neck.0.weight",
+        "neck.0.bias",
+        "neck.1.weight",
+        "neck.1.bias",
+        "neck.4.weight",
+        "neck.4.bias"
+      ],
+      "violations": [],
+      "violating_tensors": [],
+      "forbidden_modules": [],
+      "metadata_contains_tensor": false,
+      "forbidden_tensor_shapes": [
+        [
+          5,
+          256
+        ],
+        [
+          256,
+          5
+        ],
+        [
+          1000,
+          768
+        ],
+        [
+          768,
+          1000
+        ]
+      ],
+      "passed": true,
+      "checkpoint_sha256": "0e2ec8067f5be8767ea4d47b957d10bdacb1a63cc839afcc0a0917ff1d5e4a1a"
+    }
+  },
+  "checkpoint": {
+    "path": "artifacts/train_encoder/models/metric_encoder_convnext_tiny.pt",
+    "bytes": 113449035,
+    "sha256": "0e2ec8067f5be8767ea4d47b957d10bdacb1a63cc839afcc0a0917ff1d5e4a1a",
+    "metadata_checkpoint_sha256": "0e2ec8067f5be8767ea4d47b957d10bdacb1a63cc839afcc0a0917ff1d5e4a1a",
+    "sha256_matches_metadata": true,
+    "state_dict_tensor_count": 186,
+    "state_dict_numel_total": 28346208,
+    "key_tensor_shapes": {
+      "backbone.0.0.weight": [
+        96,
+        3,
+        4,
+        4
+      ],
+      "neck.0.bias": [
+        512
+      ],
+      "neck.0.weight": [
+        512,
+        768
+      ],
+      "neck.1.bias": [
+        512
+      ],
+      "neck.1.weight": [
+        512
+      ],
+      "neck.4.bias": [
+        256
+      ],
+      "neck.4.weight": [
+        256,
+        512
+      ],
+      "top_norm.bias": [
+        768
+      ],
+      "top_norm.weight": [
+        768
+      ]
+    },
+    "payload_keys": [
+      "format",
+      "version",
+      "arch",
+      "state_dict",
+      "metadata"
+    ]
+  },
+  "pretrained_weight_cache": {
+    "path": "C:\\Users\\13998\\.cache\\torch\\hub\\checkpoints\\convnext_tiny-983f1562.pth",
+    "exists": true,
+    "bytes": 114419221,
+    "sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d",
+    "filename": "convnext_tiny-983f1562.pth",
+    "url": "https://download.pytorch.org/models/convnext_tiny-983f1562.pth",
+    "code_reference": "rose_detect/encoder.py::_candidate_pretrained_paths (line 143) 优先使用 Path(torch.hub.get_dir())/checkpoints/<filename>，其次 TORCH_HOME/hub/checkpoints，最后 Path.home()/.cache/torch/hub/checkpoints/<filename>；_load_pretrained_convnext (line 162) 离线加载，不会下载。"
+  },
+  "model_structure": {
+    "source": "rose_detect/encoder.py",
+    "constants": {
+      "BACKBONE_DIM": 768,
+      "EMBED_DIM": 256,
+      "L2_EPS": 1e-12,
+      "IMAGE_SIZE": 224,
+      "IMAGENET_MEAN": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "IMAGENET_STD": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "classes_and_functions": [
+      {
+        "name": "MetricEncoder",
+        "line": 402,
+        "description": "ConvNeXt-Tiny backbone+neck，输出 256 维单位嵌入"
+      },
+      {
+        "name": "MetricEncoder.forward_backbone",
+        "line": 425,
+        "description": "x = backbone(x) -> avgpool(x) -> top_norm(x) -> flatten(x, 1)，输出 768 维"
+      },
+      {
+        "name": "MetricEncoder.forward",
+        "line": 431,
+        "description": "feats = forward_backbone(x); emb = neck(feats); return l2_normalize(emb, eps=L2_EPS, dim=1)"
+      },
+      {
+        "name": "MetricEncoder.__init__",
+        "line": 409,
+        "description": "self.backbone = base.features; self.avgpool = base.avgpool; self.top_norm = base.classifier[0]; self.neck = Sequential(Linear(768,512), LayerNorm(512), GELU(), Dropout(0.2), Linear(512,256))"
+      },
+      {
+        "name": "l2_normalize",
+        "line": 197,
+        "description": "按行 L2 归一化，norm.clamp_min(eps=1e-12)"
+      },
+      {
+        "name": "FrozenConvNeXtBackbone",
+        "line": 437,
+        "description": "冻结 768 维基线，仅 backbone+avgpool+top_norm，无 neck"
+      },
+      {
+        "name": "_load_pretrained_convnext",
+        "line": 162,
+        "description": "从本地 torch hub 缓存加载 ConvNeXt-Tiny IMAGENET1K_V1，离线不下载"
+      },
+      {
+        "name": "_candidate_pretrained_paths",
+        "line": 143,
+        "description": "候选缓存路径：torch.hub.get_dir()/checkpoints、TORCH_HOME/hub/checkpoints、~/.cache/torch/hub/checkpoints"
+      },
+      {
+        "name": "_configure_inference_precision",
+        "line": 203,
+        "description": "推理时关闭 cuDNN/matmul TF32 并设 float32_matmul_precision('highest')"
+      },
+      {
+        "name": "_preprocess_metadata",
+        "line": 1156,
+        "description": "返回预处理元数据（224/bilinear/center_crop=False/RGB/mean/std）"
+      },
+      {
+        "name": "load_encoder",
+        "line": 1655,
+        "description": "torch.load(weights_only=True) -> head-strip 审计 -> MetricEncoder(pretrained=False).load_state_dict(strict=True).eval() -> 校验 checkpoint sha256"
+      },
+      {
+        "name": "encode_uint8_array",
+        "line": 1706,
+        "description": "uint8 RGB -> 归一化张量 -> model(x) -> float32[256]"
+      },
+      {
+        "name": "encode_pil_image",
+        "line": 1728,
+        "description": "PIL.Image -> preprocessing.preprocess_rgb(size=224) -> encode_uint8_array；拒绝路径/字节输入"
+      },
+      {
+        "name": "build_metric_encoder",
+        "line": 458,
+        "description": "构造 MetricEncoder"
+      },
+      {
+        "name": "build_frozen_baseline",
+        "line": 463,
+        "description": "构造 FrozenConvNeXtBackbone"
+      }
+    ],
+    "forward_description": "ConvNeXt-Tiny features (base.features) → 768 维空间特征 → base.avgpool (AdaptiveAvgPool2d(1)) → top_norm = base.classifier[0] (LayerNorm(768)) → flatten(1) 得 768 维 → neck: Linear(768,512) → LayerNorm(512) → GELU → Dropout(0.2) → Linear(512,256) → l2_normalize(eps=1e-12) 得 256 维单位向量。checkpoint state_dict 实测：top_norm.weight (768,), neck.0.weight (512, 768), neck.1.weight (512,), neck.4.weight (256, 512)，总参数 28,346,208，张量数 186（与 metadata 的 num_backbone_params=27820128, num_neck_params=526080, num_params_total=28346208 一致）。",
+    "preprocess": {
+      "image_size": 224,
+      "resize": "bilinear",
+      "center_crop": false,
+      "color": "RGB",
+      "normalize_mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "normalize_std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "code_confirmation": {
+      "tool": "grep (DSH grep tool) on rose_detect/encoder.py",
+      "function_names": [
+        {
+          "name": "_pretrained_weight_filename",
+          "line": 139
+        },
+        {
+          "name": "_candidate_pretrained_paths",
+          "line": 143
+        },
+        {
+          "name": "_load_pretrained_convnext",
+          "line": 162
+        },
+        {
+          "name": "l2_normalize",
+          "line": 197
+        },
+        {
+          "name": "_configure_inference_precision",
+          "line": 203
+        },
+        {
+          "name": "MetricEncoder",
+          "line": 402
+        },
+        {
+          "name": "MetricEncoder.forward_backbone",
+          "line": 425
+        },
+        {
+          "name": "MetricEncoder.forward",
+          "line": 431
+        },
+        {
+          "name": "FrozenConvNeXtBackbone",
+          "line": 437
+        },
+        {
+          "name": "build_metric_encoder",
+          "line": 458
+        },
+        {
+          "name": "build_frozen_baseline",
+          "line": 463
+        },
+        {
+          "name": "_preprocess_metadata",
+          "line": 1156
+        },
+        {
+          "name": "load_encoder",
+          "line": 1655
+        },
+        {
+          "name": "encode_uint8_array",
+          "line": 1706
+        },
+        {
+          "name": "encode_pil_image",
+          "line": 1728
+        }
+      ],
+      "attribute_assignment_lines": [
+        {
+          "line": 412,
+          "text": "self.backbone = base.features"
+        },
+        {
+          "line": 413,
+          "text": "self.avgpool = base.avgpool"
+        },
+        {
+          "line": 414,
+          "text": "self.top_norm = base.classifier[0]"
+        },
+        {
+          "line": 418,
+          "text": "nn.Linear(BACKBONE_DIM, 512),"
+        },
+        {
+          "line": 419,
+          "text": "nn.LayerNorm(512),"
+        },
+        {
+          "line": 420,
+          "text": "nn.GELU(),"
+        },
+        {
+          "line": 421,
+          "text": "nn.Dropout(0.2),"
+        },
+        {
+          "line": 422,
+          "text": "nn.Linear(512, EMBED_DIM),"
+        },
+        {
+          "line": 434,
+          "text": "return l2_normalize(emb, eps=L2_EPS, dim=1)"
+        }
+      ],
+      "constants_lines": [
+        {
+          "line": 79,
+          "text": "BACKBONE_DIM = 768"
+        },
+        {
+          "line": 80,
+          "text": "EMBED_DIM = 256"
+        },
+        {
+          "line": 109,
+          "text": "L2_EPS = 1e-12"
+        }
+      ],
+      "note": "MetricEncoder 的属性均通过直接属性赋值绑定（self.backbone/self.avgpool/self.top_norm/self.neck），未使用 getattr 动态取值；grep 已确认上述函数名与行号。"
+    }
+  },
+  "trace_one_predict_one": {
+    "path": "artifacts/predict_one/trace_one.json",
+    "ok": true,
+    "status": 0,
+    "command": "trace-one",
+    "sample_id": 0,
+    "row_idx": null,
+    "feat_dim": 256,
+    "k": 1,
+    "beta": 0,
+    "mode": "balltree",
+    "split": "ONLINE",
+    "true_label": null,
+    "steps_count": 192,
+    "first_5_steps": [
+      {
+        "step": "01",
+        "phase": "lookup",
+        "sample_id": 0,
+        "row_idx": null,
+        "action": "QUERY_VEC_READ",
+        "message": "Step 01: 读取 QUERY_VEC_BIN 纯向量，feat_dim=256 校验通过"
+      },
+      {
+        "step": "02",
+        "phase": "scaler",
+        "action": "ROSE_SCALER_TRANSFORM_ONE",
+        "raw_first4": [
+          0.002356999320909381,
+          -0.06910698860883713,
+          -0.08860237896442413,
+          0.07700265944004059
+        ],
+        "scaled_first4": [
+          0.01202843151986599,
+          -0.0652388483285904,
+          -0.06546211987733841,
+          0.05509469285607338
+        ],
+        "scaled_norm": 1,
+        "message": "Step 02: FeatureScaler Z-Score + Fisher 加权 + L2 归一化，norm=1.000000"
+      },
+      {
+        "step": "03",
+        "phase": "balltree",
+        "event": "node_visit",
+        "node_id": 0,
+        "center_dist": 1.0017344170738063,
+        "lower_bound": 0,
+        "tau": -1,
+        "action": "VISIT_LEFT_FIRST",
+        "annular_pruned": 0,
+        "count": 8585,
+        "is_leaf": false,
+        "message": "Step 03: node_id=0 d(q,c)=1.001734417 lb=0.000000000 tau=-1.000000000 action=VISIT_LEFT_FIRST annular_pruned=0"
+      },
+      {
+        "step": "04",
+        "phase": "balltree",
+        "event": "node_visit",
+        "node_id": 1,
+        "center_dist": 0.9487522111155832,
+        "lower_bound": 0,
+        "tau": -1,
+        "action": "VISIT_LEFT_FIRST",
+        "annular_pruned": 0,
+        "count": 6004,
+        "is_leaf": false,
+        "message": "Step 04: node_id=1 d(q,c)=0.948752211 lb=0.000000000 tau=-1.000000000 action=VISIT_LEFT_FIRST annular_pruned=0"
+      },
+      {
+        "step": "05",
+        "phase": "balltree",
+        "event": "node_visit",
+        "node_id": 3,
+        "center_dist": 0.6072741077447344,
+        "lower_bound": 0,
+        "tau": -1,
+        "action": "VISIT_RIGHT_FIRST",
+        "annular_pruned": 0,
+        "count": 2620,
+        "is_leaf": false,
+        "message": "Step 05: node_id=3 d(q,c)=0.607274108 lb=0.000000000 tau=-1.000000000 action=VISIT_RIGHT_FIRST annular_pruned=0"
+      }
+    ],
+    "final_step": {
+      "step": "Final",
+      "phase": "decision",
+      "event": "fwkknn",
+      "k_used": 1,
+      "pred_label": 0,
+      "pred_en": "Black Spot",
+      "pred_zh": "黑斑病",
+      "scores": [
+        9474.38253006709,
+        0,
+        0,
+        0,
+        0
+      ],
+      "votes": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dist_sum": [
+        0.010224860657728131,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tie_break_level": 1,
+      "message": "Step Final: FW-KkNN votes/scores/tie_break_level=1",
+      "n_events": 192
+    },
+    "pred_label": 0,
+    "pred_en": "Black Spot",
+    "pred_zh": "黑斑病",
+    "scores": [
+      9474.38253006709,
+      0,
+      0,
+      0,
+      0
+    ],
+    "votes": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "dist_sum": [
+      0.010224860657728131,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tie_break_level": 1,
+    "neighbors": [
+      {
+        "rank": 1,
+        "sample_id": 22,
+        "row_idx": 21,
+        "label": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 0.010224860657728131
+      }
+    ],
+    "ops": {
+      "dist_calcs": 420,
+      "comparisons": 486,
+      "swaps_or_moves": 3,
+      "nodes_visited": 189,
+      "nodes_pruned": 45,
+      "points_pruned_annular": 246,
+      "extra_bytes": 48
+    }
+  },
+  "trace_one_evidence": {
+    "path": "artifacts/evidence/trace_one.json",
+    "ok": true,
+    "status": 0,
+    "command": "trace-one",
+    "sample_id": 6,
+    "row_idx": 5,
+    "feat_dim": 256,
+    "k": 5,
+    "beta": 0.5,
+    "mode": "balltree",
+    "split": "TEST",
+    "true_label": 0,
+    "steps_count": 202,
+    "first_5_steps": [
+      {
+        "step": "01",
+        "phase": "lookup",
+        "sample_id": 6,
+        "row_idx": 5,
+        "action": "HASH_LOOKUP_OK",
+        "message": "Step 01: SampleHashIndex 定位 sample_id=6 -> row_idx=5；feat_dim=256 校验通过"
+      },
+      {
+        "step": "02",
+        "phase": "scaler",
+        "action": "ROSE_SCALER_TRANSFORM_ONE",
+        "raw_first4": [
+          0.002357003279030323,
+          -0.06910698860883713,
+          -0.08860240131616592,
+          0.07700266689062119
+        ],
+        "scaled_first4": [
+          0.012028436176478863,
+          -0.0652388483285904,
+          -0.0654621422290802,
+          0.055094700306653976
+        ],
+        "scaled_norm": 1,
+        "message": "Step 02: FeatureScaler Z-Score + Fisher 加权 + L2 归一化，norm=1.000000"
+      },
+      {
+        "step": "03",
+        "phase": "balltree",
+        "event": "node_visit",
+        "node_id": 0,
+        "center_dist": 1.001734417842503,
+        "lower_bound": 0,
+        "tau": -1,
+        "action": "VISIT_LEFT_FIRST",
+        "annular_pruned": 0,
+        "count": 8585,
+        "is_leaf": false,
+        "message": "Step 03: node_id=0 d(q,c)=1.001734418 lb=0.000000000 tau=-1.000000000 action=VISIT_LEFT_FIRST annular_pruned=0"
+      },
+      {
+        "step": "04",
+        "phase": "balltree",
+        "event": "node_visit",
+        "node_id": 1,
+        "center_dist": 0.9487522153507219,
+        "lower_bound": 0,
+        "tau": -1,
+        "action": "VISIT_LEFT_FIRST",
+        "annular_pruned": 0,
+        "count": 6004,
+        "is_leaf": false,
+        "message": "Step 04: node_id=1 d(q,c)=0.948752215 lb=0.000000000 tau=-1.000000000 action=VISIT_LEFT_FIRST annular_pruned=0"
+      },
+      {
+        "step": "05",
+        "phase": "balltree",
+        "event": "node_visit",
+        "node_id": 3,
+        "center_dist": 0.6072741043574199,
+        "lower_bound": 0,
+        "tau": -1,
+        "action": "VISIT_RIGHT_FIRST",
+        "annular_pruned": 0,
+        "count": 2620,
+        "is_leaf": false,
+        "message": "Step 05: node_id=3 d(q,c)=0.607274104 lb=0.000000000 tau=-1.000000000 action=VISIT_RIGHT_FIRST annular_pruned=0"
+      }
+    ],
+    "final_step": {
+      "step": "Final",
+      "phase": "decision",
+      "event": "fwkknn",
+      "k_used": 5,
+      "pred_label": 0,
+      "pred_en": "Black Spot",
+      "pred_zh": "黑斑病",
+      "scores": [
+        36749.605448010596,
+        0,
+        0,
+        0,
+        0
+      ],
+      "votes": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dist_sum": [
+        0.06552373284004281,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tie_break_level": 1,
+      "message": "Step Final: FW-KkNN votes/scores/tie_break_level=1",
+      "n_events": 202
+    },
+    "pred_label": 0,
+    "pred_en": "Black Spot",
+    "pred_zh": "黑斑病",
+    "scores": [
+      36749.605448010596,
+      0,
+      0,
+      0,
+      0
+    ],
+    "votes": [
+      5,
+      0,
+      0,
+      0,
+      0
+    ],
+    "dist_sum": [
+      0.06552373284004281,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tie_break_level": 1,
+    "neighbors": [
+      {
+        "rank": 1,
+        "sample_id": 22,
+        "row_idx": 21,
+        "label": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 0.010224863014185685
+      },
+      {
+        "rank": 2,
+        "sample_id": 2512,
+        "row_idx": 2511,
+        "label": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 0.013274898815472794
+      },
+      {
+        "rank": 3,
+        "sample_id": 2511,
+        "row_idx": 2510,
+        "label": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 0.013799149211496976
+      },
+      {
+        "rank": 4,
+        "sample_id": 2510,
+        "row_idx": 2509,
+        "label": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 0.013971540594076069
+      },
+      {
+        "rank": 5,
+        "sample_id": 2795,
+        "row_idx": 2794,
+        "label": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 0.01425328120481129
+      }
+    ],
+    "ops": {
+      "dist_calcs": 558,
+      "comparisons": 651,
+      "swaps_or_moves": 37,
+      "nodes_visited": 199,
+      "nodes_pruned": 36,
+      "points_pruned_annular": 234,
+      "extra_bytes": 240
+    }
+  },
+  "trace_one_evidence_asan": {
+    "path": "artifacts/evidence/asan/trace_one.json",
+    "ok": true,
+    "status": 0,
+    "command": "trace-one",
+    "sample_id": 6,
+    "row_idx": 5,
+    "feat_dim": 256,
+    "k": 5,
+    "beta": 0.5,
+    "mode": "balltree",
+    "split": "TEST",
+    "true_label": 0,
+    "steps_count": 302,
+    "first_5_steps": [
+      {
+        "step": "01",
+        "phase": "lookup",
+        "sample_id": 6,
+        "row_idx": 5,
+        "action": "HASH_LOOKUP_OK",
+        "message": "Step 01: SampleHashIndex 定位 sample_id=6 -> row_idx=5；feat_dim=256 校验通过"
+      },
+      {
+        "step": "02",
+        "phase": "scaler",
+        "action": "ROSE_SCALER_TRANSFORM_ONE",
+        "raw_first4": [
+          0.002357003279030323,
+          -0.06910698860883713,
+          -0.08860240131616592,
+          0.07700266689062119
+        ],
+        "scaled_first4": [
+          0.012028436176478863,
+          -0.0652388483285904,
+          -0.0654621422290802,
+          0.055094700306653976
+        ],
+        "scaled_norm": 1,
+        "message": "Step 02: FeatureScaler Z-Score + Fisher 加权 + L2 归一化，norm=1.000000"
+      },
+      {
+        "step": "03",
+        "phase": "balltree",
+        "event": "node_visit",
+        "node_id": 0,
+        "center_dist": 1.001734417842503,
+        "lower_bound": 0,
+        "tau": -1,
+        "action": "VISIT_LEFT_FIRST",
+        "annular_pruned": 0,
+        "count": 8585,
+        "is_leaf": false,
+        "message": "Step 03: node_id=0 d(q,c)=1.001734418 lb=0.000000000 tau=-1.000000000 action=VISIT_LEFT_FIRST annular_pruned=0"
+      },
+      {
+        "step": "04",
+        "phase": "balltree",
+        "event": "node_visit",
+        "node_id": 1,
+        "center_dist": 0.9487522153507219,
+        "lower_bound": 0,
+        "tau": -1,
+        "action": "VISIT_LEFT_FIRST",
+        "annular_pruned": 0,
+        "count": 6004,
+        "is_leaf": false,
+        "message": "Step 04: node_id=1 d(q,c)=0.948752215 lb=0.000000000 tau=-1.000000000 action=VISIT_LEFT_FIRST annular_pruned=0"
+      },
+      {
+        "step": "05",
+        "phase": "balltree",
+        "event": "node_visit",
+        "node_id": 3,
+        "center_dist": 0.6072741043574199,
+        "lower_bound": 0,
+        "tau": -1,
+        "action": "VISIT_RIGHT_FIRST",
+        "annular_pruned": 0,
+        "count": 2620,
+        "is_leaf": false,
+        "message": "Step 05: node_id=3 d(q,c)=0.607274104 lb=0.000000000 tau=-1.000000000 action=VISIT_RIGHT_FIRST annular_pruned=0"
+      }
+    ],
+    "final_step": {
+      "step": "Final",
+      "phase": "decision",
+      "event": "fwkknn",
+      "k_used": 5,
+      "pred_label": 0,
+      "pred_en": "Black Spot",
+      "pred_zh": "黑斑病",
+      "scores": [
+        36749.605448010596,
+        0,
+        0,
+        0,
+        0
+      ],
+      "votes": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dist_sum": [
+        0.06552373284004281,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tie_break_level": 1,
+      "message": "Step Final: FW-KkNN votes/scores/tie_break_level=1",
+      "n_events": 302
+    },
+    "pred_label": 0,
+    "pred_en": "Black Spot",
+    "pred_zh": "黑斑病",
+    "scores": [
+      36749.605448010596,
+      0,
+      0,
+      0,
+      0
+    ],
+    "votes": [
+      5,
+      0,
+      0,
+      0,
+      0
+    ],
+    "dist_sum": [
+      0.06552373284004281,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tie_break_level": 1,
+    "neighbors": [
+      {
+        "rank": 1,
+        "sample_id": 22,
+        "row_idx": 21,
+        "label": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 0.010224863014185685
+      },
+      {
+        "rank": 2,
+        "sample_id": 2512,
+        "row_idx": 2511,
+        "label": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 0.013274898815472794
+      },
+      {
+        "rank": 3,
+        "sample_id": 2511,
+        "row_idx": 2510,
+        "label": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 0.013799149211496976
+      },
+      {
+        "rank": 4,
+        "sample_id": 2510,
+        "row_idx": 2509,
+        "label": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 0.013971540594076069
+      },
+      {
+        "rank": 5,
+        "sample_id": 2795,
+        "row_idx": 2794,
+        "label": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 0.01425328120481129
+      }
+    ],
+    "ops": {
+      "dist_calcs": 572,
+      "comparisons": 564,
+      "swaps_or_moves": 39,
+      "nodes_visited": 299,
+      "nodes_pruned": 80,
+      "points_pruned_annular": 132,
+      "extra_bytes": 240
+    }
+  },
+  "feature_banks": [
+    {
+      "track": "traditional",
+      "path": "artifacts/features/traditional/features_traditional64.bin",
+      "file_bytes": 2442166,
+      "sha256": "3ab1ff37fb4e30454c11e4f5386abd10d761c4843828609f24c75b7ea0d24f84",
+      "magic": "ROSEFEAT",
+      "version": 2,
+      "track_id": 1,
+      "num_samples": 9321,
+      "feat_dim": 64,
+      "dtype": 1,
+      "header_bytes": 64,
+      "expected_bytes_formula": "64 + 4*n + 4*n*d + n + n",
+      "expected_bytes": 2442166
+    },
+    {
+      "track": "deep_frozen",
+      "path": "artifacts/features/deep_frozen/features_deep_frozen768.bin",
+      "file_bytes": 28690102,
+      "sha256": "47fc9154f1e29364d446888ae0eeac8618a61f8fd0611589ef3d98d184f62cc6",
+      "magic": "ROSEFEAT",
+      "version": 2,
+      "track_id": 2,
+      "num_samples": 9321,
+      "feat_dim": 768,
+      "dtype": 1,
+      "header_bytes": 64,
+      "expected_bytes_formula": "64 + 4*n + 4*n*d + n + n",
+      "expected_bytes": 28690102
+    },
+    {
+      "track": "deep_trained",
+      "path": "artifacts/features/deep_trained/features_deep_trained256.bin",
+      "file_bytes": 9600694,
+      "sha256": "41f36a9f95523595a3460af19817837026b8c3c60e1afba8076a931e2c8679ce",
+      "magic": "ROSEFEAT",
+      "version": 2,
+      "track_id": 3,
+      "num_samples": 9321,
+      "feat_dim": 256,
+      "dtype": 1,
+      "header_bytes": 64,
+      "expected_bytes_formula": "64 + 4*n + 4*n*d + n + n",
+      "expected_bytes": 9600694
+    }
+  ],
+  "scaler": {
+    "path": "artifacts/validate/scaler.bin",
+    "bytes": 6204,
+    "sha256": "ca7b31e3ec576f1a4317615cce1ecd83516ce6464c1c47298d5301c35a8f49e2",
+    "version": 2,
+    "feat_dim": 256,
+    "eps_std": 1e-08,
+    "fisher_gamma": 0.25,
+    "enable_fisher": 1,
+    "l2_norm": 1,
+    "train_class_counts": [
+      1170,
+      1105,
+      2495,
+      2335,
+      1480
+    ]
+  }
+}

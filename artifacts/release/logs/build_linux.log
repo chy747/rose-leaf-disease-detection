@@ -1,0 +1,9 @@
+TIMESTAMP_START=2026-12-29 23:40:27 HKT
+COMMAND=bash scripts/build.sh /mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/rose_engine
+WORKDIR=/mnt/c/Users/13998/OneDrive/Desktop/123
+GCC_VERSION=gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+----- OUTPUT (stdout+stderr) -----
+Built: /mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/rose_engine
+----- END -----
+EXIT_CODE=0
+TIMESTAMP_END=2026-12-29 23:40:32 HKT

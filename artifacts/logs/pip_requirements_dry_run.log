@@ -1,0 +1,30 @@
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Requirement already satisfied: numpy==2.3.5 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from -r requirements.txt (line 4)) (2.3.5)
+Requirement already satisfied: pillow==12.3.0 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from -r requirements.txt (line 5)) (12.3.0)
+Requirement already satisfied: matplotlib==3.11.2 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from -r requirements.txt (line 6)) (3.11.2)
+Requirement already satisfied: scipy==1.18.1 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from -r requirements.txt (line 7)) (1.18.1)
+Requirement already satisfied: pandas==3.0.1 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from -r requirements.txt (line 8)) (3.0.1)
+Requirement already satisfied: scikit-image==0.26.0 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from -r requirements.txt (line 9)) (0.26.0)
+Requirement already satisfied: torch==2.11.0+cu128 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from -r requirements.txt (line 11)) (2.11.0+cu128)
+Requirement already satisfied: torchvision==0.26.0+cu128 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from -r requirements.txt (line 12)) (0.26.0+cu128)
+Requirement already satisfied: pytest in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from -r requirements.txt (line 15)) (9.2.0)
+Requirement already satisfied: contourpy>=1.0.1 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from matplotlib==3.11.2->-r requirements.txt (line 6)) (1.4.0)
+Requirement already satisfied: cycler>=0.10 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from matplotlib==3.11.2->-r requirements.txt (line 6)) (0.12.1)
+Requirement already satisfied: fonttools>=4.28.2 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from matplotlib==3.11.2->-r requirements.txt (line 6)) (4.69.1)
+Requirement already satisfied: kiwisolver>=1.3.1 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from matplotlib==3.11.2->-r requirements.txt (line 6)) (1.5.1)
+Requirement already satisfied: packaging>=20.0 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from matplotlib==3.11.2->-r requirements.txt (line 6)) (26.4)
+Requirement already satisfied: pyparsing>=3 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from matplotlib==3.11.2->-r requirements.txt (line 6)) (3.3.4)
+Requirement already satisfied: python-dateutil>=2.7 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from matplotlib==3.11.2->-r requirements.txt (line 6)) (2.9.0.post0)
+Requirement already satisfied: tzdata in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from pandas==3.0.1->-r requirements.txt (line 8)) (2025.2)
+Requirement already satisfied: networkx>=3.0 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from scikit-image==0.26.0->-r requirements.txt (line 9)) (3.7)
+Requirement already satisfied: imageio!=2.35.0,>=2.33 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from scikit-image==0.26.0->-r requirements.txt (line 9)) (2.39.0)
+Requirement already satisfied: tifffile>=2022.8.12 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from scikit-image==0.26.0->-r requirements.txt (line 9)) (2026.12.12)
+Requirement already satisfied: lazy-loader>=0.4 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from scikit-image==0.26.0->-r requirements.txt (line 9)) (0.6)
+Requirement already satisfied: filelock in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from torch==2.11.0+cu128->-r requirements.txt (line 11)) (4.7.0)
+Requirement already satisfied: typing-extensions>=4.10.0 in C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\Lib\site-packages (from torch==2.11.0+cu128->-r requirements.txt (line 11)) (4.16.0)
+INFO: pip is looking at multiple versions of torch to determine which version is compatible with other requirements. This could take a while.
+ERROR: Could not find a version that satisfies the requirement setuptools<82 (from torch) (from versions: none)
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+ERROR: No matching distribution found for setuptools<82

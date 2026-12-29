@@ -1,0 +1,437 @@
+{
+  "schema": "rose_detect.course_acceptance.v1",
+  "timestamp": "2026-12-30T02:44:31+08:00",
+  "repo_root": "C:\\Users\\13998\\OneDrive\\Desktop\\123",
+  "artifacts": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts",
+  "passed": true,
+  "passed_count": 42,
+  "failed_count": 0,
+  "total": 42,
+  "checks": [
+    {
+      "id": "D01_accounting_totals",
+      "requirement": "数据：accounting totals received=2458, excluded=5, train_orig=1717, val=246, test=490, train_aug=6868, manifest_rows=9321",
+      "passed": true,
+      "detail": "totals 全部匹配: {\"received\": 2458, \"excluded\": 5, \"train_orig\": 1717, \"val\": 246, \"test\": 490, \"train_aug\": 6868, \"manifest_rows\": 9321}",
+      "evidence": [
+        "artifacts/work_data/accounting.json"
+      ]
+    },
+    {
+      "id": "D02_accounting_per_class_received",
+      "requirement": "数据：每类 received 335/316/712/668/427 且五类中英文名正确",
+      "passed": true,
+      "detail": "五类 received=[335, 316, 712, 668, 427]，英文/中文名均匹配",
+      "evidence": [
+        "artifacts/work_data/accounting.json"
+      ]
+    },
+    {
+      "id": "D03_accounting_conservation",
+      "requirement": "数据：每类 received-excluded=train_orig+val+test；train_aug=4×train_orig；per_class 求和与 totals 一致；VAL/TEST 增强=0",
+      "passed": true,
+      "detail": "5 类守恒全部成立；每类 train_aug=4×train_orig；求和 received=2458, excluded=5, train_orig=1717, val=246, test=490, train_aug=6868；VAL/TEST 增强=0",
+      "evidence": [
+        "artifacts/work_data/accounting.json"
+      ]
+    },
+    {
+      "id": "D04_manifest_structure",
+      "requirement": "数据：manifest 9321 行；VAL/TEST 无增强；同源原子性；sample_id 连续；split 与每类计数正确",
+      "passed": true,
+      "detail": "manifest=9321 行；列完整；sample_id=1..9321 连续唯一；split={'TRAIN_ORIG': 1717, 'VAL': 246, 'TEST': 490, 'TRAIN_AUG': 6868}；TEST 每类=[67, 63, 142, 134, 84]；VAL/TEST 增强=0；增强父样本全部 TRAIN_ORIG 且同源；原图同源簇 2441 个，跨集合拆分 0",
+      "evidence": [
+        "artifacts/work_data/split_manifest.csv"
+      ]
+    },
+    {
+      "id": "D05_manifest_black_sport_label",
+      "requirement": "数据：Black Sport 行全部 label_id=0 / label_en=Black Spot",
+      "passed": true,
+      "detail": "Black Sport 行 247 条，全部 label_id=0 / label_en=Black Spot",
+      "evidence": [
+        "artifacts/work_data/split_manifest.csv"
+      ]
+    },
+    {
+      "id": "F01_feature_bank_traditional",
+      "requirement": "特征库：traditional 轨存在可读，track_id=1，9321 行，64 维，与 manifest 对齐",
+      "passed": true,
+      "detail": "track_id=1, n=9321, dim=64, 与 manifest 逐行对齐, all finite, min_norm=56.342973, max_norm=99.860439, file_bytes=2442166",
+      "evidence": [
+        "artifacts/features/traditional/features_traditional64.bin"
+      ]
+    },
+    {
+      "id": "F02_feature_bank_deep_frozen",
+      "requirement": "特征库：deep_frozen 轨存在可读，track_id=2，9321 行，768 维，与 manifest 对齐",
+      "passed": true,
+      "detail": "track_id=2, n=9321, dim=768, 与 manifest 逐行对齐, all finite, min_norm=10.640719, max_norm=22.405680, file_bytes=28690102",
+      "evidence": [
+        "artifacts/features/deep_frozen/features_deep_frozen768.bin"
+      ]
+    },
+    {
+      "id": "F03_feature_bank_deep_trained",
+      "requirement": "特征库：deep_trained 轨存在可读，track_id=3，9321 行，256 维，与 manifest 对齐且单位范数",
+      "passed": true,
+      "detail": "track_id=3, n=9321, dim=256, 与 manifest 逐行对齐, all finite, min_norm=1.000000, max_norm=1.000000, file_bytes=9600694",
+      "evidence": [
+        "artifacts/features/deep_trained/features_deep_trained256.bin"
+      ]
+    },
+    {
+      "id": "E01_engine_version",
+      "requirement": "C11 引擎：rose_engine version exit 0",
+      "passed": true,
+      "detail": "engine=C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe sha256=699fb714d169774947c0e787b379b0c4396a1201e9c06cbc65f6b5497fc7f41e; exit=0, output={\"command\": \"version\", \"ok\": true, \"version\": \"1.0.0\", \"protocol\": \"ROSE_ENGINE_JSON_V1\"}",
+      "evidence": [
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe"
+      ]
+    },
+    {
+      "id": "E02_engine_test_ds",
+      "requirement": "C11 引擎：rose_engine test-ds exit 0 且 total=passed=34 failed=0",
+      "passed": true,
+      "detail": "engine=C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe sha256=699fb714d169774947c0e787b379b0c4396a1201e9c06cbc65f6b5497fc7f41e; exit=0, summary={\"total\": 34, \"passed\": 34, \"failed\": 0}",
+      "evidence": [
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe"
+      ]
+    },
+    {
+      "id": "E03_engine_test_ae_20",
+      "requirement": "C11 引擎：test-ae --e-dist 2.0 --trace，K=3→1 霜霉病，K=1→3 健康叶",
+      "passed": true,
+      "detail": "engine=C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe sha256=699fb714d169774947c0e787b379b0c4396a1201e9c06cbc65f6b5497fc7f41e; exit=0, K=3→1 霜霉病, K=1→3 健康叶",
+      "evidence": [
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe"
+      ]
+    },
+    {
+      "id": "E04_engine_test_ae_15",
+      "requirement": "C11 引擎：test-ae --e-dist 1.5，K=3→1 霜霉病且 tie_break_level=3",
+      "passed": true,
+      "detail": "engine=C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe sha256=699fb714d169774947c0e787b379b0c4396a1201e9c06cbc65f6b5497fc7f41e; exit=0, e_dist=1.5, K=3→1 霜霉病, tie_break_level=3",
+      "evidence": [
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe"
+      ]
+    },
+    {
+      "id": "S01_c11_structure_symbols",
+      "requirement": "实现结构：c/src 与 c/include 含 SampleSeqList、SampleHashIndex、TopKMaxHeap、MetricBallTree、ConfusionGraph、FeatureBank、FeatureScaler、FW-KkNN",
+      "passed": true,
+      "detail": "全部符号命中: SampleSeqList(5 个文件); SampleHashIndex(5 个文件); TopKMaxHeap(7 个文件); MetricBallTree(5 个文件); ConfusionGraph(3 个文件); FeatureBank(5 个文件); FeatureScaler(5 个文件); FW-KkNN(2 个文件)",
+      "evidence": [
+        "c/include/rose_balltree.h",
+        "c/include/rose_bank.h",
+        "c/include/rose_engine.h",
+        "c/include/rose_graph.h",
+        "c/include/rose_hash.h",
+        "c/include/rose_heap.h",
+        "c/include/rose_scaler.h",
+        "c/include/rose_seqlist.h",
+        "c/src/rose_ae.c",
+        "c/src/rose_balltree.c",
+        "c/src/rose_bank.c",
+        "c/src/rose_engine.c",
+        "c/src/rose_graph.c",
+        "c/src/rose_hash.c",
+        "c/src/rose_heap.c",
+        "c/src/rose_scaler.c",
+        "c/src/rose_seqlist.c",
+        "c/src/rose_tests.c"
+      ]
+    },
+    {
+      "id": "S02_console_files",
+      "requirement": "实现结构：tests/test_console.py、rose_detect/console.py、rose_detect/console_ui.py 存在",
+      "passed": true,
+      "detail": "三个操控台文件均存在且非空：tests/test_console.py, rose_detect/console.py, rose_detect/console_ui.py",
+      "evidence": [
+        "tests/test_console.py",
+        "rose_detect/console.py",
+        "rose_detect/console_ui.py"
+      ]
+    },
+    {
+      "id": "V01_val_selection",
+      "requirement": "VAL：14 组网格，best K=1 / beta=0.0 / accuracy≈0.9959349593495935",
+      "passed": true,
+      "detail": "14 组网格；best K=1, beta=0, accuracy=0.9959349593495935, macro_recall=0.9941176470588236",
+      "evidence": [
+        "artifacts/validate/validate_summary.json",
+        "artifacts/validate/selection_table.json"
+      ]
+    },
+    {
+      "id": "X01_exp1_tracks",
+      "requirement": "实验一：4 条轨道（traditional 64、deep_frozen 768、deep_trained 256、deep_trained_orig_only 256），正确数 450/481/489/489，total 490",
+      "passed": true,
+      "detail": "traditional: dim=64, correct=450/490, acc=0.9183673469387755; deep_frozen: dim=768, correct=481/490, acc=0.9816326530612245; deep_trained: dim=256, correct=489/490, acc=0.9979591836734694; deep_trained_orig_only: dim=256, correct=489/490, acc=0.9979591836734694",
+      "evidence": [
+        "artifacts/exp1/exp1_summary.json"
+      ]
+    },
+    {
+      "id": "X02_exp1_confusion_matrices",
+      "requirement": "实验一：traditional 与 deep_trained 混淆矩阵 CSV 存在，行合计与 manifest TEST 每类一致，对角线与正确数一致",
+      "passed": true,
+      "detail": "traditional: row_totals=[67, 63, 142, 134, 84], diag_sum=450; deep_trained: row_totals=[67, 63, 142, 134, 84], diag_sum=489",
+      "evidence": [
+        "artifacts/exp1/traditional/confusion_matrix_test.csv",
+        "artifacts/exp1/deep_trained/confusion_matrix_test.csv"
+      ]
+    },
+    {
+      "id": "X03_exp1_misclassified",
+      "requirement": "实验一：traditional 40 条误分、deep_trained 1 条（sample_id 2423，4→3）",
+      "passed": true,
+      "detail": "traditional: 40 行; deep_trained: 1 行",
+      "evidence": [
+        "artifacts/exp1/traditional/misclassified_test.csv",
+        "artifacts/exp1/deep_trained/misclassified_test.csv"
+      ]
+    },
+    {
+      "id": "P01_exp2_equivalence",
+      "requirement": "实验二：verify_equiv 等价校验通过（differences/prediction_mismatches/topk_mismatches 均为 0）",
+      "passed": true,
+      "detail": "samples_checked=490, modes=['linear', 'balltree', 'fullsort'], differences=0, prediction_mismatches=0, topk_mismatches=0, max_distance_diff=0",
+      "evidence": [
+        "artifacts/exp2/verify_equiv.json"
+      ]
+    },
+    {
+      "id": "P02_exp2_bench_trials",
+      "requirement": "实验二：bench 含 linear/balltree 各 3 trials、median、avg_dist_calcs、nodes_visited、nodes_pruned、points_pruned_annular、prune_rate、equivalence_gate.passed=true 且 differences=0",
+      "passed": true,
+      "detail": "trials=3, n_train=8585, n_test_queries=490, preprocess_ms=0.1143999993801117, index_build_ms=97.4552999958396, equivalence_gate.passed=true, differences=0; linear: trials_ms=[425.1392, 425.2077, 424.891], median_ms=425.1392, avg_dist_calcs=8585, nodes_visited=0, nodes_pruned=0, points_pruned_annular=0, prune_rate=0.0; balltree: trials_ms=[48.6075, 47.2775, 47.2277], median_ms=47.2775, avg_dist_calcs=703.361224489796, nodes_visited=122846, nodes_pruned=28533, points_pruned_annular=114293, prune_rate=0.23226641486088273",
+      "evidence": [
+        "artifacts/exp2/bench.json"
+      ]
+    },
+    {
+      "id": "P03_exp2_aux_and_memory",
+      "requirement": "实验二：aux_a_lookup、aux_b_topk、scaling、memory_bytes 存在且字段完整",
+      "passed": true,
+      "detail": "aux_a_lookup: seq_scan median=14.403800003230572 ms, hash median=0.08900000154972076 ms; aux_b_topk: fullsort median=793.0283000022173 ms, heap median=425.13920000195503 ms; scaling n_train=[500, 1500, 4000, 8585]; memory_bytes 字段数=11",
+      "evidence": [
+        "artifacts/exp2/bench.json"
+      ]
+    },
+    {
+      "id": "B01_predict_one",
+      "requirement": "单图：pred_label=0、Black Spot、黑斑病、compare_modes.equivalence 以 PASS 开头且 0 diffs、neighbors[0].sample_id=22",
+      "passed": true,
+      "detail": "pred=0 Black Spot / 黑斑病; compare_modes.equivalence='PASS (0 diffs)', differences=0; neighbors[0].sample_id=22",
+      "evidence": [
+        "artifacts/predict_one/pred_one.json"
+      ]
+    },
+    {
+      "id": "B02_predict_batch",
+      "requirement": "批量：490 张、489 正确、accuracy=0.9979591836734694、行合计 [67,63,142,134,84]、唯一误判 2423（R02422，4→3）",
+      "passed": true,
+      "detail": "total=490, correct=489, accuracy=0.9979591836734694, row_totals=[67, 63, 142, 134, 84], 唯一误判 sample_id=2423 (R02422) true 4→pred 3",
+      "evidence": [
+        "artifacts/predict_batch/predict_batch.json",
+        "artifacts/predict_batch/misclassified_test.csv"
+      ]
+    },
+    {
+      "id": "B03_online_offline_consistency",
+      "requirement": "批量：online_offline_consistency 20 张 passed=True",
+      "passed": true,
+      "detail": "samples_checked=20, passed=true, 最大特征差=3.725290e-08 (<1e-5), 20/20 feature_ok/pred_match/topk_match",
+      "evidence": [
+        "artifacts/predict_batch/online_offline_consistency.json"
+      ]
+    },
+    {
+      "id": "B04_path_leak_rename_test",
+      "requirement": "防泄露：path_leak_rename_test 最大特征差 0 且预测一致",
+      "passed": true,
+      "detail": "source_sample_id=6, max_abs_feature_diff=0.0, same_pred_label=True, passed=True",
+      "evidence": [
+        "artifacts/acceptance/path_leak_rename_test.json"
+      ]
+    },
+    {
+      "id": "C01_console_ui_html",
+      "requirement": "操控台：build_html() 含 7 个关键字且无 http://、https://、<script src=",
+      "passed": true,
+      "detail": "build_html() 长度=38717 字符；7 个关键字全部存在；http://=0, https://=0, <script src=0",
+      "evidence": [
+        "rose_detect/console_ui.py::build_html"
+      ]
+    },
+    {
+      "id": "C02_screenshots",
+      "requirement": "操控台：docs/screenshots/ 6 张 PNG 存在且 PNG 魔数正确",
+      "passed": true,
+      "detail": "6 张截图全部存在且 PNG 魔数正确: 6/6",
+      "evidence": [
+        "docs/screenshots/console_batch.png",
+        "docs/screenshots/console_dataset_imported.png",
+        "docs/screenshots/console_overview.png",
+        "docs/screenshots/console_predict.png",
+        "docs/screenshots/console_report_page.png",
+        "docs/screenshots/console_results.png"
+      ]
+    },
+    {
+      "id": "C03_console_report",
+      "requirement": "操控台：仓库示例报告存在，含五类中文名、“叶容量 = 16”，无 http://、https://、<script src=",
+      "passed": true,
+      "detail": "报告存在，6318658 字符；五类中文名全部存在；“叶容量 = 16”存在；http://=0, https://=0, <script src=0",
+      "evidence": [
+        "artifacts/console_reports/rose_leaf_detection_report_latest.html"
+      ]
+    },
+    {
+      "id": "T01_dashboard_log_match",
+      "requirement": "技术仪表盘：dashboard.html 与 build_report.log 的 bytes/sha256 一致",
+      "passed": true,
+      "detail": "dashboard bytes=11512897, sha256=0039f0973978338b92efa76f49a53f352091ba54b40efdf3760aa217f68f68a9，与 build_report.log 完全一致",
+      "evidence": [
+        "artifacts/report/dashboard.html",
+        "artifacts/logs/build_report.log"
+      ]
+    },
+    {
+      "id": "T02_dashboard_content",
+      "requirement": "技术仪表盘：10 sections、33 张 base64 图、0 外链",
+      "passed": true,
+      "detail": "sections=10, base64 图=33, http://=0, https://=0, <script src=0",
+      "evidence": [
+        "artifacts/report/dashboard.html"
+      ]
+    },
+    {
+      "id": "T03_spec_integrity",
+      "requirement": "SPEC：docs/SPEC.md 754 行、82,077 bytes、SHA-256 b648b0acd5524032a4ca346748c8b64ec0d0c381f799a28c4fd20b5b7cb31d37",
+      "passed": true,
+      "detail": "lines=754, bytes=82077, sha256=b648b0acd5524032a4ca346748c8b64ec0d0c381f799a28c4fd20b5b7cb31d37",
+      "evidence": [
+        "docs/SPEC.md"
+      ]
+    },
+    {
+      "id": "M01_readme_build_use",
+      "requirement": "交付文档：README 含“如何编译、如何使用”及 scripts\\build.ps1、scripts/build.sh、rose-console.cmd",
+      "passed": true,
+      "detail": "README 含“如何编译、如何使用”与 scripts\\build.ps1、scripts/build.sh、rose-console.cmd",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "id": "M02_manual_zero_command",
+      "requirement": "交付文档：docs/DUAL_PLATFORM_USER_MANUAL.md 含“零命令上手”",
+      "passed": true,
+      "detail": "含“零命令上手”",
+      "evidence": [
+        "docs/DUAL_PLATFORM_USER_MANUAL.md"
+      ]
+    },
+    {
+      "id": "M03_optimization_console",
+      "requirement": "交付文档：docs/OPTIMIZATION_REPORT.md 含“可视化操控台”",
+      "passed": true,
+      "detail": "含“可视化操控台”",
+      "evidence": [
+        "docs/OPTIMIZATION_REPORT.md"
+      ]
+    },
+    {
+      "id": "M04_course_report_files",
+      "requirement": "交付文档：docs/COURSE_DESIGN_REPORT.md 与 docs/COURSE_DESIGN_REPORT.docx 存在且非空",
+      "passed": true,
+      "detail": "COURSE_DESIGN_REPORT.md=100967 bytes, COURSE_DESIGN_REPORT.docx=6946179 bytes",
+      "evidence": [
+        "docs/COURSE_DESIGN_REPORT.md",
+        "docs/COURSE_DESIGN_REPORT.docx"
+      ]
+    },
+    {
+      "id": "M05_engineer_notes",
+      "requirement": "交付文档：docs/ENGINEER_TECHNICAL_NOTES.md 存在且非空",
+      "passed": true,
+      "detail": "存在，115678 bytes",
+      "evidence": [
+        "docs/ENGINEER_TECHNICAL_NOTES.md"
+      ]
+    },
+    {
+      "id": "M06_markdown_links",
+      "requirement": "交付文档：README + docs/*.md 本地 Markdown 链接无缺失（排除行内代码/代码块）",
+      "passed": true,
+      "detail": "检查 17 个 Markdown 文件、495 个本地链接，全部存在",
+      "evidence": [
+        "README.md",
+        "docs/COURSE_DESIGN_REPORT.md",
+        "docs/COURSE_EVIDENCE_APPENDIX.md",
+        "docs/COURSE_REQUIREMENTS.md",
+        "docs/CRITIC_REPORT.md",
+        "docs/CRITIC_REPORT_CONSOLE.md",
+        "docs/CRITIC_REPORT_COURSE.md",
+        "docs/CRITIC_REPORT_FINAL.md",
+        "docs/CRITIC_REPORT_OPTIMIZATION.md",
+        "docs/CRITIC_REPORT_RELEASE.md",
+        "docs/DELIVERY_RECORD.md",
+        "docs/DIST_DELIVERY.md",
+        "docs/DUAL_PLATFORM_USER_MANUAL.md",
+        "docs/ENGINEER_TECHNICAL_NOTES.md",
+        "docs/OPTIMIZATION_REPORT.md",
+        "docs/RESTRICTED_ITEMS_VERIFICATION.md",
+        "docs/SPEC.md"
+      ]
+    },
+    {
+      "id": "R01_release_binaries",
+      "requirement": "Release：Windows rose_engine.exe 为 PE（MZ）且 Linux rose_engine 为 ELF（7f454c46）",
+      "passed": true,
+      "detail": "Windows PE32+ 魔数 MZ 正确；Linux ELF 魔数 7f454c46 正确；win=248940 bytes, linux=168832 bytes",
+      "evidence": [
+        "artifacts/release/bin/win/rose_engine.exe",
+        "artifacts/release/bin/linux/rose_engine"
+      ]
+    },
+    {
+      "id": "R02_release_manifest",
+      "requirement": "Release：artifacts/release/RELEASE_MANIFEST.json 存在且 schema=rose_detect.release_manifest.v1",
+      "passed": true,
+      "detail": "schema=rose_detect.release_manifest.v1, built_at=2026-12-30T00:37:08+08:00, engines=['win', 'linux']",
+      "evidence": [
+        "artifacts/release/RELEASE_MANIFEST.json"
+      ]
+    },
+    {
+      "id": "RP01_report_scheme_three",
+      "requirement": "报告模板：报告含方案三专页，不含方案一/方案二勾选页或专页",
+      "passed": true,
+      "detail": "报告含方案三专页；不含方案一/方案二勾选页或专页；仅选本方案的组保留本页不超过 1 次",
+      "evidence": [
+        "docs/COURSE_DESIGN_REPORT.md"
+      ]
+    },
+    {
+      "id": "RP02_report_sections",
+      "requirement": "报告模板：包含 15 个模板章节标题关键字",
+      "passed": true,
+      "detail": "模板要求的 15 个章节标题全部存在",
+      "evidence": [
+        "docs/COURSE_DESIGN_REPORT.md"
+      ]
+    },
+    {
+      "id": "RP03_report_no_template_prompts",
+      "requirement": "报告模板：不包含“〔概括五分类任务”、“建议完成实验后填写”",
+      "passed": true,
+      "detail": "未残留模板提示（“〔概括五分类任务”、“建议完成实验后填写”均不存在）",
+      "evidence": [
+        "docs/COURSE_DESIGN_REPORT.md"
+      ]
+    }
+  ]
+}

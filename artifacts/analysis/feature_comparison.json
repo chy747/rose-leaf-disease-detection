@@ -1,0 +1,523 @@
+{
+  "source_exp1_summary": "artifacts/exp1/exp1_summary.json",
+  "source_confusion_matrices": [
+    "artifacts/exp1/traditional/confusion_matrix_test.csv",
+    "artifacts/exp1/deep_trained/confusion_matrix_test.csv",
+    "artifacts/exp1/deep_frozen/confusion_matrix_test.csv",
+    "artifacts/exp1/deep_trained_orig_only/confusion_matrix_test.csv"
+  ],
+  "experiment": "exp1-features",
+  "k": 1,
+  "beta": 0.0,
+  "baseline_track": "traditional",
+  "main_track": "deep_trained",
+  "flip_counts": {
+    "trad_wrong_deep_right": 40,
+    "trad_right_deep_wrong": 1,
+    "both_right": 449,
+    "both_wrong": 0
+  },
+  "tracks": [
+    {
+      "track": "traditional",
+      "label": "传统特征（64 维）",
+      "feat_dim": 64,
+      "include_aug": 1,
+      "k": 1,
+      "beta": 0.0,
+      "correct": 450,
+      "total": 490,
+      "accuracy": 0.9183673469387755,
+      "accuracy_from_summary": 0.9183673469387755,
+      "macro_recall": 0.9102594005158646,
+      "macro_recall_from_summary": 0.9102594005158646,
+      "per_class_recall": [
+        0.8656716417910447,
+        0.9682539682539683,
+        0.9929577464788732,
+        0.9029850746268657,
+        0.8214285714285714
+      ],
+      "per_class_precision": [
+        0.8656716417910447,
+        0.9384615384615385,
+        0.986013986013986,
+        0.8705035971223022,
+        0.9078947368421053
+      ],
+      "per_class_f1": [
+        0.8656716417910447,
+        0.953125,
+        0.9894736842105264,
+        0.8864468864468865,
+        0.8625
+      ],
+      "row_totals": [
+        67,
+        63,
+        142,
+        134,
+        84
+      ],
+      "column_totals": [
+        67,
+        65,
+        143,
+        139,
+        76
+      ],
+      "confusion_matrix": [
+        [
+          58,
+          4,
+          0,
+          5,
+          0
+        ],
+        [
+          2,
+          61,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          141,
+          1,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          121,
+          7
+        ],
+        [
+          1,
+          0,
+          2,
+          12,
+          69
+        ]
+      ],
+      "confusion_matrix_csv": "artifacts/exp1/traditional/confusion_matrix_test.csv",
+      "confusion_matrix_csv_raw_lines": [
+        "true_label,true_en,true_zh,pred_0,pred_1,pred_2,pred_3,pred_4,row_total",
+        "0,Black Spot,黑斑病,58,4,0,5,0,67",
+        "1,Downy Mildew,霜霉病,2,61,0,0,0,63",
+        "2,Dry Leaf,干叶,0,0,141,1,0,142",
+        "3,Healthy Leaf,健康叶,6,0,0,121,7,134",
+        "4,Insect Hole,虫孔,1,0,2,12,69,84"
+      ],
+      "class_labels": [
+        {
+          "id": 0,
+          "en": "Black Spot",
+          "zh": "黑斑病"
+        },
+        {
+          "id": 1,
+          "en": "Downy Mildew",
+          "zh": "霜霉病"
+        },
+        {
+          "id": 2,
+          "en": "Dry Leaf",
+          "zh": "干叶"
+        },
+        {
+          "id": 3,
+          "en": "Healthy Leaf",
+          "zh": "健康叶"
+        },
+        {
+          "id": 4,
+          "en": "Insect Hole",
+          "zh": "虫孔"
+        }
+      ],
+      "stats_match_summary": true,
+      "misclassified_csv": "artifacts\\exp1\\traditional\\misclassified_test.csv",
+      "predict_csv": "artifacts\\exp1\\traditional\\pred_test.csv"
+    },
+    {
+      "track": "deep_frozen",
+      "label": "冻结预训练 ConvNeXt-Tiny（768 维，未微调基线）",
+      "feat_dim": 768,
+      "include_aug": 1,
+      "k": 1,
+      "beta": 0.0,
+      "correct": 481,
+      "total": 490,
+      "accuracy": 0.9816326530612245,
+      "accuracy_from_summary": 0.9816326530612245,
+      "macro_recall": 0.9785358919687278,
+      "macro_recall_from_summary": 0.9785358919687278,
+      "per_class_recall": [
+        0.9552238805970149,
+        1.0,
+        1.0,
+        0.9850746268656716,
+        0.9523809523809523
+      ],
+      "per_class_precision": [
+        1.0,
+        0.9692307692307692,
+        1.0,
+        0.9635036496350365,
+        0.975609756097561
+      ],
+      "per_class_f1": [
+        0.9770992366412213,
+        0.9843749999999999,
+        1.0,
+        0.9741697416974171,
+        0.963855421686747
+      ],
+      "row_totals": [
+        67,
+        63,
+        142,
+        134,
+        84
+      ],
+      "column_totals": [
+        64,
+        65,
+        142,
+        137,
+        82
+      ],
+      "confusion_matrix": [
+        [
+          64,
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          63,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          142,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          132,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          80
+        ]
+      ],
+      "confusion_matrix_csv": "artifacts/exp1/deep_frozen/confusion_matrix_test.csv",
+      "confusion_matrix_csv_raw_lines": [
+        "true_label,true_en,true_zh,pred_0,pred_1,pred_2,pred_3,pred_4,row_total",
+        "0,Black Spot,黑斑病,64,1,0,2,0,67",
+        "1,Downy Mildew,霜霉病,0,63,0,0,0,63",
+        "2,Dry Leaf,干叶,0,0,142,0,0,142",
+        "3,Healthy Leaf,健康叶,0,0,0,132,2,134",
+        "4,Insect Hole,虫孔,0,1,0,3,80,84"
+      ],
+      "class_labels": [
+        {
+          "id": 0,
+          "en": "Black Spot",
+          "zh": "黑斑病"
+        },
+        {
+          "id": 1,
+          "en": "Downy Mildew",
+          "zh": "霜霉病"
+        },
+        {
+          "id": 2,
+          "en": "Dry Leaf",
+          "zh": "干叶"
+        },
+        {
+          "id": 3,
+          "en": "Healthy Leaf",
+          "zh": "健康叶"
+        },
+        {
+          "id": 4,
+          "en": "Insect Hole",
+          "zh": "虫孔"
+        }
+      ],
+      "stats_match_summary": true,
+      "misclassified_csv": "artifacts\\exp1\\deep_frozen\\misclassified_test.csv",
+      "predict_csv": "artifacts\\exp1\\deep_frozen\\pred_test.csv"
+    },
+    {
+      "track": "deep_trained",
+      "label": "数据集微调深度度量特征（256 维，仅训练集 5× 增强）",
+      "feat_dim": 256,
+      "include_aug": 1,
+      "k": 1,
+      "beta": 0.0,
+      "correct": 489,
+      "total": 490,
+      "accuracy": 0.9979591836734694,
+      "accuracy_from_summary": 0.9979591836734694,
+      "macro_recall": 0.9976190476190476,
+      "macro_recall_from_summary": 0.9976190476190476,
+      "per_class_recall": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9880952380952381
+      ],
+      "per_class_precision": [
+        1.0,
+        1.0,
+        1.0,
+        0.9925925925925926,
+        1.0
+      ],
+      "per_class_f1": [
+        1.0,
+        1.0,
+        1.0,
+        0.996282527881041,
+        0.9940119760479043
+      ],
+      "row_totals": [
+        67,
+        63,
+        142,
+        134,
+        84
+      ],
+      "column_totals": [
+        67,
+        63,
+        142,
+        135,
+        83
+      ],
+      "confusion_matrix": [
+        [
+          67,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          63,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          142,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          134,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          83
+        ]
+      ],
+      "confusion_matrix_csv": "artifacts/exp1/deep_trained/confusion_matrix_test.csv",
+      "confusion_matrix_csv_raw_lines": [
+        "true_label,true_en,true_zh,pred_0,pred_1,pred_2,pred_3,pred_4,row_total",
+        "0,Black Spot,黑斑病,67,0,0,0,0,67",
+        "1,Downy Mildew,霜霉病,0,63,0,0,0,63",
+        "2,Dry Leaf,干叶,0,0,142,0,0,142",
+        "3,Healthy Leaf,健康叶,0,0,0,134,0,134",
+        "4,Insect Hole,虫孔,0,0,0,1,83,84"
+      ],
+      "class_labels": [
+        {
+          "id": 0,
+          "en": "Black Spot",
+          "zh": "黑斑病"
+        },
+        {
+          "id": 1,
+          "en": "Downy Mildew",
+          "zh": "霜霉病"
+        },
+        {
+          "id": 2,
+          "en": "Dry Leaf",
+          "zh": "干叶"
+        },
+        {
+          "id": 3,
+          "en": "Healthy Leaf",
+          "zh": "健康叶"
+        },
+        {
+          "id": 4,
+          "en": "Insect Hole",
+          "zh": "虫孔"
+        }
+      ],
+      "stats_match_summary": true,
+      "misclassified_csv": "artifacts\\exp1\\deep_trained\\misclassified_test.csv",
+      "predict_csv": "artifacts\\exp1\\deep_trained\\pred_test.csv"
+    },
+    {
+      "track": "deep_trained_orig_only",
+      "label": "深度度量特征（256 维，仅原图检索库，无 5× 增强）",
+      "feat_dim": 256,
+      "include_aug": 0,
+      "k": 1,
+      "beta": 0.0,
+      "correct": 489,
+      "total": 490,
+      "accuracy": 0.9979591836734694,
+      "accuracy_from_summary": 0.9979591836734694,
+      "macro_recall": 0.9976190476190476,
+      "macro_recall_from_summary": 0.9976190476190476,
+      "per_class_recall": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9880952380952381
+      ],
+      "per_class_precision": [
+        1.0,
+        1.0,
+        1.0,
+        0.9925925925925926,
+        1.0
+      ],
+      "per_class_f1": [
+        1.0,
+        1.0,
+        1.0,
+        0.996282527881041,
+        0.9940119760479043
+      ],
+      "row_totals": [
+        67,
+        63,
+        142,
+        134,
+        84
+      ],
+      "column_totals": [
+        67,
+        63,
+        142,
+        135,
+        83
+      ],
+      "confusion_matrix": [
+        [
+          67,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          63,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          142,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          134,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          83
+        ]
+      ],
+      "confusion_matrix_csv": "artifacts/exp1/deep_trained_orig_only/confusion_matrix_test.csv",
+      "confusion_matrix_csv_raw_lines": [
+        "true_label,true_en,true_zh,pred_0,pred_1,pred_2,pred_3,pred_4,row_total",
+        "0,Black Spot,黑斑病,67,0,0,0,0,67",
+        "1,Downy Mildew,霜霉病,0,63,0,0,0,63",
+        "2,Dry Leaf,干叶,0,0,142,0,0,142",
+        "3,Healthy Leaf,健康叶,0,0,0,134,0,134",
+        "4,Insect Hole,虫孔,0,0,0,1,83,84"
+      ],
+      "class_labels": [
+        {
+          "id": 0,
+          "en": "Black Spot",
+          "zh": "黑斑病"
+        },
+        {
+          "id": 1,
+          "en": "Downy Mildew",
+          "zh": "霜霉病"
+        },
+        {
+          "id": 2,
+          "en": "Dry Leaf",
+          "zh": "干叶"
+        },
+        {
+          "id": 3,
+          "en": "Healthy Leaf",
+          "zh": "健康叶"
+        },
+        {
+          "id": 4,
+          "en": "Insect Hole",
+          "zh": "虫孔"
+        }
+      ],
+      "stats_match_summary": true,
+      "misclassified_csv": "artifacts\\exp1\\deep_trained_orig_only\\misclassified_test.csv",
+      "predict_csv": "artifacts\\exp1\\deep_trained_orig_only\\pred_test.csv"
+    }
+  ],
+  "notes": "precision = 对角元/列合计；recall = 对角元/行合计；F1 = 2PR/(P+R)。全部由 confusion_matrix_test.csv 原始值计算，并与 exp1_summary.json 交叉核对（stats_match_summary）。"
+}

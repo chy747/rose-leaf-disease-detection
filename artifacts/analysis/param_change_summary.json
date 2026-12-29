@@ -1,0 +1,563 @@
+{
+  "experiment": "参数变更对比（模板 §6.1）",
+  "sample": {
+    "sample_id": 6,
+    "display_id": "R00005",
+    "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (14).jpg",
+    "label_id": 0,
+    "label_en": "Black Spot",
+    "label_zh": "黑斑病",
+    "split": "TEST",
+    "image_path": "C:\\Users\\13998\\OneDrive\\Desktop\\选题3-数据集\\ros\\Original_Rose_leaf_Disease_Dataset\\Test\\Black Sport\\Black_Sport (14).jpg",
+    "image_size": [
+      3468,
+      3468
+    ],
+    "image_mode": "RGB",
+    "image_format": "JPEG",
+    "image_bytes": 2256477,
+    "image_sha256": "06d53d94460d4d43995cafe455cb053c178be5244e6a4452aaaa7e237218acc0",
+    "image_sha256_matches_manifest": true
+  },
+  "binary": {
+    "engine": "build/rose_engine.exe",
+    "encoder_ckpt": "artifacts/train_encoder/models/metric_encoder_convnext_tiny.pt",
+    "train_bank": "artifacts/features/deep_trained/features_deep_trained256.bin",
+    "scaler": "artifacts/validate/scaler.bin"
+  },
+  "log_file": "artifacts/logs/analysis_param_change.log",
+  "conditions": {
+    "A": "基线：K=1, beta=0.0, retrieval-mode=balltree, leaf-size=16, --compare-modes",
+    "B": "切换检索结构：K=1, beta=0.0, retrieval-mode=linear, leaf-size=16, --compare-modes（等价检索结构）",
+    "C": "修改 K：K=3, beta=0.0, retrieval-mode=balltree, leaf-size=16",
+    "D": "修改 beta：K=3, beta=0.5, retrieval-mode=balltree, leaf-size=16"
+  },
+  "configs": [
+    {
+      "config": "k1_beta0_balltree",
+      "k": 1,
+      "beta": 0.0,
+      "mode": "balltree",
+      "leaf_size": 16,
+      "device": "auto",
+      "include_aug": 1,
+      "command": "python -B -m rose_detect predict-one --image \"C:\\Users\\13998\\OneDrive\\Desktop\\选题3-数据集\\ros\\Original_Rose_leaf_Disease_Dataset\\Test\\Black Sport\\Black_Sport (14).jpg\" --encoder-ckpt artifacts\\train_encoder\\models\\metric_encoder_convnext_tiny.pt --train-bank artifacts\\features\\deep_trained\\features_deep_trained256.bin --scaler artifacts\\validate\\scaler.bin --k 1 --beta 0.0 --retrieval-mode balltree --leaf-size 16 --device auto --out-json artifacts\\analysis\\param_change\\k1_beta0_balltree\\pred_one.json --trace-out artifacts\\analysis\\param_change\\k1_beta0_balltree\\trace_one.json --figure-out artifacts\\analysis\\param_change\\k1_beta0_balltree\\fig.png --compare-modes",
+      "exit_code": 0,
+      "elapsed_ms": 8484,
+      "k_requested": 1,
+      "k_used": 1,
+      "pred_label": 0,
+      "pred_en": "Black Spot",
+      "pred_zh": "黑斑病",
+      "neighbors": [
+        {
+          "rank": 1,
+          "sample_id": 22,
+          "row_idx": 21,
+          "label": 0,
+          "label_en": "Black Spot",
+          "label_zh": "黑斑病",
+          "dist": 0.010224860657728131
+        }
+      ],
+      "neighbors_total": 1,
+      "scores": [
+        9474.38253006709,
+        0,
+        0,
+        0,
+        0
+      ],
+      "votes": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dist_sum": [
+        0.010224860657728131,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tie_break_level": 1,
+      "ops": {
+        "dist_calcs": 420,
+        "comparisons": 486,
+        "swaps_or_moves": 3,
+        "nodes_visited": 189,
+        "nodes_pruned": 45,
+        "points_pruned_annular": 246,
+        "extra_bytes": 48
+      },
+      "query_vector_norm": 0.9999999905074499,
+      "trace_steps": 192,
+      "out_json": "artifacts/analysis/param_change/k1_beta0_balltree/pred_one.json",
+      "trace_json": "artifacts/analysis/param_change/k1_beta0_balltree/trace_one.json",
+      "figure": "artifacts/analysis/param_change/k1_beta0_balltree/fig.png",
+      "stdout_file": "artifacts/analysis/param_change/k1_beta0_balltree/stdout.txt",
+      "stderr_file": "artifacts/analysis/param_change/k1_beta0_balltree/stderr.txt",
+      "compare_equivalence": {
+        "equivalent": true,
+        "differences": 0,
+        "max_distance_diff": 0,
+        "equivalence": "PASS (0 diffs)",
+        "linear": {
+          "pred_label": 0,
+          "pred_en": "Black Spot",
+          "pred_zh": "黑斑病",
+          "scores": [
+            9474.38253006709,
+            0,
+            0,
+            0,
+            0
+          ],
+          "votes": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dist_sum": [
+            0.010224860657728131,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tie_break_level": 1,
+          "neighbors": [
+            {
+              "rank": 1,
+              "sample_id": 22,
+              "row_idx": 21,
+              "label": 0,
+              "label_en": "Black Spot",
+              "label_zh": "黑斑病",
+              "dist": 0.010224860657728131
+            }
+          ],
+          "ops": {
+            "dist_calcs": 8585,
+            "comparisons": 8840,
+            "swaps_or_moves": 5,
+            "nodes_visited": 0,
+            "nodes_pruned": 0,
+            "points_pruned_annular": 0,
+            "extra_bytes": 48
+          }
+        },
+        "balltree": {
+          "pred_label": 0,
+          "pred_en": "Black Spot",
+          "pred_zh": "黑斑病",
+          "scores": [
+            9474.38253006709,
+            0,
+            0,
+            0,
+            0
+          ],
+          "votes": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dist_sum": [
+            0.010224860657728131,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tie_break_level": 1,
+          "neighbors": [
+            {
+              "rank": 1,
+              "sample_id": 22,
+              "row_idx": 21,
+              "label": 0,
+              "label_en": "Black Spot",
+              "label_zh": "黑斑病",
+              "dist": 0.010224860657728131
+            }
+          ],
+          "ops": {
+            "dist_calcs": 420,
+            "comparisons": 486,
+            "swaps_or_moves": 3,
+            "nodes_visited": 189,
+            "nodes_pruned": 45,
+            "points_pruned_annular": 246,
+            "extra_bytes": 48
+          }
+        }
+      }
+    },
+    {
+      "config": "k1_beta0_linear",
+      "k": 1,
+      "beta": 0.0,
+      "mode": "linear",
+      "leaf_size": 16,
+      "device": "auto",
+      "include_aug": 1,
+      "command": "python -B -m rose_detect predict-one --image \"C:\\Users\\13998\\OneDrive\\Desktop\\选题3-数据集\\ros\\Original_Rose_leaf_Disease_Dataset\\Test\\Black Sport\\Black_Sport (14).jpg\" --encoder-ckpt artifacts\\train_encoder\\models\\metric_encoder_convnext_tiny.pt --train-bank artifacts\\features\\deep_trained\\features_deep_trained256.bin --scaler artifacts\\validate\\scaler.bin --k 1 --beta 0.0 --retrieval-mode linear --leaf-size 16 --device auto --out-json artifacts\\analysis\\param_change\\k1_beta0_linear\\pred_one.json --trace-out artifacts\\analysis\\param_change\\k1_beta0_linear\\trace_one.json --figure-out artifacts\\analysis\\param_change\\k1_beta0_linear\\fig.png --compare-modes",
+      "exit_code": 0,
+      "elapsed_ms": 7852,
+      "k_requested": 1,
+      "k_used": 1,
+      "pred_label": 0,
+      "pred_en": "Black Spot",
+      "pred_zh": "黑斑病",
+      "neighbors": [
+        {
+          "rank": 1,
+          "sample_id": 22,
+          "row_idx": 21,
+          "label": 0,
+          "label_en": "Black Spot",
+          "label_zh": "黑斑病",
+          "dist": 0.010224860657728131
+        }
+      ],
+      "neighbors_total": 1,
+      "scores": [
+        9474.38253006709,
+        0,
+        0,
+        0,
+        0
+      ],
+      "votes": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dist_sum": [
+        0.010224860657728131,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tie_break_level": 1,
+      "ops": {
+        "dist_calcs": 8585,
+        "comparisons": 8840,
+        "swaps_or_moves": 5,
+        "nodes_visited": 0,
+        "nodes_pruned": 0,
+        "points_pruned_annular": 0,
+        "extra_bytes": 48
+      },
+      "query_vector_norm": 0.9999999905074499,
+      "trace_steps": 7,
+      "out_json": "artifacts/analysis/param_change/k1_beta0_linear/pred_one.json",
+      "trace_json": "artifacts/analysis/param_change/k1_beta0_linear/trace_one.json",
+      "figure": "artifacts/analysis/param_change/k1_beta0_linear/fig.png",
+      "stdout_file": "artifacts/analysis/param_change/k1_beta0_linear/stdout.txt",
+      "stderr_file": "artifacts/analysis/param_change/k1_beta0_linear/stderr.txt",
+      "compare_equivalence": {
+        "equivalent": true,
+        "differences": 0,
+        "max_distance_diff": 0,
+        "equivalence": "PASS (0 diffs)",
+        "linear": {
+          "pred_label": 0,
+          "pred_en": "Black Spot",
+          "pred_zh": "黑斑病",
+          "scores": [
+            9474.38253006709,
+            0,
+            0,
+            0,
+            0
+          ],
+          "votes": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dist_sum": [
+            0.010224860657728131,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tie_break_level": 1,
+          "neighbors": [
+            {
+              "rank": 1,
+              "sample_id": 22,
+              "row_idx": 21,
+              "label": 0,
+              "label_en": "Black Spot",
+              "label_zh": "黑斑病",
+              "dist": 0.010224860657728131
+            }
+          ],
+          "ops": {
+            "dist_calcs": 8585,
+            "comparisons": 8840,
+            "swaps_or_moves": 5,
+            "nodes_visited": 0,
+            "nodes_pruned": 0,
+            "points_pruned_annular": 0,
+            "extra_bytes": 48
+          }
+        },
+        "balltree": {
+          "pred_label": 0,
+          "pred_en": "Black Spot",
+          "pred_zh": "黑斑病",
+          "scores": [
+            9474.38253006709,
+            0,
+            0,
+            0,
+            0
+          ],
+          "votes": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dist_sum": [
+            0.010224860657728131,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tie_break_level": 1,
+          "neighbors": [
+            {
+              "rank": 1,
+              "sample_id": 22,
+              "row_idx": 21,
+              "label": 0,
+              "label_en": "Black Spot",
+              "label_zh": "黑斑病",
+              "dist": 0.010224860657728131
+            }
+          ],
+          "ops": {
+            "dist_calcs": 420,
+            "comparisons": 486,
+            "swaps_or_moves": 3,
+            "nodes_visited": 189,
+            "nodes_pruned": 45,
+            "points_pruned_annular": 246,
+            "extra_bytes": 48
+          }
+        }
+      }
+    },
+    {
+      "config": "k3_beta0_balltree",
+      "k": 3,
+      "beta": 0.0,
+      "mode": "balltree",
+      "leaf_size": 16,
+      "device": "auto",
+      "include_aug": 1,
+      "command": "python -B -m rose_detect predict-one --image \"C:\\Users\\13998\\OneDrive\\Desktop\\选题3-数据集\\ros\\Original_Rose_leaf_Disease_Dataset\\Test\\Black Sport\\Black_Sport (14).jpg\" --encoder-ckpt artifacts\\train_encoder\\models\\metric_encoder_convnext_tiny.pt --train-bank artifacts\\features\\deep_trained\\features_deep_trained256.bin --scaler artifacts\\validate\\scaler.bin --k 3 --beta 0.0 --retrieval-mode balltree --leaf-size 16 --device auto --out-json artifacts\\analysis\\param_change\\k3_beta0_balltree\\pred_one.json --trace-out artifacts\\analysis\\param_change\\k3_beta0_balltree\\trace_one.json --figure-out artifacts\\analysis\\param_change\\k3_beta0_balltree\\fig.png",
+      "exit_code": 0,
+      "elapsed_ms": 8204,
+      "k_requested": 3,
+      "k_used": 3,
+      "pred_label": 0,
+      "pred_en": "Black Spot",
+      "pred_zh": "黑斑病",
+      "neighbors": [
+        {
+          "rank": 1,
+          "sample_id": 22,
+          "row_idx": 21,
+          "label": 0,
+          "label_en": "Black Spot",
+          "label_zh": "黑斑病",
+          "dist": 0.010224860657728131
+        },
+        {
+          "rank": 2,
+          "sample_id": 2512,
+          "row_idx": 2511,
+          "label": 0,
+          "label_en": "Black Spot",
+          "label_zh": "黑斑病",
+          "dist": 0.013274892442220592
+        },
+        {
+          "rank": 3,
+          "sample_id": 2511,
+          "row_idx": 2510,
+          "label": 0,
+          "label_en": "Black Spot",
+          "label_zh": "黑斑病",
+          "dist": 0.013799135049271554
+        }
+      ],
+      "neighbors_total": 3,
+      "scores": [
+        20341.218522683026,
+        0,
+        0,
+        0,
+        0
+      ],
+      "votes": [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dist_sum": [
+        0.03729888814922028,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tie_break_level": 1,
+      "ops": {
+        "dist_calcs": 543,
+        "comparisons": 612,
+        "swaps_or_moves": 18,
+        "nodes_visited": 199,
+        "nodes_pruned": 36,
+        "points_pruned_annular": 249,
+        "extra_bytes": 144
+      },
+      "query_vector_norm": 0.9999999905074499,
+      "trace_steps": 202,
+      "out_json": "artifacts/analysis/param_change/k3_beta0_balltree/pred_one.json",
+      "trace_json": "artifacts/analysis/param_change/k3_beta0_balltree/trace_one.json",
+      "figure": "artifacts/analysis/param_change/k3_beta0_balltree/fig.png",
+      "stdout_file": "artifacts/analysis/param_change/k3_beta0_balltree/stdout.txt",
+      "stderr_file": "artifacts/analysis/param_change/k3_beta0_balltree/stderr.txt",
+      "compare_equivalence": null
+    },
+    {
+      "config": "k3_beta05_balltree",
+      "k": 3,
+      "beta": 0.5,
+      "mode": "balltree",
+      "leaf_size": 16,
+      "device": "auto",
+      "include_aug": 1,
+      "command": "python -B -m rose_detect predict-one --image \"C:\\Users\\13998\\OneDrive\\Desktop\\选题3-数据集\\ros\\Original_Rose_leaf_Disease_Dataset\\Test\\Black Sport\\Black_Sport (14).jpg\" --encoder-ckpt artifacts\\train_encoder\\models\\metric_encoder_convnext_tiny.pt --train-bank artifacts\\features\\deep_trained\\features_deep_trained256.bin --scaler artifacts\\validate\\scaler.bin --k 3 --beta 0.5 --retrieval-mode balltree --leaf-size 16 --device auto --out-json artifacts\\analysis\\param_change\\k3_beta05_balltree\\pred_one.json --trace-out artifacts\\analysis\\param_change\\k3_beta05_balltree\\trace_one.json --figure-out artifacts\\analysis\\param_change\\k3_beta05_balltree\\fig.png",
+      "exit_code": 0,
+      "elapsed_ms": 8007,
+      "k_requested": 3,
+      "k_used": 3,
+      "pred_label": 0,
+      "pred_en": "Black Spot",
+      "pred_zh": "黑斑病",
+      "neighbors": [
+        {
+          "rank": 1,
+          "sample_id": 22,
+          "row_idx": 21,
+          "label": 0,
+          "label_en": "Black Spot",
+          "label_zh": "黑斑病",
+          "dist": 0.010224860657728131
+        },
+        {
+          "rank": 2,
+          "sample_id": 2512,
+          "row_idx": 2511,
+          "label": 0,
+          "label_en": "Black Spot",
+          "label_zh": "黑斑病",
+          "dist": 0.013274892442220592
+        },
+        {
+          "rank": 3,
+          "sample_id": 2511,
+          "row_idx": 2510,
+          "label": 0,
+          "label_en": "Black Spot",
+          "label_zh": "黑斑病",
+          "dist": 0.013799135049271554
+        }
+      ],
+      "neighbors_total": 3,
+      "scores": [
+        24641.615806605532,
+        0,
+        0,
+        0,
+        0
+      ],
+      "votes": [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dist_sum": [
+        0.03729888814922028,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tie_break_level": 1,
+      "ops": {
+        "dist_calcs": 543,
+        "comparisons": 612,
+        "swaps_or_moves": 18,
+        "nodes_visited": 199,
+        "nodes_pruned": 36,
+        "points_pruned_annular": 249,
+        "extra_bytes": 144
+      },
+      "query_vector_norm": 0.9999999905074499,
+      "trace_steps": 202,
+      "out_json": "artifacts/analysis/param_change/k3_beta05_balltree/pred_one.json",
+      "trace_json": "artifacts/analysis/param_change/k3_beta05_balltree/trace_one.json",
+      "figure": "artifacts/analysis/param_change/k3_beta05_balltree/fig.png",
+      "stdout_file": "artifacts/analysis/param_change/k3_beta05_balltree/stdout.txt",
+      "stderr_file": "artifacts/analysis/param_change/k3_beta05_balltree/stderr.txt",
+      "compare_equivalence": null
+    }
+  ],
+  "class_prior_check": {
+    "n_train": 8585,
+    "train_class_counts": [
+      1170,
+      1105,
+      2495,
+      2335,
+      1480
+    ],
+    "class0_ratio": 1.4675213675213674,
+    "class0_pi_at_beta_0_5": 1.2114129632463768,
+    "score_C_class0": 20341.218522683026,
+    "score_D_class0": 24641.615806605532,
+    "score_D_over_score_C": 1.2114129632463768
+  },
+  "conclusions": {
+    "A_vs_B": "A 与 B 仅改变检索结构（balltree vs linear），查询向量、scaler、K、beta、leaf_size 完全相同。两者 Top-1 邻居均为 sample_id=22（label=0 黑斑病），距离 0.010224860657728131，scores/votes/dist_sum/pred_label 完全一致；--compare-modes 在 A/B 两次运行中都给出 equivalent=true、differences=0、max_distance_diff=0、equivalence=\"PASS (0 diffs)\"。原因：balltree 是精确分支定界检索，下界剪枝只在不可能优于当前第 K 近距离（tau）时发生，距离核与线性扫描同为 rose_l2_distance；沿同一标量核与相同 float32 缩放向量计算，结果必须一致。差异只体现在关键操作次数：balltree dist_calcs=420、nodes_visited=189、nodes_pruned=45、points_pruned_annular=246；linear dist_calcs=8585（等于训练样本数）。",
+    "C_vs_A": "K 由 1 改为 3 后，k_used=3，邻居列表增加 sample_id=2512（dist=0.013274892442220592）与 sample_id=2511（dist=0.013799135049271554），三者全部为 label=0 黑斑病。votes 由 [1,0,0,0,0] 变为 [3,0,0,0,0]，dist_sum[0] 由 0.010224860657728131 变为 0.03729888814922028，score[0] 由 9474.38253006709 变为 20341.218522683026（= Σ 1/(d²+1e-6)）。最终 pred_label 仍为 0 黑斑病（tie_break_level=1），因为 Top-3 全属同一类。",
+    "D_vs_C": "在 K=3 基础上把 beta 由 0.0 改为 0.5：邻居、距离、votes、dist_sum 与 pred_label 完全不变，只有 score 变为 24641.615806605532。原因是 beta 仅改变类别先验权重 pi_c=(n_train/(5*n_c))^beta；class 0 的 n_c=1170、n_train=8585，pi_0=(8585/(5*1170))^0.5=1.2114129632463768，故 score[0] 按该系数放大（24641.615806605532/20341.218522683026=1.2114129632463768）。由于只有 class 0 获得票数，argmax 不变。"
+  }
+}

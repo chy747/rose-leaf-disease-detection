@@ -1,0 +1,39 @@
+{
+  "feature_bank": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\features\\deep_trained\\features_deep_trained256.bin",
+  "scaler_bin": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\validate\\scaler.bin",
+  "fit_scaler": {
+    "command": "fit-scaler",
+    "ok": true,
+    "status": 0,
+    "feat_dim": 256,
+    "num_samples_in_bank": 9321,
+    "n_train": 8585,
+    "include_aug": 1,
+    "enable_fisher": 1,
+    "train_class_counts": [
+      1170,
+      1105,
+      2495,
+      2335,
+      1480
+    ],
+    "zero_variance_dims": 0,
+    "fisher_weight_min": 0.4093947777659364,
+    "fisher_weight_max": 1.8053382159946032,
+    "fisher_weight_mean": 0.9635780090468146,
+    "eps_std": 1e-08,
+    "fisher_gamma": 0.25,
+    "out": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\validate\\scaler.bin"
+  },
+  "selection_table_csv": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\validate\\selection_table.csv",
+  "selection_table_json": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\validate\\selection_table.json",
+  "grid_size": 14,
+  "best": {
+    "k": 1,
+    "beta": 0,
+    "accuracy": 0.9959349593495935,
+    "macro_recall": 0.9941176470588236,
+    "selection_rule": "VAL accuracy max -> macro recall max -> smaller K -> smaller beta"
+  },
+  "selection_rule": "VAL accuracy max -> macro recall max -> smaller K -> smaller beta"
+}

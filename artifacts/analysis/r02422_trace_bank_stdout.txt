@@ -1,0 +1,1 @@
+{"command":"trace-one","ok":true,"status":0,"out":"artifacts\\analysis\\r02422_trace_bank.json","pred_label":3,"pred_en":"Healthy Leaf","pred_zh":"健康叶","k_used":5,"tie_break_level":1,"steps_count":138}

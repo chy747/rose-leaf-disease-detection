@@ -1,0 +1,65 @@
+# Real browser GUI click test on the freshly retrained artifacts (2026-12-30 02:10-02:15 Asia/Shanghai)
+# Server: python -B -m rose_detect console --host 127.0.0.1 --port 8798 --no-browser --artifacts <TEMP>\rose_full_pipeline_rerun --dataset-root <DATASET_ROOT>
+# Browser automation: ego-browser one-shot runtime; page title observed: 玫瑰花叶病虫害检测 · 可视化操控台
+# Screenshot: docs/screenshots/console_fresh_report.png (174162 bytes, sha256 00872ecbf2f98509e104630c0b498dfd4c4cf9bf797380cb8afde526a3aa390f)
+
+STEP 1: ego_navigate("http://127.0.0.1:8798/") -> ok=true, title=玫瑰花叶病虫害检测 · 可视化操控台, viewport 1256x808
+SNAPSHOT 1 (verbatim excerpts):
+  heading1 "玫瑰花叶病虫害检测 · 可视化操控台"
+  text: 引擎：正常 v1.0.0
+  text: 数据集：已导入（2458 张）
+  text: 模型：已就绪（VAL 99.59%）
+  text: 任务：空闲
+  button "🏠 系统概览"
+  button "📁 1. 导入数据集"
+  button "🚀 2. 训练与评测"
+  button "📊 3. 结果对比"
+  button "🔍 4. 单图识别"
+  button "🧪 5. 批量测试"
+  button "📝 6. 检测报告"
+  button "🛠 7. 系统自检与日志"
+
+STEP 2: ego_click(selector=ref=71 "📊 3. 结果对比") -> ok=true
+READ #tab-results (verbatim excerpts):
+  3. 结果对比
+  ① 不同特征方案识别效果对比（测试集 TEST 共 490 张）
+  传统特征（64 维）traditional 64 450/490 91.84% 0.9103
+  ...
+  冻结预训练 ConvNeXt-Tiny（768 维，未微调基线）deep_frozen 768 481/490 98.16% 0.9785
+  数据集微调深度度量特征（256 维，仅训练集 5× 增强）deep_trained 256 489/490 99.80% 0.9976
+  深度度量特征（256 维，仅原图检索库，无 5× 增强）deep_trained_orig_only 256 489/490 99.80% 0.9976
+  ② 检索方式性能对比（C11 引擎，K=1，β=0，叶容量 16）
+  中位数耗时 486.026 ms 55.510 ms 球树快 8.76×
+  平均距离计算次数 / 查询 8585 703.36 减少 12.21×
+  整棵剪枝率 0% 23.23%
+  等价门禁（490 张 TEST，三种模式） PASS（0 差异，max_distance_diff=0）
+  ③ 当前模型 最优轮次 8 验证集（VAL）准确率 99.59% 参数量 28346208 训练/验证/测试排除 8585 / 246 / 490
+
+STEP 3: first tried stale snapshot ref=74 for the predict tab -> error [UNKNOWN] ElementResolutionError: Unknown ref: 74 (the page's status polling re-rendered the DOM); re-located by CSS selector: ego_click(selector=.tabbtn[data-tab="predict"]) -> ok=true
+STEP 4: ego_read_element("#tab-predict")
+  Default sample: R00005 · 黑斑病 · Black_Sport (14).jpg
+STEP 5: ego_click(selector=#btnPredictSample) -> ok=true
+READ #tab-predict (verbatim excerpts after clicking):
+  识别结果 0 · 黑斑病
+  英文类别：Black Spot　|　K=1，β=0，叶容量=16
+  线性扫描 vs 球树等价核验：PASS (0 diffs)
+  五类得分与票数 黑斑病 9474.3825 1
+  最相似的训练样本（Top-3） 1 22 黑斑病 0.010225
+  球树访问结点 189，整棵剪枝 45，距离计算 420 次。
+
+STEP 6: ego_click(selector=.tabbtn[data-tab="report"]) -> ok=true
+STEP 7: ego_click(selector=#btnGenerateReport) -> ok=true
+READ #reportStatus (verbatim):
+  ✅ 检测报告已生成： rose_leaf_detection_report_20261230_021500.html（6334827 字节） 📄 打开检测报告
+  (list also showed rose_leaf_detection_report_20261230_020640.html, 6334811 bytes, from the full-pipeline run)
+
+STEP 8: Print the generated report to PDF with Microsoft Edge 160 headless:
+  "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --no-sandbox --user-data-dir=<TEMP>\edge_profile_pdf_print --no-pdf-header-footer --print-to-pdf=<TEMP>\rose_gui_report_printed.pdf "http://127.0.0.1:8798/api/report/download?name=rose_leaf_detection_report_20261230_021500.html"
+  exit_code=0
+  pdf bytes=5782207
+  pdf magic=%PDF-1.4
+  pdf sha256=1252eed825936e5e3bd084717e8349603214c002e9cb9c4c1b2208be91624239
+  pdfinfo: Title="玫瑰花叶病虫害检测报告"; Producer="Skia/PDF m160"; Creator includes "HeadlessChrome/160.0.0.0 ... Edg/160.0.0.0"; Pages=8
+  saved copy: artifacts/restricted_checks/rose_gui_report_printed.pdf
+
+SERVER STOP: Stop-Process pid=3976 -> alive=False; port 8798 no listener.

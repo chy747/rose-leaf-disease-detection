@@ -1,0 +1,318 @@
+{
+  "schema": "rose_detect.release_manifest.v1",
+  "generator": "scripts/build_release.py",
+  "built_at": "2026-12-30T00:37:08+08:00",
+  "repo_root": "C:\\Users\\13998\\OneDrive\\Desktop\\123",
+  "platform": "win",
+  "dataset_root": "C:\\Users\\13998\\OneDrive\\Desktop\\选题3-数据集\\ros",
+  "engines": {
+    "win": {
+      "path": "artifacts/release/bin/win/rose_engine.exe",
+      "absolute_path": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe",
+      "bytes": 248940,
+      "sha256": "699fb714d169774947c0e787b379b0c4396a1201e9c06cbc65f6b5497fc7f41e",
+      "version": "1.0.0",
+      "protocol": "ROSE_ENGINE_JSON_V1",
+      "test_ds_summary": {
+        "total": 34,
+        "passed": 34,
+        "failed": 0
+      },
+      "test_ae": {
+        "e_dist": 2,
+        "k3": {
+          "pred_label": 1,
+          "pred_zh": "霜霉病",
+          "tie_break_level": 1
+        },
+        "k1": {
+          "pred_label": 3,
+          "pred_zh": "健康叶",
+          "tie_break_level": 1
+        },
+        "variant_e_dist_1.5": {
+          "k3": {
+            "pred_label": 1,
+            "pred_zh": "霜霉病",
+            "tie_break_level": 3
+          }
+        }
+      },
+      "evidence": {
+        "version_json": "artifacts/release/acceptance/c11_version.json",
+        "test_ds_json": "artifacts/release/acceptance/c11_test_ds.json",
+        "test_ae_json": "artifacts/release/acceptance/c11_test_ae.json",
+        "test_ae_edist1_5_json": "artifacts/release/acceptance/c11_test_ae_edist1_5.json"
+      },
+      "test_ae_edist1_5": {
+        "e_dist": 1.5,
+        "k3": {
+          "pred_label": 1,
+          "pred_zh": "霜霉病",
+          "tie_break_level": 3
+        }
+      }
+    },
+    "linux": {
+      "path": "artifacts/release/bin/linux/rose_engine",
+      "absolute_path": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\linux\\rose_engine",
+      "bytes": 168832,
+      "sha256": "1729cafad56d483fa753d0ad9e104c7d3296dd04aa7906b54c64441a64593ed0",
+      "version": "1.0.0",
+      "protocol": "ROSE_ENGINE_JSON_V1",
+      "test_ds_summary": {
+        "total": 34,
+        "passed": 34,
+        "failed": 0
+      },
+      "test_ae": {
+        "e_dist": 2,
+        "k3": {
+          "pred_label": 1,
+          "pred_zh": "霜霉病",
+          "tie_break_level": 1
+        },
+        "k1": {
+          "pred_label": 3,
+          "pred_zh": "健康叶",
+          "tie_break_level": 1
+        },
+        "variant_e_dist_1.5": {
+          "k3": {
+            "pred_label": 1,
+            "pred_zh": "霜霉病",
+            "tie_break_level": 3
+          }
+        }
+      },
+      "evidence": {
+        "version_json": "artifacts/release/acceptance/linux_version.json",
+        "test_ds_json": "artifacts/release/acceptance/linux_test_ds.json",
+        "test_ae_json": "artifacts/release/acceptance/linux_test_ae.json",
+        "test_ae_edist1_5_json": "artifacts/release/acceptance/linux_test_ae_edist1_5.json"
+      },
+      "test_ae_edist1_5": {
+        "e_dist": 1.5,
+        "k3": {
+          "pred_label": 1,
+          "pred_zh": "霜霉病",
+          "tie_break_level": 3
+        }
+      }
+    }
+  },
+  "release_acceptance": {
+    "passed": true,
+    "passed_count": 11,
+    "total": 11,
+    "failed_count": 0,
+    "timestamp": "2026-12-30 00:37:00",
+    "report_path": "artifacts/release/acceptance/acceptance_report.json",
+    "executed_this_run": true
+  },
+  "predict_one": {
+    "pred_label": 0,
+    "pred_zh": "黑斑病",
+    "compare_modes_equivalence": "PASS (0 diffs)",
+    "top1_sample_id": 22,
+    "top1_dist": 0.010224860657728131,
+    "out_json": "artifacts/release/predict_one/pred_one.json",
+    "trace_json": "artifacts/release/predict_one/trace_one.json",
+    "figure": "artifacts/release/predict_one/fig3_single_prediction.png",
+    "image": "C:\\Users\\13998\\OneDrive\\Desktop\\选题3-数据集\\ros\\Original_Rose_leaf_Disease_Dataset\\Test\\Black Sport\\Black_Sport (14).jpg",
+    "compare_modes_equivalent": true,
+    "compare_modes_differences": 0,
+    "executed_this_run": true
+  },
+  "commands": [
+    {
+      "step": "compile",
+      "platform": "win",
+      "command": "C:\\Users\\13998\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.PowerShell_8wekyb3d8bbwe\\pwsh.EXE -NoProfile -File C:\\Users\\13998\\OneDrive\\Desktop\\123\\scripts\\build.ps1 -Out artifacts/release/bin/win/rose_engine.exe",
+      "argv": [
+        "C:\\Users\\13998\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.PowerShell_8wekyb3d8bbwe\\pwsh.EXE",
+        "-NoProfile",
+        "-File",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\scripts\\build.ps1",
+        "-Out",
+        "artifacts/release/bin/win/rose_engine.exe"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/logs/release_build.log",
+      "stdout_file": null,
+      "stdout_bytes": 1130,
+      "stderr_bytes": 0,
+      "timestamp_start": "2026-12-30 00:36:49 +0800",
+      "timestamp_end": "2026-12-30 00:36:52 +0800"
+    },
+    {
+      "step": "engine_version",
+      "platform": "win",
+      "command": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe version",
+      "argv": [
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe",
+        "version"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/logs/release_engine_checks.log",
+      "stdout_file": "artifacts/release/acceptance/c11_version.json",
+      "stdout_bytes": 83,
+      "stderr_bytes": 0,
+      "timestamp_start": "2026-12-30 00:36:52 +0800",
+      "timestamp_end": "2026-12-30 00:36:52 +0800"
+    },
+    {
+      "step": "engine_test_ds",
+      "platform": "win",
+      "command": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe test-ds",
+      "argv": [
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe",
+        "test-ds"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/logs/release_engine_checks.log",
+      "stdout_file": "artifacts/release/acceptance/c11_test_ds.json",
+      "stdout_bytes": 10690,
+      "stderr_bytes": 0,
+      "timestamp_start": "2026-12-30 00:36:52 +0800",
+      "timestamp_end": "2026-12-30 00:36:52 +0800"
+    },
+    {
+      "step": "engine_test_ae",
+      "platform": "win",
+      "command": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe test-ae --e-dist 2.0 --trace",
+      "argv": [
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe",
+        "test-ae",
+        "--e-dist",
+        "2.0",
+        "--trace"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/logs/release_engine_checks.log",
+      "stdout_file": "artifacts/release/acceptance/c11_test_ae.json",
+      "stdout_bytes": 25120,
+      "stderr_bytes": 0,
+      "timestamp_start": "2026-12-30 00:36:52 +0800",
+      "timestamp_end": "2026-12-30 00:36:52 +0800"
+    },
+    {
+      "step": "engine_test_ae_edist1_5",
+      "platform": "win",
+      "command": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe test-ae --e-dist 1.5",
+      "argv": [
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe",
+        "test-ae",
+        "--e-dist",
+        "1.5"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/logs/release_engine_checks.log",
+      "stdout_file": "artifacts/release/acceptance/c11_test_ae_edist1_5.json",
+      "stdout_bytes": 22603,
+      "stderr_bytes": 0,
+      "timestamp_start": "2026-12-30 00:36:52 +0800",
+      "timestamp_end": "2026-12-30 00:36:52 +0800"
+    },
+    {
+      "step": "acceptance_check",
+      "platform": "win",
+      "command": "\"C:\\Users\\13998\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\primary-runtime\\dependencies\\python\\python.exe\" -B scripts/acceptance_check.py --dataset-root C:\\Users\\13998\\OneDrive\\Desktop\\选题3-数据集\\ros --artifacts artifacts --out-dir artifacts/release/acceptance",
+      "argv": [
+        "C:\\Users\\13998\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "scripts/acceptance_check.py",
+        "--dataset-root",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\选题3-数据集\\ros",
+        "--artifacts",
+        "artifacts",
+        "--out-dir",
+        "artifacts/release/acceptance"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/logs/release_acceptance.log",
+      "stdout_file": null,
+      "stdout_bytes": 2331,
+      "stderr_bytes": 0,
+      "timestamp_start": "2026-12-30 00:36:52 +0800",
+      "timestamp_end": "2026-12-30 00:37:00 +0800"
+    },
+    {
+      "step": "predict_one",
+      "platform": "win",
+      "command": "\"C:\\Users\\13998\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\primary-runtime\\dependencies\\python\\python.exe\" -B -m rose_detect predict-one --image \"C:\\Users\\13998\\OneDrive\\Desktop\\选题3-数据集\\ros\\Original_Rose_leaf_Disease_Dataset\\Test\\Black Sport\\Black_Sport (14).jpg\" --encoder-ckpt artifacts/train_encoder/models/metric_encoder_convnext_tiny.pt --train-bank artifacts/features/deep_trained/features_deep_trained256.bin --scaler artifacts/validate/scaler.bin --k 1 --beta 0.0 --retrieval-mode balltree --leaf-size 16 --compare-modes --device auto --trace-out artifacts/release/predict_one/trace_one.json --out-json artifacts/release/predict_one/pred_one.json --figure-out artifacts/release/predict_one/fig3_single_prediction.png",
+      "argv": [
+        "C:\\Users\\13998\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-m",
+        "rose_detect",
+        "predict-one",
+        "--image",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\选题3-数据集\\ros\\Original_Rose_leaf_Disease_Dataset\\Test\\Black Sport\\Black_Sport (14).jpg",
+        "--encoder-ckpt",
+        "artifacts/train_encoder/models/metric_encoder_convnext_tiny.pt",
+        "--train-bank",
+        "artifacts/features/deep_trained/features_deep_trained256.bin",
+        "--scaler",
+        "artifacts/validate/scaler.bin",
+        "--k",
+        "1",
+        "--beta",
+        "0.0",
+        "--retrieval-mode",
+        "balltree",
+        "--leaf-size",
+        "16",
+        "--compare-modes",
+        "--device",
+        "auto",
+        "--trace-out",
+        "artifacts/release/predict_one/trace_one.json",
+        "--out-json",
+        "artifacts/release/predict_one/pred_one.json",
+        "--figure-out",
+        "artifacts/release/predict_one/fig3_single_prediction.png"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/logs/release_predict_one.log",
+      "stdout_file": null,
+      "stdout_bytes": 11683,
+      "stderr_bytes": 0,
+      "timestamp_start": "2026-12-30 00:37:00 +0800",
+      "timestamp_end": "2026-12-30 00:37:08 +0800"
+    },
+    {
+      "step": "linux_engine_check",
+      "platform": "linux",
+      "command": "/mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/rose_engine version",
+      "exit_code": 0,
+      "log": "artifacts/release/logs/linux_checks.log",
+      "source_note": "由 WSL 中执行的 Linux Release 引擎检查写入（真实输出见日志与 acceptance/linux_*.json）"
+    },
+    {
+      "step": "linux_engine_check",
+      "platform": "linux",
+      "command": "/mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/rose_engine test-ds",
+      "exit_code": 0,
+      "log": "artifacts/release/logs/linux_checks.log",
+      "source_note": "由 WSL 中执行的 Linux Release 引擎检查写入（真实输出见日志与 acceptance/linux_*.json）"
+    },
+    {
+      "step": "linux_engine_check",
+      "platform": "linux",
+      "command": "/mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/rose_engine test-ae --e-dist 2.0 --trace",
+      "exit_code": 0,
+      "log": "artifacts/release/logs/linux_checks.log",
+      "source_note": "由 WSL 中执行的 Linux Release 引擎检查写入（真实输出见日志与 acceptance/linux_*.json）"
+    },
+    {
+      "step": "linux_engine_check",
+      "platform": "linux",
+      "command": "/mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/rose_engine test-ae --e-dist 1.5",
+      "exit_code": 0,
+      "log": "artifacts/release/logs/linux_checks.log",
+      "source_note": "由 WSL 中执行的 Linux Release 引擎检查写入（真实输出见日志与 acceptance/linux_*.json）"
+    }
+  ],
+  "failures": []
+}

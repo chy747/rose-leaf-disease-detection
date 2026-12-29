@@ -1,0 +1,684 @@
+{
+  "experiment": "exp1-features",
+  "k": 1,
+  "beta": 0.0,
+  "baseline_track": "traditional",
+  "main_track": "deep_trained",
+  "tracks": [
+    {
+      "track": "traditional",
+      "label": "传统特征（64 维）",
+      "feat_dim": 64,
+      "include_aug": 1,
+      "bank_path": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\features\\traditional\\features_traditional64.bin",
+      "scaler_bin": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\traditional\\scaler.bin",
+      "fit_scaler": {
+        "command": "fit-scaler",
+        "ok": true,
+        "status": 0,
+        "feat_dim": 64,
+        "num_samples_in_bank": 9321,
+        "n_train": 8585,
+        "include_aug": 1,
+        "enable_fisher": 1,
+        "train_class_counts": [
+          1170,
+          1105,
+          2495,
+          2335,
+          1480
+        ],
+        "zero_variance_dims": 0,
+        "fisher_weight_min": 0.6012417300462166,
+        "fisher_weight_max": 1.8253444809076225,
+        "fisher_weight_mean": 0.9612259019441681,
+        "eps_std": 1e-08,
+        "fisher_gamma": 0.25,
+        "out": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\traditional\\scaler.bin"
+      },
+      "pred_csv": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\traditional\\pred_test.csv",
+      "cm_csv": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\traditional\\confusion_matrix_test.csv",
+      "misclassified_csv": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\traditional\\misclassified_test.csv",
+      "total": 490,
+      "correct": 450,
+      "accuracy": 0.9183673469387755,
+      "macro_recall": 0.9102594005158646,
+      "per_class_recall": [
+        0.8656716417910447,
+        0.9682539682539683,
+        0.9929577464788732,
+        0.9029850746268657,
+        0.8214285714285714
+      ],
+      "row_totals": [
+        67,
+        63,
+        142,
+        134,
+        84
+      ],
+      "confusion_matrix": [
+        [
+          58,
+          4,
+          0,
+          5,
+          0
+        ],
+        [
+          2,
+          61,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          141,
+          1,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          121,
+          7
+        ],
+        [
+          1,
+          0,
+          2,
+          12,
+          69
+        ]
+      ],
+      "predict_summary": {
+        "command": "predict-batch",
+        "ok": true,
+        "status": 0,
+        "split": "TEST",
+        "k": 1,
+        "beta": 0,
+        "mode": "balltree",
+        "total": 490,
+        "correct": 450,
+        "accuracy": 0.9183673469387755,
+        "confusion_matrix": [
+          [
+            58,
+            4,
+            0,
+            5,
+            0
+          ],
+          [
+            2,
+            61,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            141,
+            1,
+            0
+          ],
+          [
+            6,
+            0,
+            0,
+            121,
+            7
+          ],
+          [
+            1,
+            0,
+            2,
+            12,
+            69
+          ]
+        ],
+        "row_totals": [
+          67,
+          63,
+          142,
+          134,
+          84
+        ],
+        "per_class_recall": [
+          0.8656716417910447,
+          0.9682539682539683,
+          0.9929577464788732,
+          0.9029850746268657,
+          0.8214285714285714
+        ],
+        "out_pred": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\traditional\\pred_test.csv",
+        "out_cm": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\traditional\\confusion_matrix_test.csv",
+        "out_errors": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\traditional\\misclassified_test.csv",
+        "filter_pair": null,
+        "ops_totals": {
+          "dist_calcs": 464169,
+          "comparisons": 263137,
+          "swaps_or_moves": 3687,
+          "nodes_visited": 231902,
+          "nodes_pruned": 77270,
+          "points_pruned_annular": 188960,
+          "extra_bytes": 23520
+        }
+      }
+    },
+    {
+      "track": "deep_frozen",
+      "label": "冻结预训练 ConvNeXt-Tiny（768 维，未微调基线）",
+      "feat_dim": 768,
+      "include_aug": 1,
+      "bank_path": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\features\\deep_frozen\\features_deep_frozen768.bin",
+      "scaler_bin": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_frozen\\scaler.bin",
+      "fit_scaler": {
+        "command": "fit-scaler",
+        "ok": true,
+        "status": 0,
+        "feat_dim": 768,
+        "num_samples_in_bank": 9321,
+        "n_train": 8585,
+        "include_aug": 1,
+        "enable_fisher": 1,
+        "train_class_counts": [
+          1170,
+          1105,
+          2495,
+          2335,
+          1480
+        ],
+        "zero_variance_dims": 0,
+        "fisher_weight_min": 0.6311732582895234,
+        "fisher_weight_max": 2.2513447360632535,
+        "fisher_weight_mean": 0.9702163535385337,
+        "eps_std": 1e-08,
+        "fisher_gamma": 0.25,
+        "out": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_frozen\\scaler.bin"
+      },
+      "pred_csv": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_frozen\\pred_test.csv",
+      "cm_csv": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_frozen\\confusion_matrix_test.csv",
+      "misclassified_csv": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_frozen\\misclassified_test.csv",
+      "total": 490,
+      "correct": 481,
+      "accuracy": 0.9816326530612245,
+      "macro_recall": 0.9785358919687278,
+      "per_class_recall": [
+        0.9552238805970149,
+        1.0,
+        1.0,
+        0.9850746268656716,
+        0.9523809523809523
+      ],
+      "row_totals": [
+        67,
+        63,
+        142,
+        134,
+        84
+      ],
+      "confusion_matrix": [
+        [
+          64,
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          63,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          142,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          132,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          80
+        ]
+      ],
+      "predict_summary": {
+        "command": "predict-batch",
+        "ok": true,
+        "status": 0,
+        "split": "TEST",
+        "k": 1,
+        "beta": 0,
+        "mode": "balltree",
+        "total": 490,
+        "correct": 481,
+        "accuracy": 0.9816326530612245,
+        "confusion_matrix": [
+          [
+            64,
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            63,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            142,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            132,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            3,
+            80
+          ]
+        ],
+        "row_totals": [
+          67,
+          63,
+          142,
+          134,
+          84
+        ],
+        "per_class_recall": [
+          0.9552238805970149,
+          1,
+          1,
+          0.9850746268656716,
+          0.9523809523809523
+        ],
+        "out_pred": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_frozen\\pred_test.csv",
+        "out_cm": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_frozen\\confusion_matrix_test.csv",
+        "out_errors": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_frozen\\misclassified_test.csv",
+        "filter_pair": null,
+        "ops_totals": {
+          "dist_calcs": 3550697,
+          "comparisons": 3119861,
+          "swaps_or_moves": 3449,
+          "nodes_visited": 806666,
+          "nodes_pruned": 62453,
+          "points_pruned_annular": 653864,
+          "extra_bytes": 23520
+        }
+      }
+    },
+    {
+      "track": "deep_trained",
+      "label": "数据集微调深度度量特征（256 维，仅训练集 5× 增强）",
+      "feat_dim": 256,
+      "include_aug": 1,
+      "bank_path": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\features\\deep_trained\\features_deep_trained256.bin",
+      "scaler_bin": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_trained\\scaler.bin",
+      "fit_scaler": {
+        "command": "fit-scaler",
+        "ok": true,
+        "status": 0,
+        "feat_dim": 256,
+        "num_samples_in_bank": 9321,
+        "n_train": 8585,
+        "include_aug": 1,
+        "enable_fisher": 1,
+        "train_class_counts": [
+          1170,
+          1105,
+          2495,
+          2335,
+          1480
+        ],
+        "zero_variance_dims": 0,
+        "fisher_weight_min": 0.4093947777659364,
+        "fisher_weight_max": 1.8053382159946032,
+        "fisher_weight_mean": 0.9635780090468146,
+        "eps_std": 1e-08,
+        "fisher_gamma": 0.25,
+        "out": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_trained\\scaler.bin"
+      },
+      "pred_csv": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_trained\\pred_test.csv",
+      "cm_csv": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_trained\\confusion_matrix_test.csv",
+      "misclassified_csv": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_trained\\misclassified_test.csv",
+      "total": 490,
+      "correct": 489,
+      "accuracy": 0.9979591836734694,
+      "macro_recall": 0.9976190476190476,
+      "per_class_recall": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9880952380952381
+      ],
+      "row_totals": [
+        67,
+        63,
+        142,
+        134,
+        84
+      ],
+      "confusion_matrix": [
+        [
+          67,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          63,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          142,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          134,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          83
+        ]
+      ],
+      "predict_summary": {
+        "command": "predict-batch",
+        "ok": true,
+        "status": 0,
+        "split": "TEST",
+        "k": 1,
+        "beta": 0,
+        "mode": "balltree",
+        "total": 490,
+        "correct": 489,
+        "accuracy": 0.9979591836734694,
+        "confusion_matrix": [
+          [
+            67,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            63,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            142,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            134,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            83
+          ]
+        ],
+        "row_totals": [
+          67,
+          63,
+          142,
+          134,
+          84
+        ],
+        "per_class_recall": [
+          1,
+          1,
+          1,
+          1,
+          0.9880952380952381
+        ],
+        "out_pred": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_trained\\pred_test.csv",
+        "out_cm": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_trained\\confusion_matrix_test.csv",
+        "out_errors": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_trained\\misclassified_test.csv",
+        "filter_pair": null,
+        "ops_totals": {
+          "dist_calcs": 344647,
+          "comparisons": 346751,
+          "swaps_or_moves": 2939,
+          "nodes_visited": 122846,
+          "nodes_pruned": 28533,
+          "points_pruned_annular": 114293,
+          "extra_bytes": 23520
+        }
+      }
+    },
+    {
+      "track": "deep_trained_orig_only",
+      "label": "深度度量特征（256 维，仅原图检索库，无 5× 增强）",
+      "feat_dim": 256,
+      "include_aug": 0,
+      "bank_path": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\features\\deep_trained\\features_deep_trained256.bin",
+      "scaler_bin": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_trained_orig_only\\scaler.bin",
+      "fit_scaler": {
+        "command": "fit-scaler",
+        "ok": true,
+        "status": 0,
+        "feat_dim": 256,
+        "num_samples_in_bank": 9321,
+        "n_train": 1717,
+        "include_aug": 0,
+        "enable_fisher": 1,
+        "train_class_counts": [
+          234,
+          221,
+          499,
+          467,
+          296
+        ],
+        "zero_variance_dims": 0,
+        "fisher_weight_min": 0.41063169408942735,
+        "fisher_weight_max": 1.7022749995851225,
+        "fisher_weight_mean": 0.968275540439217,
+        "eps_std": 1e-08,
+        "fisher_gamma": 0.25,
+        "out": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_trained_orig_only\\scaler.bin"
+      },
+      "pred_csv": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_trained_orig_only\\pred_test.csv",
+      "cm_csv": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_trained_orig_only\\confusion_matrix_test.csv",
+      "misclassified_csv": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_trained_orig_only\\misclassified_test.csv",
+      "total": 490,
+      "correct": 489,
+      "accuracy": 0.9979591836734694,
+      "macro_recall": 0.9976190476190476,
+      "per_class_recall": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9880952380952381
+      ],
+      "row_totals": [
+        67,
+        63,
+        142,
+        134,
+        84
+      ],
+      "confusion_matrix": [
+        [
+          67,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          63,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          142,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          134,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          83
+        ]
+      ],
+      "predict_summary": {
+        "command": "predict-batch",
+        "ok": true,
+        "status": 0,
+        "split": "TEST",
+        "k": 1,
+        "beta": 0,
+        "mode": "balltree",
+        "total": 490,
+        "correct": 489,
+        "accuracy": 0.9979591836734694,
+        "confusion_matrix": [
+          [
+            67,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            63,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            142,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            134,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            83
+          ]
+        ],
+        "row_totals": [
+          67,
+          63,
+          142,
+          134,
+          84
+        ],
+        "per_class_recall": [
+          1,
+          1,
+          1,
+          1,
+          0.9880952380952381
+        ],
+        "out_pred": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_trained_orig_only\\pred_test.csv",
+        "out_cm": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_trained_orig_only\\confusion_matrix_test.csv",
+        "out_errors": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\deep_trained_orig_only\\misclassified_test.csv",
+        "filter_pair": null,
+        "ops_totals": {
+          "dist_calcs": 102487,
+          "comparisons": 190887,
+          "swaps_or_moves": 2429,
+          "nodes_visited": 36550,
+          "nodes_pruned": 8624,
+          "points_pruned_annular": 32319,
+          "extra_bytes": 23520
+        }
+      }
+    }
+  ],
+  "flip_table_csv": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\exp1_flip_table.csv",
+  "flip_counts": {
+    "trad_wrong_deep_right": 40,
+    "trad_right_deep_wrong": 1,
+    "both_right": 449,
+    "both_wrong": 0
+  },
+  "figures": {
+    "exp1_accuracy": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\figures\\fig_exp1_accuracy.png",
+    "confusion_pair": "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_full_pipeline_rerun\\exp1\\figures\\fig_confusion_pair.png"
+  }
+}

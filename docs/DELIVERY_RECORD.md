@@ -111,6 +111,46 @@
    - 仓库示例检测报告最终版：`artifacts/console_reports/rose_leaf_detection_report_20261229_164747.html`（及 `latest`），6,321,878 bytes，SHA-256 `49fe3a6b0b95456299559e1866fb4a7cd9e5043bf72294186e1b4d7384637f62`。
    - GitHub 仓库：<https://github.com/chy747/rose-leaf-disease-detection>（public；main 分支已上传，包含源码、C11 引擎、离线中文可视化操控台、两套 dist 构建脚本、完整 README 编译/使用说明；113 MB 权重通过 Git LFS 上传；`docs/SPEC.md` 未修改）。
 
+9. 课程设计要求对齐与多子代理优化轮（任务书 PDF / `要求2.doc` / 报告模板 DOCX，独立完成）：
+
+   ```text
+   [PUA-DIAGNOSIS] 问题是本轮需要同时满足两份技术要求文档（任务书 PDF、`要求2.doc`）与一份实验报告模板（DOCX），并在多子代理优化后向 GitHub 原仓库提交 PR；证据是三个指定文件位于 Downloads/Documents 与 Desktop，仓库当前在 `main`（commit `45d53da`，GitHub 仓库 `chy747/rose-leaf-disease-detection`）；下一步动作是先用本地文档解析工具完整抽取三份文档的正文与表格，形成逐条需求清单，再按清单分派子代理并行优化，最后用 `gh`（或 API 兜底）创建分支、提交并申请 PR。
+   ```
+
+   ```text
+   > [⬜ Jobs] Requirements are the product spec. I'll read the three course documents first, turn every requirement into an explicit checklist, then run parallel optimization tracks and close with an independent review and PR.
+   ```
+
+   ```text
+   [PUA-DIAGNOSIS] 问题是三份课程文档提出的硬性要求（方案三专页、至少两种非线性/索引结构、手算 A–E、图 S1/S2、图 A1/表 A2/图 A3、5 章三连计时、7.5 个人过程记录、要求2 的 Release 与说明文档）尚未全部映射到仓库证据，且报告模板尚未填写；证据是 `docs/COURSE_REQUIREMENTS` 抽取文本列出 394 行模板和 291 行任务书，而当前仓库只有 README/双平台手册/OPTIMIZATION_REPORT/静态仪表盘与操控台，没有按模板填写的课程设计报告、没有课程验收检查脚本、Release 目录只有 bin/logs 且 acceptance/predict_one 为空；下一步动作是并行派出 4 个 Worker（需求追溯与验收脚本、课程设计报告 Markdown+DOCX、Release 构建与工程师技术说明、实验参数变更与证据附录），全部使用真实命令与产物，完成后由独立 Critic 审核，再用 `gh` 开 PR。
+   ```
+
+   ```text
+   > [⬜ Jobs] Requirements are now explicit. Four parallel workstreams: traceability & acceptance checker, the complete course-design report (Word + Markdown), the release package + engineer handoff notes, and the raw experiment evidence for every template table.
+   ```
+
+   多子代理交付结果：
+   - `req-auditor`：生成 [docs/COURSE_REQUIREMENTS.md](COURSE_REQUIREMENTS.md)（需求追溯矩阵）与 `scripts/course_acceptance_check.py`（42 项自动验收）；最终 `[SUMMARY] total=42 passed=42 failed=0 overall=PASS`、exit 0。
+   - `course-report`：生成 [docs/COURSE_DESIGN_REPORT.md](COURSE_DESIGN_REPORT.md)（100,967 bytes）、[docs/COURSE_DESIGN_REPORT.docx](COURSE_DESIGN_REPORT.docx)（6,946,179 bytes，38 个表格、9 张内嵌图片）、`scripts/build_course_report_docx.py`；仅勾选方案三，已删除方案一/方案二专页与模板提示。
+   - `release-engineer`：补齐 `artifacts/release/`（Windows + Linux Release 引擎、`RELEASE_MANIFEST.json`、C11 原生测试、11/11 验收、单图预测）、`scripts/build_release.py` 与 [docs/ENGINEER_TECHNICAL_NOTES.md](ENGINEER_TECHNICAL_NOTES.md)；Release 引擎 `test-ds` 34/34，Release 验收 11/11 PASS。
+   - `evidence-runner`：生成 `artifacts/analysis/`（参数变更 4 组、R02422 误分深挖、特征对比、模型细节、C11 汇总、图片索引）与 [docs/COURSE_EVIDENCE_APPENDIX.md](COURSE_EVIDENCE_APPENDIX.md)。
+   - 修复：`rose_detect/report.py` 的额外图片发现逻辑跳过 `artifacts/analysis/`，避免辅助分析图被误当作技术仪表盘章节导致章节数变化；静态仪表盘保持 10 章节、33 图、零外链。
+   - 独立 Critic（`critic-course`）初审裁决 **REJECT**，列出 R-01～R-08 共 8 项问题；已全部修复并复测：
+     - R-01/R-02：`docs/ENGINEER_TECHNICAL_NOTES.md` 中“test_report 当前 1 项失败”改为已修复并 8/8 通过；源码合规审计改为实际 36 个 `.py` 文件；
+     - R-04/R-05：课程报告类间距改为 `1.446224942287484`；图 S1/S2 题注补“记录人〔请填写〕”，图 A1 题注补“作者〔请填写〕　日期〔请填写〕”；
+     - R-06：`scripts/build_course_report_docx.py` 支持 `--out` 指向仓库外路径；
+     - R-07：DOCX 元数据改写为 `python-docx` 并移除模板默认 `Microsoft Macintosh Word` 与 `<Pages>1</Pages>`；新增 LibreOffice 26.2.7.3 渲染（38 页 PDF，exit 0，`docs/screenshots/course_report_page_*.png`），并如实注明未在 Microsoft Word 中核对分页；
+     - R-08：`scripts/course_acceptance_check.py` 的 `find_engine` 优先使用 `artifacts/release/bin/{win,linux}/rose_engine`，并在明细中记录引擎路径与 SHA-256；
+     - R-03：全部文档中的行数/字节数已按最终文件同步。
+   - 受限项补测（用户要求提交 PR 前全部尝试，详见 [docs/RESTRICTED_ITEMS_VERIFICATION.md](RESTRICTED_ITEMS_VERIFICATION.md)）：
+     - Windows CMake 4.5.2（临时 wheel 安装）配置/构建/`version`/`test-ds` 全部 exit 0；WSL CMake 4.2.3 按 README 代码块构建 exit 0；
+     - `pip install -r requirements.txt` 在隔离 venv 中使用官方 PyPI 成功（exit 0，`Successfully installed setuptools-81.0.0`，`pip check` 无损坏）；本机默认清华镜像缺 `setuptools<82`，README 已补充 `--index-url https://pypi.org/simple` 与 CUDA 12.8 安装命令；
+     - WSL 完整 Python 自动验收 11/11 PASS（exit 0）；实验二重跑等价 490/0 差异，Linear 473.603 ms vs BallTree 52.200 ms（9.07×）；
+     - 全新临时 artifacts 上完整 5× 训练 + 10 步一键流程 `success`、exit 0、1651.984 s；新模型 VAL/TEST 一致（489/490），但 checkpoint 哈希因 GPU 非确定性不同（如实记录）；
+     - 真实浏览器点击“结果对比/单图识别/生成报告”成功；Edge 160 `--print-to-pdf` 打印新报告 5,782,207 bytes、`%PDF-1.4`、8 页、exit 0；
+     - GitHub 仓库页面用 Edge 160 headless 截图渲染成功（`docs/screenshots/github_repo_page.png`）；
+     - 未重跑 `scripts/build_dist.py` / `scripts/run_dist_pipeline.py`（既有两套仓库外 dist 11/11 验收记录保留）；Microsoft Word 页面核对因本机无 Word 未验证（已用 LibreOffice 替代）。
+
 ## 3. 交付物与真实结果（非评分）
 
 | 交付项 | 结果 | 证据 |
@@ -123,7 +163,7 @@
 | 实验一 | 传统 64 维 450/490=91.8367%（macro 0.910259）；冻结 768 维 481/490=98.1633%（macro 0.978536）；微调 256 维 489/490=99.7959%（macro 0.997619）；仅原图检索库 489/490 | [artifacts/exp1/exp1_summary.json](../artifacts/exp1/exp1_summary.json) |
 | 实验二 | 490 样本 0 差异；Linear+Heap 425.139 ms vs BallTree+Heap 47.277 ms（8.99×）；平均距离计算 8585→703.36（12.2×）；整棵剪枝率 23.23% | [artifacts/exp2/bench.json](../artifacts/exp2/bench.json) |
 | 批量评测 | 489/490=99.7959%；行合计 [67,63,142,134,84]；唯一误分 2423 虫孔→健康叶；ConfusionGraph 1 条边 4→3(1)，守恒通过 | [artifacts/predict_batch/predict_batch.json](../artifacts/predict_batch/predict_batch.json)、[artifacts/predict_batch/confusion_graph.json](../artifacts/predict_batch/confusion_graph.json) |
-| 单图预测 | R00005 → `0 黑斑病`；Top-1 sample_id=22 dist=0.010224860657728133；`--compare-modes` = `PASS (0 diffs)`；追踪 192 步 | [artifacts/predict_one/pred_one.json](../artifacts/predict_one/pred_one.json) |
+| 单图预测 | R00005 → `0 黑斑病`；Top-1 sample_id=22 dist=0.010224860657728131；`--compare-modes` = `PASS (0 diffs)`；追踪 192 步 | [artifacts/predict_one/pred_one.json](../artifacts/predict_one/pred_one.json) |
 | 单图 vs 批量 | 20 张随机 TEST 最大特征误差 3.725e-08（<1e-5），Top-K 与预测 100% 一致 | [artifacts/predict_batch/online_offline_consistency.json](../artifacts/predict_batch/online_offline_consistency.json) |
 | 改名防泄露 | 特征最大差 0.0；预测/Top-K/scores/votes 完全一致 | [artifacts/acceptance/path_leak_rename_test.json](../artifacts/acceptance/path_leak_rename_test.json) |
 | Python 测试 | 12 + 16 + 7 + 15 + 9（CLI 冒烟）+ 8（离线报告）+ 7（artifacts 完整性）+ 12（可视化操控台）= 86 项全部通过 | [artifacts/logs/python_tests.log](../artifacts/logs/python_tests.log) |
@@ -142,3 +182,9 @@
 | 隔离成品系统（Windows） | `C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win`；Python 3.12.14 + torch 2.11.0+cu128；9/9 步骤 exit 0；best epoch 8、VAL 0.995935；TEST 489/490=0.997959；验收 11/11 PASS（05:59:34） | [docs/DIST_DELIVERY.md](DIST_DELIVERY.md)、[artifacts/dist/dist_status.json](../artifacts/dist/dist_status.json) |
 | 隔离成品系统（WSL Linux） | `/home/chy/rose-detect-dist-linux`；Python 3.13.7 + torch 2.16.0+cu132；9/9 步骤 exit 0；best epoch 7、VAL 0.995935；TEST 489/490=0.997959；验收 11/11 PASS（06:22:37） | [docs/DIST_DELIVERY.md](DIST_DELIVERY.md)、[artifacts/dist/dist_status.json](../artifacts/dist/dist_status.json) |
 | 一键复现 | `pwsh scripts/reproduce_all.ps1 -DatasetRoot "<DATASET_ROOT>" -Device cuda -TrainMode full` | [scripts/reproduce_all.ps1](../scripts/reproduce_all.ps1) |
+| 课程需求追溯矩阵 | 覆盖任务书 23 项、`要求2.doc` 9 项、报告模板 10 项、历史请求 12 项、SPEC 10 项；自动验收 42/42 PASS、exit 0 | [docs/COURSE_REQUIREMENTS.md](COURSE_REQUIREMENTS.md)、[artifacts/course_acceptance/course_acceptance_report.json](../artifacts/course_acceptance/course_acceptance_report.json) |
+| 课程设计实验报告（方案三，独立完成） | Markdown 100,967 bytes；DOCX 6,946,179 bytes（191 段、38 个表格、9 张内嵌图）；含封面、1–7 章全部模板表格、图 S1/S2、图 A1、表 A2、图 A3、表 P1、图 P2 与教师附录；LibreOffice 渲染 38 页 exit 0 | [docs/COURSE_DESIGN_REPORT.md](COURSE_DESIGN_REPORT.md)、[docs/COURSE_DESIGN_REPORT.docx](COURSE_DESIGN_REPORT.docx) |
+| Release 包与工程师技术说明 | `artifacts/release/` 含 Windows/Linux Release 引擎、`RELEASE_MANIFEST.json`（`rose_detect.release_manifest.v1`）、11 项验收 11/11 PASS、单图预测 0 黑斑病；工程师技术说明 115,678 bytes | [docs/ENGINEER_TECHNICAL_NOTES.md](ENGINEER_TECHNICAL_NOTES.md)、[artifacts/release/RELEASE_MANIFEST.json](../artifacts/release/RELEASE_MANIFEST.json) |
+| 课程证据附录与参数变更 | 参数变更 4 组（K=1/K=3、β=0.0/0.5、BallTree/Linear，全部 exit 0）；R02422 全量 K=8585 复核；C11 `test-ds` 34/34 与 `test-ae` 原始 JSON；证据附录 69,698 bytes | [docs/COURSE_EVIDENCE_APPENDIX.md](COURSE_EVIDENCE_APPENDIX.md)、[artifacts/analysis/](../artifacts/analysis/) |
+| 受限项补测（提交 PR 前） | Windows/WSL CMake 构建通过；隔离 venv `pip install -r requirements.txt`（官方 PyPI）exit 0；WSL 验收 11/11；完整 5× 训练 + 10 步全流程 success exit 0（1651.984 s）；真实浏览器点击 + PDF 打印（5,782,207 bytes，8 页）；DOCX 经 LibreOffice 渲染 38 页；GitHub 页面 Edge 截图成功 | [docs/RESTRICTED_ITEMS_VERIFICATION.md](RESTRICTED_ITEMS_VERIFICATION.md)、[artifacts/restricted_checks/](../artifacts/restricted_checks/) |
+| 课程交付独立 Critic | 初审判 REJECT（R-01～R-08）；全部修复后由 Critic 复核，最终报告见 `docs/CRITIC_REPORT_COURSE.md` | [docs/CRITIC_REPORT_COURSE.md](CRITIC_REPORT_COURSE.md) |

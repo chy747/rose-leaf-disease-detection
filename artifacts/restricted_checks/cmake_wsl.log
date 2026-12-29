@@ -1,0 +1,33 @@
+=== WSL cmake exact README block ===
+COMMAND: cmake -S . -B build -DROSE_SANITIZE=ON && cmake --build build
+-- The C compiler identification is GNU 15.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (4.2s)
+-- Generating done (0.4s)
+-- Build files have been written to: /mnt/c/Users/13998/AppData/Local/Temp/rose_cmake_wsl/build
+CONFIGURE_EXIT=0
+[  6%] Building C object CMakeFiles/rosecore.dir/c/src/rose_label_map.c.o
+[ 12%] Building C object CMakeFiles/rosecore.dir/c/src/rose_confusion.c.o
+[ 18%] Building C object CMakeFiles/rosecore.dir/c/src/rose_platform.c.o
+[ 25%] Building C object CMakeFiles/rosecore.dir/c/src/rose_seqlist.c.o
+[ 31%] Building C object CMakeFiles/rosecore.dir/c/src/rose_hash.c.o
+[ 37%] Building C object CMakeFiles/rosecore.dir/c/src/rose_scaler.c.o
+[ 43%] Building C object CMakeFiles/rosecore.dir/c/src/rose_heap.c.o
+[ 50%] Building C object CMakeFiles/rosecore.dir/c/src/rose_balltree.c.o
+[ 56%] Building C object CMakeFiles/rosecore.dir/c/src/rose_graph.c.o
+[ 62%] Building C object CMakeFiles/rosecore.dir/c/src/rose_bank.c.o
+[ 68%] Building C object CMakeFiles/rosecore.dir/c/src/rose_engine.c.o
+[ 75%] Building C object CMakeFiles/rosecore.dir/c/src/rose_tests.c.o
+[ 81%] Building C object CMakeFiles/rosecore.dir/c/src/rose_ae.c.o
+[ 87%] Linking C static library librosecore.a
+[ 87%] Built target rosecore
+[ 93%] Building C object CMakeFiles/rose_engine.dir/c/cli/rose_engine_main.c.o
+[100%] Linking C executable rose_engine
+[100%] Built target rose_engine
+BUILD_EXIT=0
+{"command":"version","ok":true,"version":"1.0.0","protocol":"ROSE_ENGINE_JSON_V1"}
+VERSION_EXIT=0

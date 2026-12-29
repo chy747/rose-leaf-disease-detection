@@ -1,0 +1,37 @@
+=== TIMESTAMP 2026-12-30T03:18:30+08:00 ===
+=== package files ===
+total 6444
+drwxrwxrwx 1 chy chy    4096 Dec 30 03:18 .
+drwxrwxrwx 1 chy chy    4096 Dec 30 03:18 ..
+-rwxrwxrwx 1 chy chy    1933 Dec 30 03:18 PACKAGES.json
+-rwxrwxrwx 1 chy chy 3291572 Dec 30 03:18 rose-release-1.0.0-linux-x64.tar.gz
+-rwxrwxrwx 1 chy chy 3298215 Dec 30 03:18 rose-release-1.0.0-win-x64.zip
+=== extract zip ===
+unzip exit=0
+win sha256sum -c exit=0
+README.md: OK
+RELEASE_MANIFEST.json: OK
+run_logged.py: OK
+=== extract tar.gz ===
+tar exit=0
+linux sha256sum -c exit=0
+README.md: OK
+RELEASE_MANIFEST.json: OK
+run_logged.py: OK
+=== run extracted linux engine ===
+{"command":"version","ok":true,"version":"1.0.0","protocol":"ROSE_ENGINE_JSON_V1"}
+linux version exit=0
+linux test-ds {'total': 34, 'passed': 34, 'failed': 0}
+linux test-ds exit=0
+=== run extracted windows engine (WSL exec) ===
+{"command":"version","ok":true,"version":"1.0.0","protocol":"ROSE_ENGINE_JSON_V1"}
+win version exit=0
+win test-ds {'total': 34, 'passed': 34, 'failed': 0}
+win test-ds exit=0
+=== Windows PowerShell Expand-Archive + native exe run ===
+EXPAND_ARCHIVE_EXIT=
+EXTRACTED_EXE_EXISTS=True
+VERSION_EXIT=0
+VERSION_OUTPUT={"command":"version","ok":true,"version":"1.0.0","protocol":"ROSE_ENGINE_JSON_V1"}
+TEST_DS_EXIT=0
+TEST_DS_SUMMARY={"total":34,"passed":34,"failed":0}

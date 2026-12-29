@@ -1,0 +1,50 @@
+{
+  "schema": "rose_detect.release_packages.v1",
+  "generated_at": "2026-12-30T03:18:12+0800",
+  "base_commit": "ef6074aaed28c358548432c1ef8306bd96df15c0",
+  "contents": [
+    "acceptance/acceptance_report.json",
+    "acceptance/c11_test_ae.json",
+    "acceptance/c11_test_ae_edist1_5.json",
+    "acceptance/c11_test_ds.json",
+    "acceptance/c11_version.json",
+    "acceptance/head_strip_static_audit.json",
+    "acceptance/linux_test_ae.json",
+    "acceptance/linux_test_ae_edist1_5.json",
+    "acceptance/linux_test_ds.json",
+    "acceptance/linux_version.json",
+    "acceptance/path_leak_rename_test.json",
+    "acceptance/source_compliance_audit.json",
+    "bin/linux/rose_engine",
+    "bin/win/rose_engine.exe",
+    "logs/build_linux.log",
+    "logs/build_win.log",
+    "logs/linux_checks.log",
+    "predict_one/fig3_single_prediction.png",
+    "predict_one/pred_one.json",
+    "predict_one/trace_one.json",
+    "README.md",
+    "RELEASE_MANIFEST.json",
+    "run_logged.py",
+    "SHA256SUMS.txt"
+  ],
+  "packages": [
+    {
+      "name": "rose-release-1.0.0-win-x64.zip",
+      "platform": "windows-x64",
+      "format": "zip",
+      "bytes": 3298215,
+      "sha256": "27b9370bc78f4f19d5181b6b6e5e594c5380b85f31e90c6482106aa83d7d92b1",
+      "path": "artifacts/release/packages/rose-release-1.0.0-win-x64.zip"
+    },
+    {
+      "name": "rose-release-1.0.0-linux-x64.tar.gz",
+      "platform": "linux-x64",
+      "format": "tar.gz",
+      "bytes": 3291572,
+      "sha256": "9f8df400940561aec449610fabf4b6120294800fcfe8b5d8874f31486f5b268a",
+      "path": "artifacts/release/packages/rose-release-1.0.0-linux-x64.tar.gz"
+    }
+  ],
+  "notes": "Archives mirror artifacts/release/ (excluding packages/) plus SHA256SUMS.txt. They contain the compiled Windows PE32+ and Linux ELF rose_engine binaries, RELEASE_MANIFEST.json, acceptance JSONs, build logs and predict_one evidence."
+}

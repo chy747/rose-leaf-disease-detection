@@ -134,3 +134,17 @@ python3 -B scripts/build_release.py --skip-compile --skip-acceptance --skip-pred
 | Linux/WSL | `artifacts/release/bin/linux/rose_engine` | 168,832 | `1729cafad56d483fa753d0ad9e104c7d3296dd04aa7906b54c64441a64593ed0` |
 
 > 说明：Windows PE 重新编译会更新内嵌时间戳，导致 SHA-256 变化（字节数保持 248,940）；任何重新构建后请以 `RELEASE_MANIFEST.json` 中的实测值为准。Linux 引擎的 SHA-256 与 WSL dist 中的 `engine/rose_engine` 相同（同一份编译产物）。
+
+---
+
+## 4. 双端打包文件
+
+`artifacts/release/packages/` 中存放两个平台的发布压缩包（内容为 `artifacts/release/` 下除 `packages/` 外的全部文件 + `SHA256SUMS.txt`，包含 Windows/Linux 引擎、`RELEASE_MANIFEST.json`、原始验收 JSON、编译日志与单图预测证据）：
+
+| 平台 | 文件 | 说明 |
+| --- | --- | --- |
+| Windows x64 | `artifacts/release/packages/rose-release-1.0.0-win-x64.zip` | ZIP；含 `bin/win/rose_engine.exe` 与全部 Release 证据 |
+| Linux / WSL x64 | `artifacts/release/packages/rose-release-1.0.0-linux-x64.tar.gz` | tar.gz；含 `bin/linux/rose_engine` 与全部 Release 证据 |
+| 校验清单 | `artifacts/release/packages/PACKAGES.json` | 两个压缩包的字节数、SHA-256 与包内文件清单 |
+
+解压后可在包根目录执行 `sha256sum -c SHA256SUMS.txt`（Windows PowerShell 可用 `Get-FileHash` 逐项比对）复核包内文件完整性。

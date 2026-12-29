@@ -1,0 +1,9 @@
+[build_dist] repo=/mnt/c/Users/13998/OneDrive/Desktop/123
+[build_dist] dist=/home/chy/rose-detect-dist-linux
+[build_dist] runtime_python=/home/chy/rose-detect-dist-linux/.venv/bin/python
+[build_dist] compiled /home/chy/rose-detect-dist-linux/engine/rose_engine (exit 0)
+[build_dist] copied package: 16 files
+[build_dist] copied pretrained weights: /home/chy/rose-detect-dist-linux/cache/torch/hub/checkpoints/convnext_tiny-983f1562.pth
+[build_dist] self-check passed: True
+[build_dist] wrote /home/chy/rose-detect-dist-linux/dist_manifest.json (6111 bytes)
+{"ok": true, "dist_dir": "/home/chy/rose-detect-dist-linux", "engine": "/home/chy/rose-detect-dist-linux/engine/rose_engine", "engine_sha256": "1729cafad56d483fa753d0ad9e104c7d3296dd04aa7906b54c64441a64593ed0", "package_files": 16, "self_checks_passed": true, "manifest": "/home/chy/rose-detect-dist-linux/dist_manifest.json"}

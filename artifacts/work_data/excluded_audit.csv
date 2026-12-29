@@ -1,0 +1,6 @@
+rel_image_key,raw_label,exclude_reason,detail
+Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (135).jpg,Insect Hole,P5_HOMOLOGY_LABEL_CONFLICT,"homology_group_id=2096; conflicting_label_ids=[3, 4]; kept_label_id=3; cluster_label_counts={3:1,4:1}"
+Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (35).jpg,Insect Hole,P5_HOMOLOGY_LABEL_CONFLICT,"homology_group_id=351; conflicting_label_ids=[3, 4]; kept_label_id=3; cluster_label_counts={3:2,4:1}"
+Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (56).jpg,Insect Hole,P5_HOMOLOGY_LABEL_CONFLICT,"homology_group_id=1721; conflicting_label_ids=[3, 4]; kept_label_id=3; cluster_label_counts={3:1,4:1}"
+Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (57).jpg,Insect Hole,P5_HOMOLOGY_LABEL_CONFLICT,"homology_group_id=355; conflicting_label_ids=[3, 4]; kept_label_id=3; cluster_label_counts={3:1,4:1}"
+Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (83).jpg,Insect Hole,P5_HOMOLOGY_LABEL_CONFLICT,"homology_group_id=2085; conflicting_label_ids=[3, 4]; kept_label_id=3; cluster_label_counts={3:1,4:1}"

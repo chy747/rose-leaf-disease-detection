@@ -1,0 +1,26 @@
+=== WSL Ubuntu GCC 15.2 ASan+UBSan build ===
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+flags: -std=c11 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -Wvla -Werror
+
+$ ./build/asan_linux/rose_engine test-ds > artifacts/evidence/asan/test_ds.json
+exit=0
+
+$ ./build/asan_linux/rose_engine test-ae --e-dist 2.0 --trace > artifacts/evidence/asan/test_ae.json
+exit=0
+
+$ ./build/asan_linux/rose_engine verify-equiv --bank artifacts/features/deep_trained/features_deep_trained256.bin --scaler artifacts/validate/scaler.bin --k 1 --beta 0.0 --modes linear,balltree,fullsort --split test > artifacts/evidence/asan/verify_equiv.json
+exit=0
+
+$ ./build/asan_linux/rose_engine bench --bank artifacts/features/deep_trained/features_deep_trained256.bin --scaler artifacts/validate/scaler.bin --k 1 --beta 0.0 --leaf-size 16 --trials 3 --out artifacts/evidence/asan/bench.json > artifacts/evidence/asan/bench_stdout.json
+exit=0
+
+$ ./build/asan_linux/rose_engine trace-one --bank artifacts/features/deep_trained/features_deep_trained256.bin --scaler artifacts/validate/scaler.bin --sample-id 6 --k 5 --beta 0.5 --mode balltree --leaf-size 8 --out artifacts/evidence/asan/trace_one.json
+{"command":"trace-one","ok":true,"status":0,"out":"artifacts/evidence/asan/trace_one.json","pred_label":0,"pred_en":"Black Spot","pred_zh":"黑斑病","k_used":5,"tie_break_level":1,"steps_count":302}
+exit=0
+
+=== summary ===
+test-ds {'total': 34, 'passed': 34, 'failed': 0}
+test-ae k3 1 霜霉病 k1 3 variant1.5 1
+verify-equiv diffs 0 samples 490
+bench gate True linear_median_ms 1868.6024049999978 balltree_median_ms 213.35222900000008
+trace-one pred_label 0 steps 302

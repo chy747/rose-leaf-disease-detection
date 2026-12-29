@@ -1,0 +1,12 @@
+[PASS] data_accounting_conservation_typo_and_train_only_aug: received=2458 excluded=5 train_orig=1717 val=246 test=490 train_aug=6868; black_sport_rows=247 all_label0=True; val/test_aug=0; homology_atomic=True; excluded_reasons={'P1_UNMAPPED_LABEL': 0, 'P2_CORRUPT_IMAGE': 0, 'P3_SHA256_LABEL_CONFLICT': 0, 'P4_SHA256_EXACT_DUP': 0, 'P5_HOMOLOGY_LABEL_CONFLICT': 5}
+[PASS] feature_banks_binary_audit_and_manifest_alignment: 3 tracks match manifest exactly (n=9321): traditional:track_id=1,dim=64,audit=True, deep_frozen:track_id=2,dim=768,audit=True, deep_trained:track_id=3,dim=256,audit=True
+[PASS] encoder_head_strip_and_source_compliance: checkpoint keys=186 violations=[] shape_violations=[] params=28346208; banned_imports=[] hardcoded_paths=0
+[PASS] val_grid_selection: best K*=1, beta*=0.0, grid_size=14, val_acc=0.9959349593495935, val_macro_recall=0.9941176470588236
+[PASS] path_leakage_rename_attack: sample 6 (ros/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (14).jpg) copied to decoys Insect_Hole_FAKE_Black_Spot.jpg, Healthy_Leaf_100pct.jpg: max_feature_diff=0.000e+00, same_pred=True, same_topk=True, same_scores=True, pred=0 黑斑病
+[PASS] c11_test_ds_and_test_ae: test-ds total=34 failed=0; test-ae K=3 -> 1 霜霉病, K=1 -> 3, e-dist=1.5 K=3 -> 1 level=3
+[PASS] exp2_equivalence_and_native_bench: verify-equiv samples=490 diffs=0 max_dist_diff=0 lookup_mismatch=0; bench linear_median=470.705ms balltree_median=52.492ms linear_avg_dist=8585.0 balltree_avg_dist=703.4 scaling_ns=[500, 1500, 4000, 8585]
+[PASS] confusion_matrix_and_confusion_graph_closure: test_total=490 correct=489 accuracy=0.997959 graph_edges=1 graph_misclassified=1 edge_weight_sum=1 conservation=True
+[PASS] online_offline_consistency_min20: samples=20 max_feature_diff=3.725e-08 all_topk_match=True all_pred_match=True
+[PASS] exp1_feature_comparison_and_train_gain: traditional: total=490 correct=450 acc=0.918367 macro_recall=0.910259; deep_frozen: total=490 correct=481 acc=0.981633 macro_recall=0.978536; deep_trained: total=490 correct=489 acc=0.997959 macro_recall=0.997619; deep_trained_orig_only: total=490 correct=489 acc=0.997959 macro_recall=0.997619
+[PASS] figures_300dpi_non_empty: checked 12 PNGs, all 300 dpi and non-empty=True
+{"passed": true, "total": 11, "passed_count": 11, "failed_count": 0}

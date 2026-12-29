@@ -1,0 +1,1 @@
+{"ok": true, "out": "artifacts\\report\\dashboard.html", "bytes": 11504356, "sha256": "44371aa19ff83db798a917ca2d8b76541fcf3a013a94fd12dfcc62e6b8524386", "sections": ["overview", "data-governance", "encoder-features", "val-selection", "exp1-features", "exp2-bench", "predict-batch", "c11-evidence", "acceptance-optimization", "file-index"], "images_embedded": 33}

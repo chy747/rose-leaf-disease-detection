@@ -1,0 +1,5 @@
+[avx2-probe] repo=/mnt/c/Users/13998/OneDrive/Desktop/123 out_dir=artifacts/optimization/avx2_opt_in_wsl
+[avx2-probe] compiled default exit=0 avx2 exit=0
+[avx2-probe] default linear=453.020 ms balltree=47.436 ms | avx2 linear=164.445 ms balltree=23.291 ms
+[avx2-probe] wrote artifacts/optimization/avx2_opt_in_wsl/avx2_opt_in_probe.json (7955 bytes)
+{"ok": true, "default_linear_ms": 453.02031199999874, "default_balltree_ms": 47.43635399999948, "avx2_linear_ms": 164.44460600000093, "avx2_balltree_ms": 23.291207000002032, "linear_speedup": 2.7548505421941063, "balltree_speedup": 2.036663621597427, "deterministic_counters_equal": true, "both_equivalence_gates_passed": true, "out_json": "artifacts/optimization/avx2_opt_in_wsl/avx2_opt_in_probe.json"}

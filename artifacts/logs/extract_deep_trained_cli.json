@@ -1,0 +1,46 @@
+{
+  "command": "extract-features",
+  "ok": true,
+  "track": "deep-trained",
+  "results": {
+    "deep-trained": {
+      "track": "deep-trained",
+      "track_id": 3,
+      "out_bank": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\features\\deep_trained\\features_deep_trained256.bin",
+      "audit_json": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\features\\deep_trained\\feature_audit_deep_trained.json",
+      "audit": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "row_count_matches_manifest",
+            "passed": true,
+            "detail": "rows=9321 expected_rows=9321"
+          },
+          {
+            "name": "sample_id_unique",
+            "passed": true,
+            "detail": "unique=9321 total=9321"
+          },
+          {
+            "name": "dim_matches_nominal",
+            "passed": true,
+            "detail": "dim=256 expected=256"
+          },
+          {
+            "name": "no_nan_or_inf",
+            "passed": true,
+            "detail": "nan=0 inf=0"
+          },
+          {
+            "name": "no_zero_norm_rows",
+            "passed": true,
+            "detail": "min_norm=1.000000 max_norm=1.000000 unit_range_ok=True"
+          }
+        ]
+      },
+      "num_samples": 9321,
+      "feat_dim": 256,
+      "elapsed_sec": 87.39021920000232
+    }
+  }
+}

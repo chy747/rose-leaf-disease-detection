@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "row_count_matches_manifest",
+      "passed": true,
+      "detail": "rows=9321 expected_rows=9321"
+    },
+    {
+      "name": "sample_id_unique",
+      "passed": true,
+      "detail": "unique=9321 total=9321"
+    },
+    {
+      "name": "dim_matches_nominal",
+      "passed": true,
+      "detail": "dim=64 expected=64"
+    },
+    {
+      "name": "no_nan_or_inf",
+      "passed": true,
+      "detail": "nan=0 inf=0"
+    },
+    {
+      "name": "no_zero_norm_rows",
+      "passed": true,
+      "detail": "min_norm=56.342973 max_norm=99.860439"
+    }
+  ]
+}

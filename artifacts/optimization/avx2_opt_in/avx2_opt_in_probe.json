@@ -1,0 +1,241 @@
+{
+  "experiment": "avx2_opt_in_probe",
+  "generated_at": "2026-12-28T21:28:30Z",
+  "repo_root": "C:\\Users\\13998\\OneDrive\\Desktop\\123",
+  "out_dir": "artifacts\\optimization\\avx2_opt_in",
+  "platform": "win32",
+  "is_windows": true,
+  "macro": "ROSE_ENABLE_AVX2_KERNEL=1",
+  "default_has_no_extra_macro": true,
+  "compile": {
+    "default": {
+      "cmd": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wvla",
+        "-Werror",
+        "-D__USE_MINGW_ANSI_STDIO=1",
+        "-finput-charset=UTF-8",
+        "-fexec-charset=UTF-8",
+        "-IC:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\include",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_ae.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_balltree.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_bank.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_confusion.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_engine.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_graph.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_hash.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_heap.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_label_map.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_platform.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_scaler.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_seqlist.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_tests.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\cli\\rose_engine_main.c",
+        "-o",
+        "artifacts\\optimization\\avx2_opt_in\\rose_engine_default.exe"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    "avx2_opt_in": {
+      "cmd": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wvla",
+        "-Werror",
+        "-D__USE_MINGW_ANSI_STDIO=1",
+        "-finput-charset=UTF-8",
+        "-fexec-charset=UTF-8",
+        "-IC:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\include",
+        "-DROSE_ENABLE_AVX2_KERNEL=1",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_ae.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_balltree.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_bank.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_confusion.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_engine.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_graph.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_hash.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_heap.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_label_map.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_platform.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_scaler.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_seqlist.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\src\\rose_tests.c",
+        "C:\\Users\\13998\\OneDrive\\Desktop\\123\\c\\cli\\rose_engine_main.c",
+        "-o",
+        "artifacts\\optimization\\avx2_opt_in\\rose_engine_avx2.exe"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    }
+  },
+  "gcc_version": "gcc (x86_64-win32-seh-rev0, Built by MinGW-W64 project) 8.1.0",
+  "default": {
+    "engine_path": "artifacts\\optimization\\avx2_opt_in\\rose_engine_default.exe",
+    "engine_bytes": 248940,
+    "engine_sha256": "75c580cea9fa1bcf920acc93430d39f27bf2d1617dba84b928ad2e14150edeb0",
+    "version": {
+      "command": "version",
+      "ok": true,
+      "version": "1.0.0",
+      "protocol": "ROSE_ENGINE_JSON_V1"
+    },
+    "test_ds_summary": {
+      "total": 34,
+      "passed": 34,
+      "failed": 0
+    },
+    "test_ae": {
+      "k3_pred_label": 1,
+      "k3_pred_zh": "霜霉病",
+      "k1_pred_label": 3,
+      "variant_e15_pred_label": 1,
+      "variant_e15_tie_break_level": 3
+    },
+    "verify_equiv": {
+      "samples_checked": 490,
+      "differences": 0,
+      "prediction_mismatches": 0,
+      "topk_mismatches": 0,
+      "max_distance_diff": 0,
+      "tolerance": 1e-09
+    },
+    "bench_json": "artifacts\\optimization\\avx2_opt_in\\bench_default.json",
+    "bench": {
+      "linear_median_ms": 431.755900003016,
+      "linear_trials_ms": [
+        431.755900003016,
+        430.3522999957204,
+        432.9666000008583
+      ],
+      "balltree_median_ms": 49.968199998140335,
+      "balltree_trials_ms": [
+        50.46189999580383,
+        49.968199998140335,
+        48.44700000435114
+      ],
+      "linear_avg_dist_calcs": 8585,
+      "balltree_avg_dist_calcs": 703.361224489796,
+      "balltree_nodes_visited": 122846,
+      "balltree_nodes_pruned": 28533,
+      "balltree_points_pruned_annular": 114293,
+      "balltree_prune_rate": 0.23226641486088273,
+      "speedup_linear_over_balltree": 8.640613430523505,
+      "index_build_ms": 98.99260000139475,
+      "equivalence_gate": {
+        "passed": true,
+        "samples_checked": 490,
+        "differences": 0,
+        "max_distance_diff": 0.0,
+        "modes": [
+          "linear",
+          "balltree",
+          "fullsort"
+        ]
+      }
+    },
+    "exit_codes": {
+      "version": 0,
+      "test_ds": 0,
+      "test_ae": 0,
+      "verify_equiv": 0,
+      "bench": 0
+    }
+  },
+  "avx2_opt_in": {
+    "engine_path": "artifacts\\optimization\\avx2_opt_in\\rose_engine_avx2.exe",
+    "engine_bytes": 264766,
+    "engine_sha256": "d6389808fa649e7f6aba592252b825411300ac1eaf775a074ea21deeb76350d7",
+    "version": {
+      "command": "version",
+      "ok": true,
+      "version": "1.0.0",
+      "protocol": "ROSE_ENGINE_JSON_V1"
+    },
+    "test_ds_summary": {
+      "total": 34,
+      "passed": 34,
+      "failed": 0
+    },
+    "test_ae": {
+      "k3_pred_label": 1,
+      "k3_pred_zh": "霜霉病",
+      "k1_pred_label": 3,
+      "variant_e15_pred_label": 1,
+      "variant_e15_tie_break_level": 3
+    },
+    "verify_equiv": {
+      "samples_checked": 490,
+      "differences": 0,
+      "prediction_mismatches": 0,
+      "topk_mismatches": 0,
+      "max_distance_diff": 0,
+      "tolerance": 1e-09
+    },
+    "bench_json": "artifacts\\optimization\\avx2_opt_in\\bench_avx2.json",
+    "bench": {
+      "linear_median_ms": 201.424899995327,
+      "linear_trials_ms": [
+        197.68400000035763,
+        201.424899995327,
+        201.82959999889135
+      ],
+      "balltree_median_ms": 29.252700001001358,
+      "balltree_trials_ms": [
+        28.840399995446205,
+        30.73420000076294,
+        29.252700001001358
+      ],
+      "linear_avg_dist_calcs": 8585,
+      "balltree_avg_dist_calcs": 703.361224489796,
+      "balltree_nodes_visited": 122846,
+      "balltree_nodes_pruned": 28533,
+      "balltree_points_pruned_annular": 114293,
+      "balltree_prune_rate": 0.23226641486088273,
+      "speedup_linear_over_balltree": 6.885685765362922,
+      "index_build_ms": 67.74390000104904,
+      "equivalence_gate": {
+        "passed": true,
+        "samples_checked": 490,
+        "differences": 0,
+        "max_distance_diff": 0.0,
+        "modes": [
+          "linear",
+          "balltree",
+          "fullsort"
+        ]
+      }
+    },
+    "exit_codes": {
+      "version": 0,
+      "test_ds": 0,
+      "test_ae": 0,
+      "verify_equiv": 0,
+      "bench": 0
+    }
+  },
+  "comparison": {
+    "linear_speedup_default_over_avx2": 2.1435080767721995,
+    "balltree_speedup_default_over_avx2": 1.7081568537752023,
+    "deterministic_counters_equal": true,
+    "deterministic_keys": [
+      "linear_avg_dist_calcs",
+      "balltree_avg_dist_calcs",
+      "balltree_nodes_visited",
+      "balltree_nodes_pruned",
+      "balltree_points_pruned_annular",
+      "balltree_prune_rate"
+    ],
+    "both_equivalence_gates_passed": true
+  },
+  "conclusion": "AVX2 opt-in kernel is bit-equivalent (0 diffs) and faster; keep default build pure ISO C11, enable only via -DROSE_ENABLE_AVX2_KERNEL=1"
+}

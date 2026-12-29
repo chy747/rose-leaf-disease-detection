@@ -1,0 +1,152 @@
+{
+  "schema": "rose_detect.data_governance.accounting.v1",
+  "seed": 42,
+  "ratios": [
+    0.7,
+    0.1,
+    0.2
+  ],
+  "aug_factor": 5,
+  "per_class": [
+    {
+      "label_id": 0,
+      "label_en": "Black Spot",
+      "label_zh": "黑斑病",
+      "received": 335,
+      "excluded": 0,
+      "train_orig": 234,
+      "val": 34,
+      "test": 67,
+      "train_aug": 936,
+      "total_with_aug": 1271,
+      "conservation_ok": true
+    },
+    {
+      "label_id": 1,
+      "label_en": "Downy Mildew",
+      "label_zh": "霜霉病",
+      "received": 316,
+      "excluded": 0,
+      "train_orig": 221,
+      "val": 32,
+      "test": 63,
+      "train_aug": 884,
+      "total_with_aug": 1200,
+      "conservation_ok": true
+    },
+    {
+      "label_id": 2,
+      "label_en": "Dry Leaf",
+      "label_zh": "干叶",
+      "received": 712,
+      "excluded": 0,
+      "train_orig": 499,
+      "val": 71,
+      "test": 142,
+      "train_aug": 1996,
+      "total_with_aug": 2708,
+      "conservation_ok": true
+    },
+    {
+      "label_id": 3,
+      "label_en": "Healthy Leaf",
+      "label_zh": "健康叶",
+      "received": 668,
+      "excluded": 0,
+      "train_orig": 467,
+      "val": 67,
+      "test": 134,
+      "train_aug": 1868,
+      "total_with_aug": 2536,
+      "conservation_ok": true
+    },
+    {
+      "label_id": 4,
+      "label_en": "Insect Hole",
+      "label_zh": "虫孔",
+      "received": 427,
+      "excluded": 5,
+      "train_orig": 296,
+      "val": 42,
+      "test": 84,
+      "train_aug": 1184,
+      "total_with_aug": 1606,
+      "conservation_ok": true
+    }
+  ],
+  "totals": {
+    "received": 2458,
+    "excluded": 5,
+    "train_orig": 1717,
+    "val": 246,
+    "test": 490,
+    "train_aug": 6868,
+    "manifest_rows": 9321
+  },
+  "unmapped_excluded": 0,
+  "exclusion_reasons": {
+    "P1_UNMAPPED_LABEL": 0,
+    "P2_CORRUPT_IMAGE": 0,
+    "P3_SHA256_LABEL_CONFLICT": 0,
+    "P4_SHA256_EXACT_DUP": 0,
+    "P5_HOMOLOGY_LABEL_CONFLICT": 5
+  },
+  "conservation_asserted": true,
+  "val_aug_count": 0,
+  "test_aug_count": 0,
+  "aug_parents_all_train_orig": true,
+  "homology_groups_total": 2441,
+  "homology_groups_multi": 12,
+  "homology_criteria": {
+    "hash": "pHash64: 32x32 grayscale 2-D DCT-II, 8x8 low-frequency block, median threshold",
+    "hamming_threshold": 4,
+    "pixel_mae_threshold": 12.0,
+    "pixel_thumb_size": 32,
+    "note": "Hamming<=4 coarse filter + 32x32 RGB MAE<=12 confirmation to avoid false single-linkage chains on white-background leaf images"
+  },
+  "dataset_root": "C:\\Users\\13998\\OneDrive\\Desktop\\选题3-数据集\\ros",
+  "original_root": "C:\\Users\\13998\\OneDrive\\Desktop\\选题3-数据集\\ros\\Original_Rose_leaf_Disease_Dataset",
+  "out_dir": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\work_data",
+  "outputs": {
+    "split_manifest_csv": {
+      "relative": "split_manifest.csv",
+      "absolute": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\work_data\\split_manifest.csv"
+    },
+    "excluded_audit_csv": {
+      "relative": "excluded_audit.csv",
+      "absolute": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\work_data\\excluded_audit.csv"
+    },
+    "accounting_json": {
+      "relative": "accounting.json",
+      "absolute": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\work_data\\accounting.json"
+    },
+    "demo_samples_dir": {
+      "relative": "demo_samples",
+      "absolute": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\work_data\\demo_samples"
+    },
+    "demo_samples_csv": {
+      "relative": "demo_samples/demo_samples.csv",
+      "absolute": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\work_data\\demo_samples\\demo_samples.csv"
+    },
+    "variant_diff_csv": {
+      "relative": "variant_diff.csv",
+      "absolute": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\work_data\\variant_diff.csv"
+    }
+  },
+  "output_files": {
+    "split_manifest_csv": "split_manifest.csv",
+    "excluded_audit_csv": "excluded_audit.csv",
+    "accounting_json": "accounting.json",
+    "demo_samples_dir": "demo_samples",
+    "demo_samples_csv": "demo_samples/demo_samples.csv",
+    "variant_diff_csv": "variant_diff.csv"
+  },
+  "output_paths": {
+    "split_manifest_csv": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\work_data\\split_manifest.csv",
+    "excluded_audit_csv": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\work_data\\excluded_audit.csv",
+    "accounting_json": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\work_data\\accounting.json",
+    "demo_samples_dir": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\work_data\\demo_samples",
+    "demo_samples_csv": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\work_data\\demo_samples\\demo_samples.csv",
+    "variant_diff_csv": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\work_data\\variant_diff.csv"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "command": "verify-equiv",
+  "ok": true,
+  "status": 0,
+  "k": 1,
+  "beta": 0,
+  "split": "test",
+  "samples_checked": 490,
+  "modes": [
+    "linear",
+    "balltree",
+    "fullsort"
+  ],
+  "differences": 0,
+  "prediction_mismatches": 0,
+  "topk_mismatches": 0,
+  "max_distance_diff": 0,
+  "tolerance": 1e-09,
+  "pairwise": [
+    {
+      "left": "linear",
+      "right": "balltree",
+      "prediction_mismatches": 0,
+      "topk_mismatches": 0,
+      "max_distance_diff": 0
+    },
+    {
+      "left": "linear",
+      "right": "fullsort",
+      "prediction_mismatches": 0,
+      "topk_mismatches": 0,
+      "max_distance_diff": 0
+    },
+    {
+      "left": "balltree",
+      "right": "fullsort",
+      "prediction_mismatches": 0,
+      "topk_mismatches": 0,
+      "max_distance_diff": 0
+    }
+  ],
+  "lookup_check": {
+    "samples_checked": 9321,
+    "seq_vs_hash_mismatches": 0,
+    "hash_mismatches": 0,
+    "seq_comparisons": 43445181,
+    "hash_comparisons": 10685,
+    "hits": 9321
+  }
+}

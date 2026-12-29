@@ -1,0 +1,367 @@
+{
+  "samples_checked": 20,
+  "feature_tolerance": 1e-05,
+  "passed": true,
+  "rows": [
+    {
+      "sample_id": 1661,
+      "display_id": "R01660",
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (246).jpg",
+      "feature_max_abs_diff": 2.9802322387695312e-08,
+      "feature_ok": true,
+      "online_pred_label": 3,
+      "offline_vec_pred_label": 3,
+      "batch_pred_label": 3,
+      "online_topk_ids": [
+        1651
+      ],
+      "offline_topk_ids": [
+        1651
+      ],
+      "pred_match": true,
+      "topk_match": true
+    },
+    {
+      "sample_id": 272,
+      "display_id": "R00271",
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (41).jpg",
+      "feature_max_abs_diff": 2.9802322387695312e-08,
+      "feature_ok": true,
+      "online_pred_label": 0,
+      "offline_vec_pred_label": 0,
+      "batch_pred_label": 0,
+      "online_topk_ids": [
+        333
+      ],
+      "offline_topk_ids": [
+        333
+      ],
+      "pred_match": true,
+      "topk_match": true
+    },
+    {
+      "sample_id": 60,
+      "display_id": "R00059",
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (63).jpg",
+      "feature_max_abs_diff": 3.725290298461914e-08,
+      "feature_ok": true,
+      "online_pred_label": 0,
+      "offline_vec_pred_label": 0,
+      "batch_pred_label": 0,
+      "online_topk_ids": [
+        2603
+      ],
+      "offline_topk_ids": [
+        2603
+      ],
+      "pred_match": true,
+      "topk_match": true
+    },
+    {
+      "sample_id": 1910,
+      "display_id": "R01909",
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (470).jpg",
+      "feature_max_abs_diff": 2.9802322387695312e-08,
+      "feature_ok": true,
+      "online_pred_label": 3,
+      "offline_vec_pred_label": 3,
+      "batch_pred_label": 3,
+      "online_topk_ids": [
+        7824
+      ],
+      "offline_topk_ids": [
+        7824
+      ],
+      "pred_match": true,
+      "topk_match": true
+    },
+    {
+      "sample_id": 703,
+      "display_id": "R00702",
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (18).jpg",
+      "feature_max_abs_diff": 2.9802322387695312e-08,
+      "feature_ok": true,
+      "online_pred_label": 2,
+      "offline_vec_pred_label": 2,
+      "batch_pred_label": 2,
+      "online_topk_ids": [
+        4490
+      ],
+      "offline_topk_ids": [
+        4490
+      ],
+      "pred_match": true,
+      "topk_match": true
+    },
+    {
+      "sample_id": 632,
+      "display_id": "R00631",
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (81).jpg",
+      "feature_max_abs_diff": 3.725290298461914e-08,
+      "feature_ok": true,
+      "online_pred_label": 1,
+      "offline_vec_pred_label": 1,
+      "batch_pred_label": 1,
+      "online_topk_ids": [
+        4223
+      ],
+      "offline_topk_ids": [
+        4223
+      ],
+      "pred_match": true,
+      "topk_match": true
+    },
+    {
+      "sample_id": 567,
+      "display_id": "R00566",
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (25).jpg",
+      "feature_max_abs_diff": 2.2351741790771484e-08,
+      "feature_ok": true,
+      "online_pred_label": 1,
+      "offline_vec_pred_label": 1,
+      "batch_pred_label": 1,
+      "online_topk_ids": [
+        4151
+      ],
+      "offline_topk_ids": [
+        4151
+      ],
+      "pred_match": true,
+      "topk_match": true
+    },
+    {
+      "sample_id": 389,
+      "display_id": "R00388",
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew/Downy_Mildew (58).jpg",
+      "feature_max_abs_diff": 2.9802322387695312e-08,
+      "feature_ok": true,
+      "online_pred_label": 1,
+      "offline_vec_pred_label": 1,
+      "batch_pred_label": 1,
+      "online_topk_ids": [
+        435
+      ],
+      "offline_topk_ids": [
+        435
+      ],
+      "pred_match": true,
+      "topk_match": true
+    },
+    {
+      "sample_id": 1896,
+      "display_id": "R01895",
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (458).jpg",
+      "feature_max_abs_diff": 3.725290298461914e-08,
+      "feature_ok": true,
+      "online_pred_label": 3,
+      "offline_vec_pred_label": 3,
+      "batch_pred_label": 3,
+      "online_topk_ids": [
+        7324
+      ],
+      "offline_topk_ids": [
+        7324
+      ],
+      "pred_match": true,
+      "topk_match": true
+    },
+    {
+      "sample_id": 250,
+      "display_id": "R00249",
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (263).jpg",
+      "feature_max_abs_diff": 3.725290298461914e-08,
+      "feature_ok": true,
+      "online_pred_label": 0,
+      "offline_vec_pred_label": 0,
+      "batch_pred_label": 0,
+      "online_topk_ids": [
+        2469
+      ],
+      "offline_topk_ids": [
+        2469
+      ],
+      "pred_match": true,
+      "topk_match": true
+    },
+    {
+      "sample_id": 1773,
+      "display_id": "R01772",
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (347).jpg",
+      "feature_max_abs_diff": 2.2351741790771484e-08,
+      "feature_ok": true,
+      "online_pred_label": 3,
+      "offline_vec_pred_label": 3,
+      "batch_pred_label": 3,
+      "online_topk_ids": [
+        1771
+      ],
+      "offline_topk_ids": [
+        1771
+      ],
+      "pred_match": true,
+      "topk_match": true
+    },
+    {
+      "sample_id": 2250,
+      "display_id": "R02249",
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (22).jpg",
+      "feature_max_abs_diff": 2.2351741790771484e-08,
+      "feature_ok": true,
+      "online_pred_label": 4,
+      "offline_vec_pred_label": 4,
+      "batch_pred_label": 4,
+      "online_topk_ids": [
+        8199
+      ],
+      "offline_topk_ids": [
+        8199
+      ],
+      "pred_match": true,
+      "topk_match": true
+    },
+    {
+      "sample_id": 1426,
+      "display_id": "R01425",
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (34).jpg",
+      "feature_max_abs_diff": 2.2351741790771484e-08,
+      "feature_ok": true,
+      "online_pred_label": 3,
+      "offline_vec_pred_label": 3,
+      "batch_pred_label": 3,
+      "online_topk_ids": [
+        1445
+      ],
+      "offline_topk_ids": [
+        1445
+      ],
+      "pred_match": true,
+      "topk_match": true
+    },
+    {
+      "sample_id": 198,
+      "display_id": "R00197",
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (216).jpg",
+      "feature_max_abs_diff": 2.2351741790771484e-08,
+      "feature_ok": true,
+      "online_pred_label": 0,
+      "offline_vec_pred_label": 0,
+      "batch_pred_label": 0,
+      "online_topk_ids": [
+        210
+      ],
+      "offline_topk_ids": [
+        210
+      ],
+      "pred_match": true,
+      "topk_match": true
+    },
+    {
+      "sample_id": 1554,
+      "display_id": "R01553",
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (15).jpg",
+      "feature_max_abs_diff": 2.9802322387695312e-08,
+      "feature_ok": true,
+      "online_pred_label": 3,
+      "offline_vec_pred_label": 3,
+      "batch_pred_label": 3,
+      "online_topk_ids": [
+        6742
+      ],
+      "offline_topk_ids": [
+        6742
+      ],
+      "pred_match": true,
+      "topk_match": true
+    },
+    {
+      "sample_id": 1084,
+      "display_id": "R01083",
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (361).jpg",
+      "feature_max_abs_diff": 2.9802322387695312e-08,
+      "feature_ok": true,
+      "online_pred_label": 2,
+      "offline_vec_pred_label": 2,
+      "batch_pred_label": 2,
+      "online_topk_ids": [
+        5669
+      ],
+      "offline_topk_ids": [
+        5669
+      ],
+      "pred_match": true,
+      "topk_match": true
+    },
+    {
+      "sample_id": 75,
+      "display_id": "R00074",
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (105).jpg",
+      "feature_max_abs_diff": 2.9802322387695312e-08,
+      "feature_ok": true,
+      "online_pred_label": 0,
+      "offline_vec_pred_label": 0,
+      "batch_pred_label": 0,
+      "online_topk_ids": [
+        2541
+      ],
+      "offline_topk_ids": [
+        2541
+      ],
+      "pred_match": true,
+      "topk_match": true
+    },
+    {
+      "sample_id": 74,
+      "display_id": "R00073",
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (104).jpg",
+      "feature_max_abs_diff": 2.9802322387695312e-08,
+      "feature_ok": true,
+      "online_pred_label": 0,
+      "offline_vec_pred_label": 0,
+      "batch_pred_label": 0,
+      "online_topk_ids": [
+        2608
+      ],
+      "offline_topk_ids": [
+        2608
+      ],
+      "pred_match": true,
+      "topk_match": true
+    },
+    {
+      "sample_id": 213,
+      "display_id": "R00212",
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (23).jpg",
+      "feature_max_abs_diff": 2.2351741790771484e-08,
+      "feature_ok": true,
+      "online_pred_label": 0,
+      "offline_vec_pred_label": 0,
+      "batch_pred_label": 0,
+      "online_topk_ids": [
+        3249
+      ],
+      "offline_topk_ids": [
+        3249
+      ],
+      "pred_match": true,
+      "topk_match": true
+    },
+    {
+      "sample_id": 552,
+      "display_id": "R00551",
+      "rel_image_key": "Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (236).jpg",
+      "feature_max_abs_diff": 2.9802322387695312e-08,
+      "feature_ok": true,
+      "online_pred_label": 1,
+      "offline_vec_pred_label": 1,
+      "batch_pred_label": 1,
+      "online_topk_ids": [
+        3897
+      ],
+      "offline_topk_ids": [
+        3897
+      ],
+      "pred_match": true,
+      "topk_match": true
+    }
+  ]
+}

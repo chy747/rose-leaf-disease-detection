@@ -1,0 +1,445 @@
+{
+  "acceptance_matrix": "SPEC 11.2",
+  "artifacts": "artifacts",
+  "dataset_root": "C:\\Users\\13998\\Desktop\\选题3-数据集\\ros",
+  "python": "3.12.14 (main, Sep  1 2026, 14:17:39) [MSC v.1944 64 bit (AMD64)]",
+  "passed": true,
+  "total": 11,
+  "passed_count": 11,
+  "failed_count": 0,
+  "items": [
+    {
+      "name": "data_accounting_conservation_typo_and_train_only_aug",
+      "passed": true,
+      "detail": "received=2458 excluded=5 train_orig=1717 val=246 test=490 train_aug=6868; black_sport_rows=247 all_label0=True; val/test_aug=0; homology_atomic=True; excluded_reasons={'P1_UNMAPPED_LABEL': 0, 'P2_CORRUPT_IMAGE': 0, 'P3_SHA256_LABEL_CONFLICT': 0, 'P4_SHA256_EXACT_DUP': 0, 'P5_HOMOLOGY_LABEL_CONFLICT': 5}",
+      "evidence": {
+        "totals": {
+          "received": 2458,
+          "excluded": 5,
+          "train_orig": 1717,
+          "val": 246,
+          "test": 490,
+          "train_aug": 6868,
+          "manifest_rows": 9321
+        },
+        "exclusion_reasons": {
+          "P1_UNMAPPED_LABEL": 0,
+          "P2_CORRUPT_IMAGE": 0,
+          "P3_SHA256_LABEL_CONFLICT": 0,
+          "P4_SHA256_EXACT_DUP": 0,
+          "P5_HOMOLOGY_LABEL_CONFLICT": 5
+        },
+        "per_class": [
+          {
+            "label_id": 0,
+            "label_en": "Black Spot",
+            "label_zh": "黑斑病",
+            "received": 335,
+            "excluded": 0,
+            "train_orig": 234,
+            "val": 34,
+            "test": 67,
+            "train_aug": 936,
+            "total_with_aug": 1271,
+            "conservation_ok": true
+          },
+          {
+            "label_id": 1,
+            "label_en": "Downy Mildew",
+            "label_zh": "霜霉病",
+            "received": 316,
+            "excluded": 0,
+            "train_orig": 221,
+            "val": 32,
+            "test": 63,
+            "train_aug": 884,
+            "total_with_aug": 1200,
+            "conservation_ok": true
+          },
+          {
+            "label_id": 2,
+            "label_en": "Dry Leaf",
+            "label_zh": "干叶",
+            "received": 712,
+            "excluded": 0,
+            "train_orig": 499,
+            "val": 71,
+            "test": 142,
+            "train_aug": 1996,
+            "total_with_aug": 2708,
+            "conservation_ok": true
+          },
+          {
+            "label_id": 3,
+            "label_en": "Healthy Leaf",
+            "label_zh": "健康叶",
+            "received": 668,
+            "excluded": 0,
+            "train_orig": 467,
+            "val": 67,
+            "test": 134,
+            "train_aug": 1868,
+            "total_with_aug": 2536,
+            "conservation_ok": true
+          },
+          {
+            "label_id": 4,
+            "label_en": "Insect Hole",
+            "label_zh": "虫孔",
+            "received": 427,
+            "excluded": 5,
+            "train_orig": 296,
+            "val": 42,
+            "test": 84,
+            "train_aug": 1184,
+            "total_with_aug": 1606,
+            "conservation_ok": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "feature_banks_binary_audit_and_manifest_alignment",
+      "passed": true,
+      "detail": "3 tracks match manifest exactly (n=9321): traditional:track_id=1,dim=64,audit=True, deep_frozen:track_id=2,dim=768,audit=True, deep_trained:track_id=3,dim=256,audit=True",
+      "evidence": [
+        {
+          "track": "traditional",
+          "track_id": 1,
+          "dim": 64,
+          "n": 9321,
+          "audit_passed": true,
+          "ok": true
+        },
+        {
+          "track": "deep_frozen",
+          "track_id": 2,
+          "dim": 768,
+          "n": 9321,
+          "audit_passed": true,
+          "ok": true
+        },
+        {
+          "track": "deep_trained",
+          "track_id": 3,
+          "dim": 256,
+          "n": 9321,
+          "audit_passed": true,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "encoder_head_strip_and_source_compliance",
+      "passed": true,
+      "detail": "checkpoint keys=186 violations=[] shape_violations=[] params=28346208; banned_imports=[] hardcoded_paths=0",
+      "evidence": {
+        "head_strip": {
+          "passed": true,
+          "keys_count": 186,
+          "forbidden_token_violations": [],
+          "shape_violations": [],
+          "parameter_count": 28346208,
+          "sha256": "0e2ec8067f5be8767ea4d47b957d10bdacb1a63cc839afcc0a0917ff1d5e4a1a"
+        },
+        "source_compliance": {
+          "passed": true,
+          "banned_import_hits": [],
+          "hardcoded_path_hits": []
+        }
+      }
+    },
+    {
+      "name": "val_grid_selection",
+      "passed": true,
+      "detail": "best K*=1, beta*=0.0, grid_size=14, val_acc=0.9959349593495935, val_macro_recall=0.9941176470588236",
+      "evidence": {
+        "k": 1,
+        "beta": 0,
+        "accuracy": 0.9959349593495935,
+        "macro_recall": 0.9941176470588236,
+        "selection_rule": "VAL accuracy max -> macro recall max -> smaller K -> smaller beta"
+      }
+    },
+    {
+      "name": "path_leakage_rename_attack",
+      "passed": true,
+      "detail": "sample 6 (Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (14).jpg) copied to decoys Insect_Hole_FAKE_Black_Spot.jpg, Healthy_Leaf_100pct.jpg: max_feature_diff=0.000e+00, same_pred=True, same_topk=True, same_scores=True, pred=0 黑斑病",
+      "evidence": {
+        "source_sample_id": 6,
+        "source_rel_image_key": "Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (14).jpg",
+        "original_file": "C:\\Users\\13998\\Desktop\\选题3-数据集\\ros\\Original_Rose_leaf_Disease_Dataset\\Test\\Black Sport\\Black_Sport (14).jpg",
+        "decoy_files": [
+          "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_rename_attack_1qtpwyvi\\Insect_Hole_FAKE_Black_Spot.jpg",
+          "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_rename_attack_1qtpwyvi\\Healthy_Leaf_100pct.jpg"
+        ],
+        "max_abs_feature_diff": 0.0,
+        "same_pred_label": true,
+        "same_topk_neighbors": true,
+        "same_scores_and_votes": true,
+        "pred_label": 0,
+        "pred_zh": "黑斑病",
+        "passed": true
+      }
+    },
+    {
+      "name": "c11_test_ds_and_test_ae",
+      "passed": true,
+      "detail": "test-ds total=34 failed=0; test-ae K=3 -> 1 霜霉病, K=1 -> 3, e-dist=1.5 K=3 -> 1 level=3",
+      "evidence": {
+        "test_ds_summary": {
+          "total": 34,
+          "passed": 34,
+          "failed": 0
+        }
+      }
+    },
+    {
+      "name": "exp2_equivalence_and_native_bench",
+      "passed": true,
+      "detail": "verify-equiv samples=490 diffs=0 max_dist_diff=0 lookup_mismatch=0; bench linear_median=425.139ms balltree_median=47.277ms linear_avg_dist=8585.0 balltree_avg_dist=703.4 scaling_ns=[500, 1500, 4000, 8585]",
+      "evidence": {
+        "verify_equiv": {
+          "samples_checked": 490,
+          "differences": 0,
+          "prediction_mismatches": 0,
+          "topk_mismatches": 0,
+          "max_distance_diff": 0,
+          "lookup_check": {
+            "samples_checked": 9321,
+            "seq_vs_hash_mismatches": 0,
+            "hash_mismatches": 0,
+            "seq_comparisons": 43445181,
+            "hash_comparisons": 10685,
+            "hits": 9321
+          }
+        }
+      }
+    },
+    {
+      "name": "confusion_matrix_and_confusion_graph_closure",
+      "passed": true,
+      "detail": "test_total=490 correct=489 accuracy=0.997959 graph_edges=1 graph_misclassified=1 edge_weight_sum=1 conservation=True",
+      "evidence": {
+        "cm_verification": {
+          "manifest_test_counts": [
+            67,
+            63,
+            142,
+            134,
+            84
+          ],
+          "manifest_test_total": 490,
+          "cm_row_totals": [
+            67,
+            63,
+            142,
+            134,
+            84
+          ],
+          "cm_total": 490,
+          "cm_correct": 489,
+          "accuracy_from_cm": 0.9979591836734694,
+          "accuracy_reported": 0.9979591836734694,
+          "checks": {
+            "row_totals_match_manifest_test": true,
+            "total_matches_manifest_test": true,
+            "accuracy_matches_cm": true,
+            "graph_conservation_ok": true,
+            "graph_misclassified_matches_cm": true
+          },
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "online_offline_consistency_min20",
+      "passed": true,
+      "detail": "samples=20 max_feature_diff=3.725e-08 all_topk_match=True all_pred_match=True",
+      "evidence": {
+        "online_offline_summary": {
+          "samples_checked": 20,
+          "feature_tolerance": 1e-05,
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "exp1_feature_comparison_and_train_gain",
+      "passed": true,
+      "detail": "traditional: total=490 correct=450 acc=0.918367 macro_recall=0.910259; deep_frozen: total=490 correct=481 acc=0.981633 macro_recall=0.978536; deep_trained: total=490 correct=489 acc=0.997959 macro_recall=0.997619; deep_trained_orig_only: total=490 correct=489 acc=0.997959 macro_recall=0.997619",
+      "evidence": {
+        "flip_counts": {
+          "trad_wrong_deep_right": 40,
+          "trad_right_deep_wrong": 1,
+          "both_right": 449,
+          "both_wrong": 0
+        }
+      }
+    },
+    {
+      "name": "figures_300dpi_non_empty",
+      "passed": true,
+      "detail": "checked 12 PNGs, all 300 dpi and non-empty=True",
+      "evidence": [
+        {
+          "path": "artifacts\\evidence\\fig1_system_flow.png",
+          "size": [
+            4245,
+            2647
+          ],
+          "dpi": [
+            299.9994,
+            299.9994
+          ],
+          "bytes": 773799,
+          "ok": true
+        },
+        {
+          "path": "artifacts\\evidence\\fig2_exp2_bench.png",
+          "size": [
+            5277,
+            5534
+          ],
+          "dpi": [
+            299.9994,
+            299.9994
+          ],
+          "bytes": 981209,
+          "ok": true
+        },
+        {
+          "path": "artifacts\\evidence\\fig3_single_prediction.png",
+          "size": [
+            4788,
+            2812
+          ],
+          "dpi": [
+            299.9994,
+            299.9994
+          ],
+          "bytes": 3156883,
+          "ok": true
+        },
+        {
+          "path": "artifacts\\evidence\\fig_confusion_pair.png",
+          "size": [
+            4008,
+            1923
+          ],
+          "dpi": [
+            299.9994,
+            299.9994
+          ],
+          "bytes": 325033,
+          "ok": true
+        },
+        {
+          "path": "artifacts\\evidence\\fig_exp1_accuracy.png",
+          "size": [
+            3984,
+            1997
+          ],
+          "dpi": [
+            299.9994,
+            299.9994
+          ],
+          "bytes": 250511,
+          "ok": true
+        },
+        {
+          "path": "artifacts\\evidence\\figA1_ae_flow.png",
+          "size": [
+            4128,
+            2416
+          ],
+          "dpi": [
+            299.9994,
+            299.9994
+          ],
+          "bytes": 523749,
+          "ok": true
+        },
+        {
+          "path": "artifacts\\evidence\\figS1_balltree_state.png",
+          "size": [
+            7001,
+            2612
+          ],
+          "dpi": [
+            299.9994,
+            299.9994
+          ],
+          "bytes": 766343,
+          "ok": true
+        },
+        {
+          "path": "artifacts\\evidence\\figS2_heap_state.png",
+          "size": [
+            4189,
+            2607
+          ],
+          "dpi": [
+            299.9994,
+            299.9994
+          ],
+          "bytes": 437507,
+          "ok": true
+        },
+        {
+          "path": "artifacts\\exp1\\figures\\fig_confusion_pair.png",
+          "size": [
+            4008,
+            1923
+          ],
+          "dpi": [
+            299.9994,
+            299.9994
+          ],
+          "bytes": 325033,
+          "ok": true
+        },
+        {
+          "path": "artifacts\\exp1\\figures\\fig_exp1_accuracy.png",
+          "size": [
+            3984,
+            1997
+          ],
+          "dpi": [
+            299.9994,
+            299.9994
+          ],
+          "bytes": 250511,
+          "ok": true
+        },
+        {
+          "path": "artifacts\\exp2\\figures\\fig2_exp2_bench.png",
+          "size": [
+            5277,
+            5534
+          ],
+          "dpi": [
+            299.9994,
+            299.9994
+          ],
+          "bytes": 981209,
+          "ok": true
+        },
+        {
+          "path": "artifacts\\predict_one\\fig3_single_prediction.png",
+          "size": [
+            4788,
+            2812
+          ],
+          "dpi": [
+            299.9994,
+            299.9994
+          ],
+          "bytes": 3156883,
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "timestamp": "2026-12-29 13:33:54"
+}

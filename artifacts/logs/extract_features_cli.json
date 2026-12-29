@@ -1,0 +1,122 @@
+{
+  "command": "extract-features",
+  "ok": true,
+  "track": "all",
+  "results": {
+    "traditional": {
+      "out_bank": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\features\\traditional\\features_traditional64.bin",
+      "audit_json": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\features\\traditional\\feature_audit_traditional.json",
+      "audit": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "row_count_matches_manifest",
+            "passed": true,
+            "detail": "rows=9321 expected_rows=9321"
+          },
+          {
+            "name": "sample_id_unique",
+            "passed": true,
+            "detail": "unique=9321 total=9321"
+          },
+          {
+            "name": "dim_matches_nominal",
+            "passed": true,
+            "detail": "dim=64 expected=64"
+          },
+          {
+            "name": "no_nan_or_inf",
+            "passed": true,
+            "detail": "nan=0 inf=0"
+          },
+          {
+            "name": "no_zero_norm_rows",
+            "passed": true,
+            "detail": "min_norm=56.342973 max_norm=99.860439"
+          }
+        ]
+      },
+      "num_samples": 9321,
+      "feat_dim": 64,
+      "elapsed_sec": 177.01251459999912
+    },
+    "deep-trained": {
+      "track": "deep-trained",
+      "track_id": 3,
+      "out_bank": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\features\\deep_trained\\features_deep_trained256.bin",
+      "audit_json": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\features\\deep_trained\\feature_audit_deep_trained.json",
+      "audit": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "row_count_matches_manifest",
+            "passed": true,
+            "detail": "rows=9321 expected_rows=9321"
+          },
+          {
+            "name": "sample_id_unique",
+            "passed": true,
+            "detail": "unique=9321 total=9321"
+          },
+          {
+            "name": "dim_matches_nominal",
+            "passed": true,
+            "detail": "dim=256 expected=256"
+          },
+          {
+            "name": "no_nan_or_inf",
+            "passed": true,
+            "detail": "nan=0 inf=0"
+          },
+          {
+            "name": "no_zero_norm_rows",
+            "passed": true,
+            "detail": "min_norm=1.000000 max_norm=1.000000 unit_range_ok=True"
+          }
+        ]
+      },
+      "num_samples": 9321,
+      "feat_dim": 256,
+      "elapsed_sec": 83.68091299999651
+    },
+    "deep-frozen": {
+      "track": "deep-frozen",
+      "track_id": 2,
+      "out_bank": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\features\\deep_frozen\\features_deep_frozen768.bin",
+      "audit_json": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\features\\deep_frozen\\feature_audit_deep_frozen.json",
+      "audit": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "row_count_matches_manifest",
+            "passed": true,
+            "detail": "rows=9321 expected_rows=9321"
+          },
+          {
+            "name": "sample_id_unique",
+            "passed": true,
+            "detail": "unique=9321 total=9321"
+          },
+          {
+            "name": "dim_matches_nominal",
+            "passed": true,
+            "detail": "dim=768 expected=768"
+          },
+          {
+            "name": "no_nan_or_inf",
+            "passed": true,
+            "detail": "nan=0 inf=0"
+          },
+          {
+            "name": "no_zero_norm_rows",
+            "passed": true,
+            "detail": "min_norm=10.643577 max_norm=22.405474"
+          }
+        ]
+      },
+      "num_samples": 9321,
+      "feat_dim": 768,
+      "elapsed_sec": 81.78053989999898
+    }
+  }
+}

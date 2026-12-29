@@ -1,0 +1,108 @@
+{
+  "command": "predict-batch",
+  "ok": true,
+  "out_dir": "artifacts\\predict_batch",
+  "pred_csv": "artifacts\\predict_batch\\pred_test.csv",
+  "cm_csv": "artifacts\\predict_batch\\confusion_matrix_test.csv",
+  "misclassified_csv": "artifacts\\predict_batch\\misclassified_test.csv",
+  "graph_json": "artifacts\\predict_batch\\confusion_graph.json",
+  "pair_csv": "artifacts\\predict_batch\\filter_pair_4_3.csv",
+  "total": 490,
+  "correct": 489,
+  "accuracy": 0.9979591836734694,
+  "confusion_matrix": [
+    [
+      67,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      63,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      142,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      134,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      83
+    ]
+  ],
+  "row_totals": [
+    67,
+    63,
+    142,
+    134,
+    84
+  ],
+  "per_class_recall": [
+    1,
+    1,
+    1,
+    1,
+    0.9880952380952381
+  ],
+  "graph_summary": {
+    "num_edges": 1,
+    "total_misclassified": 1,
+    "conservation_ok": true,
+    "top_edges": [
+      {
+        "from": 4,
+        "to": 3,
+        "weight": 1
+      }
+    ],
+    "mutual_pairs": null
+  },
+  "cm_verification": {
+    "manifest_test_counts": [
+      67,
+      63,
+      142,
+      134,
+      84
+    ],
+    "manifest_test_total": 490,
+    "cm_row_totals": [
+      67,
+      63,
+      142,
+      134,
+      84
+    ],
+    "cm_total": 490,
+    "cm_correct": 489,
+    "accuracy_from_cm": 0.9979591836734694,
+    "accuracy_reported": 0.9979591836734694,
+    "checks": {
+      "row_totals_match_manifest_test": true,
+      "total_matches_manifest_test": true,
+      "accuracy_matches_cm": true,
+      "graph_conservation_ok": true,
+      "graph_misclassified_matches_cm": true
+    },
+    "passed": true
+  },
+  "online_offline_json": "artifacts\\predict_batch\\online_offline_consistency.json",
+  "online_offline_passed": true
+}

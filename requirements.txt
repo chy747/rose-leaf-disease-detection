@@ -1,0 +1,15 @@
+# 玫瑰花叶病虫害检测系统 Python 依赖
+# 实测环境：Python 3.12.14, Windows 11 x64 + NVIDIA RTX 5070 12GB CUDA 12.8
+#（另已验证 WSL Ubuntu GCC 15.2 + ASan/UBSan 运行 C11 引擎）
+numpy==2.3.5
+pillow==12.3.0
+matplotlib==3.11.2
+scipy==1.18.1
+pandas==3.0.1
+scikit-image==0.26.0
+# GPU 全微调主模式（RTX 50 系需要 CUDA 12.8 构建；安装命令见 README）
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+# CPU 兜底（--train-mode neck-only 在纯 CPU 上同样可运行）：torch==2.16.0 / torchvision==0.29.2（PyPI CPU 构建）
+# 测试工具
+pytest

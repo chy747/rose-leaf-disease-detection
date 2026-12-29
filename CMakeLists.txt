@@ -1,0 +1,61 @@
+cmake_minimum_required(VERSION 3.16)
+project(rose_engine C)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+
+option(ROSE_SANITIZE "Enable AddressSanitizer + UndefinedBehaviorSanitizer" OFF)
+
+set(ROSE_CORE_SOURCES
+    c/src/rose_label_map.c
+    c/src/rose_confusion.c
+    c/src/rose_platform.c
+    c/src/rose_seqlist.c
+    c/src/rose_hash.c
+    c/src/rose_scaler.c
+    c/src/rose_heap.c
+    c/src/rose_balltree.c
+    c/src/rose_graph.c
+    c/src/rose_bank.c
+    c/src/rose_engine.c
+    c/src/rose_tests.c
+    c/src/rose_ae.c
+)
+
+add_library(rosecore STATIC ${ROSE_CORE_SOURCES})
+target_include_directories(rosecore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/c/include)
+
+if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(rosecore PRIVATE
+        -O2 -Wall -Wextra -Wpedantic -Wvla -Werror
+        -finput-charset=UTF-8 -fexec-charset=UTF-8)
+    if(MINGW)
+        target_compile_options(rosecore PRIVATE -D__USE_MINGW_ANSI_STDIO=1)
+    endif()
+endif()
+
+if(ROSE_SANITIZE)
+    if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(rosecore PUBLIC -fsanitize=address,undefined -fno-omit-frame-pointer -g)
+        target_link_options(rosecore PUBLIC -fsanitize=address,undefined)
+    endif()
+endif()
+
+add_executable(rose_engine c/cli/rose_engine_main.c)
+target_link_libraries(rose_engine PRIVATE rosecore)
+if(UNIX AND NOT APPLE)
+    target_link_libraries(rose_engine PRIVATE m)
+endif()
+if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(rose_engine PRIVATE
+        -O2 -Wall -Wextra -Wpedantic -Wvla -Werror
+        -finput-charset=UTF-8 -fexec-charset=UTF-8)
+    if(MINGW)
+        target_compile_options(rose_engine PRIVATE -D__USE_MINGW_ANSI_STDIO=1)
+    endif()
+endif()
+if(ROSE_SANITIZE AND CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(rose_engine PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -g)
+    target_link_options(rose_engine PRIVATE -fsanitize=address,undefined)
+endif()

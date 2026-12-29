@@ -1,0 +1,458 @@
+{
+  "experiment": "leaf_size_sweep",
+  "engine": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\build\\rose_engine.exe",
+  "bank": "artifacts\\features\\deep_trained\\features_deep_trained256.bin",
+  "scaler": "artifacts\\validate\\scaler.bin",
+  "k": 1,
+  "beta": 0.0,
+  "trials": 3,
+  "sizes_arg": "500",
+  "leaf_sizes": [
+    4,
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "rows": [
+    {
+      "leaf_size": 4,
+      "trials": 3,
+      "k": 1,
+      "beta": 0.0,
+      "n_train": 8585,
+      "n_test_queries": 490,
+      "raw_bench_json": "artifacts\\optimization\\leaf_raw\\bench_leaf4.json",
+      "engine_stdout": "{\"command\":\"bench\",\"ok\":true,\"status\":0,\"out\":\"artifacts\\\\optimization\\\\leaf_raw\\\\bench_leaf4.json\",\"linear_median_ms\":430.85590000450611,\"balltree_median_ms\":65.471200004220009,\"linear_avg_dist_calcs\":8585,\"balltree_avg_dist_calcs\":754.18979591836739,\"prune_rate\":0.34788051617978549,\"equivalence_gate\":\"PASS\"}",
+      "wall_seconds": 7.371043920516968,
+      "linear_trials_ms": [
+        433.29549999535084,
+        430.8559000045061,
+        427.5958000048995
+      ],
+      "linear_median_ms": 430.8559000045061,
+      "linear_mean_ms": 430.5824000015855,
+      "balltree_trials_ms": [
+        65.23849999904633,
+        65.47120000422001,
+        66.04109999537468
+      ],
+      "balltree_median_ms": 65.47120000422001,
+      "balltree_mean_ms": 65.583599999547,
+      "balltree_avg_ms_per_query": 0.1336146938861633,
+      "speedup_linear_over_balltree": 6.580846234324938,
+      "linear_avg_dist_calcs": 8585.0,
+      "balltree_avg_dist_calcs": 754.1897959183674,
+      "distance_reduction_factor": 11.38307631111099,
+      "total_dist_calcs_linear": 4206650,
+      "total_dist_calcs_balltree": 369553,
+      "balltree_nodes_visited": 264404,
+      "balltree_nodes_pruned": 91981,
+      "balltree_points_pruned_annular": 26520,
+      "balltree_prune_rate": 0.3478805161797855,
+      "balltree_comparisons": 230099,
+      "linear_comparisons": 4331600,
+      "balltree_swaps_or_moves": 2512,
+      "linear_swaps_or_moves": 8305,
+      "preprocess_ms": 0.1370999962091446,
+      "index_build_ms": 109.1246000006795,
+      "index_build_ms_balltree": 109.1246000006795,
+      "index_build_ms_linear": 0.0,
+      "equivalence_gate": {
+        "passed": true,
+        "samples_checked": 490,
+        "differences": 0,
+        "max_distance_diff": 0.0,
+        "modes": [
+          "linear",
+          "balltree",
+          "fullsort"
+        ]
+      },
+      "memory_shared_base_bytes": 9600694,
+      "memory_balltree_total_extra_bytes": 34226256,
+      "memory_index_total_extra_bytes": 43625240,
+      "scaling_sizes": [
+        500,
+        8585
+      ]
+    },
+    {
+      "leaf_size": 8,
+      "trials": 3,
+      "k": 1,
+      "beta": 0.0,
+      "n_train": 8585,
+      "n_test_queries": 490,
+      "raw_bench_json": "artifacts\\optimization\\leaf_raw\\bench_leaf8.json",
+      "engine_stdout": "{\"command\":\"bench\",\"ok\":true,\"status\":0,\"out\":\"artifacts\\\\optimization\\\\leaf_raw\\\\bench_leaf8.json\",\"linear_median_ms\":422.29380000382662,\"balltree_median_ms\":54.942999996244907,\"linear_avg_dist_calcs\":8585,\"balltree_avg_dist_calcs\":719.23673469387757,\"prune_rate\":0.27633110349703593,\"equivalence_gate\":\"PASS\"}",
+      "wall_seconds": 7.305884122848511,
+      "linear_trials_ms": [
+        427.1832999959588,
+        422.2938000038266,
+        417.87520000338554
+      ],
+      "linear_median_ms": 422.2938000038266,
+      "linear_mean_ms": 422.45076666772366,
+      "balltree_trials_ms": [
+        53.93470000475645,
+        54.94299999624491,
+        56.16879999637604
+      ],
+      "balltree_median_ms": 54.94299999624491,
+      "balltree_mean_ms": 55.0154999991258,
+      "balltree_avg_ms_per_query": 0.11212857142090797,
+      "speedup_linear_over_balltree": 7.686034618289653,
+      "linear_avg_dist_calcs": 8585.0,
+      "balltree_avg_dist_calcs": 719.2367346938776,
+      "distance_reduction_factor": 11.936264634277833,
+      "total_dist_calcs_linear": 4206650,
+      "total_dist_calcs_balltree": 352426,
+      "balltree_nodes_visited": 183870,
+      "balltree_nodes_pruned": 50809,
+      "balltree_points_pruned_annular": 65881,
+      "balltree_prune_rate": 0.27633110349703593,
+      "balltree_comparisons": 293506,
+      "linear_comparisons": 4331600,
+      "balltree_swaps_or_moves": 2728,
+      "linear_swaps_or_moves": 8305,
+      "preprocess_ms": 0.129100002348423,
+      "index_build_ms": 102.37060000002384,
+      "index_build_ms_balltree": 102.37060000002384,
+      "index_build_ms_linear": 0.0,
+      "equivalence_gate": {
+        "passed": true,
+        "samples_checked": 490,
+        "differences": 0,
+        "max_distance_diff": 0.0,
+        "modes": [
+          "linear",
+          "balltree",
+          "fullsort"
+        ]
+      },
+      "memory_shared_base_bytes": 9600694,
+      "memory_balltree_total_extra_bytes": 25641040,
+      "memory_index_total_extra_bytes": 35040024,
+      "scaling_sizes": [
+        500,
+        8585
+      ]
+    },
+    {
+      "leaf_size": 16,
+      "trials": 3,
+      "k": 1,
+      "beta": 0.0,
+      "n_train": 8585,
+      "n_test_queries": 490,
+      "raw_bench_json": "artifacts\\optimization\\leaf_raw\\bench_leaf16.json",
+      "engine_stdout": "{\"command\":\"bench\",\"ok\":true,\"status\":0,\"out\":\"artifacts\\\\optimization\\\\leaf_raw\\\\bench_leaf16.json\",\"linear_median_ms\":427.89249999821186,\"balltree_median_ms\":47.652000002563,\"linear_avg_dist_calcs\":8585,\"balltree_avg_dist_calcs\":703.36122448979597,\"prune_rate\":0.23226641486088273,\"equivalence_gate\":\"PASS\"}",
+      "wall_seconds": 7.177150726318359,
+      "linear_trials_ms": [
+        426.94990000128746,
+        428.22820000350475,
+        427.89249999821186
+      ],
+      "linear_median_ms": 427.89249999821186,
+      "linear_mean_ms": 427.69020000100136,
+      "balltree_trials_ms": [
+        47.94200000166893,
+        47.652000002563,
+        47.07000000029802
+      ],
+      "balltree_median_ms": 47.652000002563,
+      "balltree_mean_ms": 47.55466666817665,
+      "balltree_avg_ms_per_query": 0.09724897959706735,
+      "speedup_linear_over_balltree": 8.979528665642519,
+      "linear_avg_dist_calcs": 8585.0,
+      "balltree_avg_dist_calcs": 703.361224489796,
+      "distance_reduction_factor": 12.205677113104132,
+      "total_dist_calcs_linear": 4206650,
+      "total_dist_calcs_balltree": 344647,
+      "balltree_nodes_visited": 122846,
+      "balltree_nodes_pruned": 28533,
+      "balltree_points_pruned_annular": 114293,
+      "balltree_prune_rate": 0.23226641486088273,
+      "balltree_comparisons": 346751,
+      "linear_comparisons": 4331600,
+      "balltree_swaps_or_moves": 2939,
+      "linear_swaps_or_moves": 8305,
+      "preprocess_ms": 0.14140000194311142,
+      "index_build_ms": 96.09560000151396,
+      "index_build_ms_balltree": 96.09560000151396,
+      "index_build_ms_linear": 0.0,
+      "equivalence_gate": {
+        "passed": true,
+        "samples_checked": 490,
+        "differences": 0,
+        "max_distance_diff": 0.0,
+        "modes": [
+          "linear",
+          "balltree",
+          "fullsort"
+        ]
+      },
+      "memory_shared_base_bytes": 9600694,
+      "memory_balltree_total_extra_bytes": 21348432,
+      "memory_index_total_extra_bytes": 30747416,
+      "scaling_sizes": [
+        500,
+        8585
+      ]
+    },
+    {
+      "leaf_size": 32,
+      "trials": 3,
+      "k": 1,
+      "beta": 0.0,
+      "n_train": 8585,
+      "n_test_queries": 490,
+      "raw_bench_json": "artifacts\\optimization\\leaf_raw\\bench_leaf32.json",
+      "engine_stdout": "{\"command\":\"bench\",\"ok\":true,\"status\":0,\"out\":\"artifacts\\\\optimization\\\\leaf_raw\\\\bench_leaf32.json\",\"linear_median_ms\":435.11450000107288,\"balltree_median_ms\":45.250200003385544,\"linear_avg_dist_calcs\":8585,\"balltree_avg_dist_calcs\":711.45714285714291,\"prune_rate\":0.19789209149656375,\"equivalence_gate\":\"PASS\"}",
+      "wall_seconds": 7.22637677192688,
+      "linear_trials_ms": [
+        441.88239999860525,
+        435.1145000010729,
+        431.64209999889135
+      ],
+      "linear_median_ms": 435.1145000010729,
+      "linear_mean_ms": 436.21299999952316,
+      "balltree_trials_ms": [
+        47.778399996459484,
+        45.250200003385544,
+        44.44929999858141
+      ],
+      "balltree_median_ms": 45.250200003385544,
+      "balltree_mean_ms": 45.82596666614214,
+      "balltree_avg_ms_per_query": 0.09234734694568478,
+      "speedup_linear_over_balltree": 9.615747554011216,
+      "linear_avg_dist_calcs": 8585.0,
+      "balltree_avg_dist_calcs": 711.4571428571429,
+      "distance_reduction_factor": 12.066784466487288,
+      "total_dist_calcs_linear": 4206650,
+      "total_dist_calcs_balltree": 348614,
+      "balltree_nodes_visited": 77992,
+      "balltree_nodes_pruned": 15434,
+      "balltree_points_pruned_annular": 185246,
+      "balltree_prune_rate": 0.19789209149656375,
+      "balltree_comparisons": 395572,
+      "linear_comparisons": 4331600,
+      "balltree_swaps_or_moves": 3046,
+      "linear_swaps_or_moves": 8305,
+      "preprocess_ms": 0.13230000436306,
+      "index_build_ms": 92.78779999911785,
+      "index_build_ms_balltree": 92.78779999911785,
+      "index_build_ms_linear": 0.0,
+      "equivalence_gate": {
+        "passed": true,
+        "samples_checked": 490,
+        "differences": 0,
+        "max_distance_diff": 0.0,
+        "modes": [
+          "linear",
+          "balltree",
+          "fullsort"
+        ]
+      },
+      "memory_shared_base_bytes": 9600694,
+      "memory_balltree_total_extra_bytes": 19202128,
+      "memory_index_total_extra_bytes": 28601112,
+      "scaling_sizes": [
+        500,
+        8585
+      ]
+    },
+    {
+      "leaf_size": 64,
+      "trials": 3,
+      "k": 1,
+      "beta": 0.0,
+      "n_train": 8585,
+      "n_test_queries": 490,
+      "raw_bench_json": "artifacts\\optimization\\leaf_raw\\bench_leaf64.json",
+      "engine_stdout": "{\"command\":\"bench\",\"ok\":true,\"status\":0,\"out\":\"artifacts\\\\optimization\\\\leaf_raw\\\\bench_leaf64.json\",\"linear_median_ms\":431.58510000258684,\"balltree_median_ms\":43.199500001966953,\"linear_avg_dist_calcs\":8585,\"balltree_avg_dist_calcs\":740.70204081632653,\"prune_rate\":0.16664544605721077,\"equivalence_gate\":\"PASS\"}",
+      "wall_seconds": 7.13176965713501,
+      "linear_trials_ms": [
+        434.40770000219345,
+        431.58510000258684,
+        422.7799000069499
+      ],
+      "linear_median_ms": 431.58510000258684,
+      "linear_mean_ms": 429.59090000391006,
+      "balltree_trials_ms": [
+        44.33520000427961,
+        43.15209999680519,
+        43.19950000196695
+      ],
+      "balltree_median_ms": 43.19950000196695,
+      "balltree_mean_ms": 43.56226666768392,
+      "balltree_avg_ms_per_query": 0.08816224490197337,
+      "speedup_linear_over_balltree": 9.990511463858054,
+      "linear_avg_dist_calcs": 8585.0,
+      "balltree_avg_dist_calcs": 740.7020408163265,
+      "distance_reduction_factor": 11.590355536942338,
+      "total_dist_calcs_linear": 4206650,
+      "total_dist_calcs_balltree": 362944,
+      "balltree_nodes_visited": 47124,
+      "balltree_nodes_pruned": 7853,
+      "balltree_points_pruned_annular": 269916,
+      "balltree_prune_rate": 0.16664544605721077,
+      "balltree_comparisons": 440770,
+      "linear_comparisons": 4331600,
+      "balltree_swaps_or_moves": 3426,
+      "linear_swaps_or_moves": 8305,
+      "preprocess_ms": 0.12080000340938568,
+      "index_build_ms": 83.52430000156164,
+      "index_build_ms_balltree": 83.52430000156164,
+      "index_build_ms_linear": 0.0,
+      "equivalence_gate": {
+        "passed": true,
+        "samples_checked": 490,
+        "differences": 0,
+        "max_distance_diff": 0.0,
+        "modes": [
+          "linear",
+          "balltree",
+          "fullsort"
+        ]
+      },
+      "memory_shared_base_bytes": 9600694,
+      "memory_balltree_total_extra_bytes": 18128976,
+      "memory_index_total_extra_bytes": 27527960,
+      "scaling_sizes": [
+        500,
+        8585
+      ]
+    },
+    {
+      "leaf_size": 128,
+      "trials": 3,
+      "k": 1,
+      "beta": 0.0,
+      "n_train": 8585,
+      "n_test_queries": 490,
+      "raw_bench_json": "artifacts\\optimization\\leaf_raw\\bench_leaf128.json",
+      "engine_stdout": "{\"command\":\"bench\",\"ok\":true,\"status\":0,\"out\":\"artifacts\\\\optimization\\\\leaf_raw\\\\bench_leaf128.json\",\"linear_median_ms\":423.26579999923706,\"balltree_median_ms\":45.861400000751019,\"linear_avg_dist_calcs\":8585,\"balltree_avg_dist_calcs\":794.95102040816323,\"prune_rate\":0.1531029855753103,\"equivalence_gate\":\"PASS\"}",
+      "wall_seconds": 7.0858001708984375,
+      "linear_trials_ms": [
+        422.0486000031233,
+        423.45199999958277,
+        423.26579999923706
+      ],
+      "linear_median_ms": 423.26579999923706,
+      "linear_mean_ms": 422.92213333398104,
+      "balltree_trials_ms": [
+        45.86140000075102,
+        46.51810000091791,
+        44.4987999945879
+      ],
+      "balltree_median_ms": 45.86140000075102,
+      "balltree_mean_ms": 45.626099998752274,
+      "balltree_avg_ms_per_query": 0.09359469387908372,
+      "speedup_linear_over_balltree": 9.22923853158224,
+      "linear_avg_dist_calcs": 8585.0,
+      "balltree_avg_dist_calcs": 794.9510204081632,
+      "distance_reduction_factor": 10.799407484994584,
+      "total_dist_calcs_linear": 4206650,
+      "total_dist_calcs_balltree": 389526,
+      "balltree_nodes_visited": 29810,
+      "balltree_nodes_pruned": 4564,
+      "balltree_points_pruned_annular": 329890,
+      "balltree_prune_rate": 0.1531029855753103,
+      "balltree_comparisons": 484666,
+      "linear_comparisons": 4331600,
+      "balltree_swaps_or_moves": 3505,
+      "linear_swaps_or_moves": 8305,
+      "preprocess_ms": 0.13430000096559525,
+      "index_build_ms": 76.52829999476671,
+      "index_build_ms_balltree": 76.52829999476671,
+      "index_build_ms_linear": 0.0,
+      "equivalence_gate": {
+        "passed": true,
+        "samples_checked": 490,
+        "differences": 0,
+        "max_distance_diff": 0.0,
+        "modes": [
+          "linear",
+          "balltree",
+          "fullsort"
+        ]
+      },
+      "memory_shared_base_bytes": 9600694,
+      "memory_balltree_total_extra_bytes": 18128976,
+      "memory_index_total_extra_bytes": 27527960,
+      "scaling_sizes": [
+        500,
+        8585
+      ]
+    }
+  ],
+  "fastest_leaf_size_observed": 64,
+  "fastest_balltree_median_ms": 43.19950000196695,
+  "default_leaf_size_row": {
+    "leaf_size": 16,
+    "trials": 3,
+    "k": 1,
+    "beta": 0.0,
+    "n_train": 8585,
+    "n_test_queries": 490,
+    "raw_bench_json": "artifacts\\optimization\\leaf_raw\\bench_leaf16.json",
+    "engine_stdout": "{\"command\":\"bench\",\"ok\":true,\"status\":0,\"out\":\"artifacts\\\\optimization\\\\leaf_raw\\\\bench_leaf16.json\",\"linear_median_ms\":427.89249999821186,\"balltree_median_ms\":47.652000002563,\"linear_avg_dist_calcs\":8585,\"balltree_avg_dist_calcs\":703.36122448979597,\"prune_rate\":0.23226641486088273,\"equivalence_gate\":\"PASS\"}",
+    "wall_seconds": 7.177150726318359,
+    "linear_trials_ms": [
+      426.94990000128746,
+      428.22820000350475,
+      427.89249999821186
+    ],
+    "linear_median_ms": 427.89249999821186,
+    "linear_mean_ms": 427.69020000100136,
+    "balltree_trials_ms": [
+      47.94200000166893,
+      47.652000002563,
+      47.07000000029802
+    ],
+    "balltree_median_ms": 47.652000002563,
+    "balltree_mean_ms": 47.55466666817665,
+    "balltree_avg_ms_per_query": 0.09724897959706735,
+    "speedup_linear_over_balltree": 8.979528665642519,
+    "linear_avg_dist_calcs": 8585.0,
+    "balltree_avg_dist_calcs": 703.361224489796,
+    "distance_reduction_factor": 12.205677113104132,
+    "total_dist_calcs_linear": 4206650,
+    "total_dist_calcs_balltree": 344647,
+    "balltree_nodes_visited": 122846,
+    "balltree_nodes_pruned": 28533,
+    "balltree_points_pruned_annular": 114293,
+    "balltree_prune_rate": 0.23226641486088273,
+    "balltree_comparisons": 346751,
+    "linear_comparisons": 4331600,
+    "balltree_swaps_or_moves": 2939,
+    "linear_swaps_or_moves": 8305,
+    "preprocess_ms": 0.14140000194311142,
+    "index_build_ms": 96.09560000151396,
+    "index_build_ms_balltree": 96.09560000151396,
+    "index_build_ms_linear": 0.0,
+    "equivalence_gate": {
+      "passed": true,
+      "samples_checked": 490,
+      "differences": 0,
+      "max_distance_diff": 0.0,
+      "modes": [
+        "linear",
+        "balltree",
+        "fullsort"
+      ]
+    },
+    "memory_shared_base_bytes": 9600694,
+    "memory_balltree_total_extra_bytes": 21348432,
+    "memory_index_total_extra_bytes": 30747416,
+    "scaling_sizes": [
+      500,
+      8585
+    ]
+  },
+  "all_equivalence_gates_passed": true,
+  "note": "Latency is wall-clock from the native C11 engine (3 trials, median). Latency is machine- and load-dependent; distance/visit/prune counters are deterministic."
+}

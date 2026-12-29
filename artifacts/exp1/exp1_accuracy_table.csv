@@ -1,0 +1,5 @@
+track,label,feat_dim,include_aug,total,correct,accuracy,macro_recall
+traditional,传统特征（64 维）,64,1,490,450,0.918367,0.910259
+deep_frozen,冻结预训练 ConvNeXt-Tiny（768 维，未微调基线）,768,1,490,481,0.981633,0.978536
+deep_trained,数据集微调深度度量特征（256 维，仅训练集 5× 增强）,256,1,490,489,0.997959,0.997619
+deep_trained_orig_only,深度度量特征（256 维，仅原图检索库，无 5× 增强）,256,0,490,489,0.997959,0.997619

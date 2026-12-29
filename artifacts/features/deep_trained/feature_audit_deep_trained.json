@@ -1,0 +1,43 @@
+{
+  "format": "ROSE_FEATURE_AUDIT_V1",
+  "track": "deep-trained",
+  "track_name": "deep_trained",
+  "track_id": 3,
+  "feat_dim": 256,
+  "num_samples": 9321,
+  "out_bank": "features_deep_trained256.bin",
+  "encoder_ckpt": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\train_encoder\\models\\metric_encoder_convnext_tiny.pt",
+  "encoder_sha256": "0e2ec8067f5be8767ea4d47b957d10bdacb1a63cc839afcc0a0917ff1d5e4a1a",
+  "audit": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "row_count_matches_manifest",
+        "passed": true,
+        "detail": "rows=9321 expected_rows=9321"
+      },
+      {
+        "name": "sample_id_unique",
+        "passed": true,
+        "detail": "unique=9321 total=9321"
+      },
+      {
+        "name": "dim_matches_nominal",
+        "passed": true,
+        "detail": "dim=256 expected=256"
+      },
+      {
+        "name": "no_nan_or_inf",
+        "passed": true,
+        "detail": "nan=0 inf=0"
+      },
+      {
+        "name": "no_zero_norm_rows",
+        "passed": true,
+        "detail": "min_norm=1.000000 max_norm=1.000000 unit_range_ok=True"
+      }
+    ]
+  },
+  "passed": true,
+  "created_at": "2026-12-28T18:19:46.859274+00:00"
+}

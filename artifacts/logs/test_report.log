@@ -1,0 +1,13 @@
+test_real_artifacts_dashboard (__main__.ReportRealArtifactsTests.test_real_artifacts_dashboard) ... ok
+test_cli_default_out_path (__main__.ReportSyntheticTests.test_cli_default_out_path) ... ok
+test_cli_json_summary (__main__.ReportSyntheticTests.test_cli_json_summary) ... ok
+test_collect_preserves_raw_values (__main__.ReportSyntheticTests.test_collect_preserves_raw_values) ... ok
+test_no_hardcoded_absolute_paths_in_sources (__main__.ReportSyntheticTests.test_no_hardcoded_absolute_paths_in_sources) ... ok
+test_nonexistent_artifacts_dir_does_not_crash (__main__.ReportSyntheticTests.test_nonexistent_artifacts_dir_does_not_crash) ... ok
+test_synthetic_dashboard_structure_and_missing_tolerance (__main__.ReportSyntheticTests.test_synthetic_dashboard_structure_and_missing_tolerance) ... ok
+test_synthetic_optional_reports_and_dist_status (__main__.ReportSyntheticTests.test_synthetic_optional_reports_and_dist_status) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.077s
+
+OK

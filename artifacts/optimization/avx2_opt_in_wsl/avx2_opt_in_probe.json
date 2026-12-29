@@ -1,0 +1,241 @@
+{
+  "experiment": "avx2_opt_in_probe",
+  "generated_at": "2026-12-28T21:30:08Z",
+  "repo_root": "/mnt/c/Users/13998/OneDrive/Desktop/123",
+  "out_dir": "artifacts/optimization/avx2_opt_in_wsl",
+  "platform": "linux",
+  "is_windows": false,
+  "macro": "ROSE_ENABLE_AVX2_KERNEL=1",
+  "default_has_no_extra_macro": true,
+  "compile": {
+    "default": {
+      "cmd": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wvla",
+        "-Werror",
+        "-finput-charset=UTF-8",
+        "-fexec-charset=UTF-8",
+        "-I/mnt/c/Users/13998/OneDrive/Desktop/123/c/include",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_ae.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_balltree.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_bank.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_confusion.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_engine.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_graph.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_hash.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_heap.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_label_map.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_platform.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_scaler.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_seqlist.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_tests.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/cli/rose_engine_main.c",
+        "-o",
+        "artifacts/optimization/avx2_opt_in_wsl/rose_engine_default",
+        "-lm"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    "avx2_opt_in": {
+      "cmd": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wvla",
+        "-Werror",
+        "-finput-charset=UTF-8",
+        "-fexec-charset=UTF-8",
+        "-I/mnt/c/Users/13998/OneDrive/Desktop/123/c/include",
+        "-DROSE_ENABLE_AVX2_KERNEL=1",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_ae.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_balltree.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_bank.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_confusion.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_engine.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_graph.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_hash.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_heap.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_label_map.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_platform.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_scaler.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_seqlist.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/src/rose_tests.c",
+        "/mnt/c/Users/13998/OneDrive/Desktop/123/c/cli/rose_engine_main.c",
+        "-o",
+        "artifacts/optimization/avx2_opt_in_wsl/rose_engine_avx2",
+        "-lm"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    }
+  },
+  "gcc_version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "default": {
+    "engine_path": "artifacts/optimization/avx2_opt_in_wsl/rose_engine_default",
+    "engine_bytes": 168832,
+    "engine_sha256": "1729cafad56d483fa753d0ad9e104c7d3296dd04aa7906b54c64441a64593ed0",
+    "version": {
+      "command": "version",
+      "ok": true,
+      "version": "1.0.0",
+      "protocol": "ROSE_ENGINE_JSON_V1"
+    },
+    "test_ds_summary": {
+      "total": 34,
+      "passed": 34,
+      "failed": 0
+    },
+    "test_ae": {
+      "k3_pred_label": 1,
+      "k3_pred_zh": "霜霉病",
+      "k1_pred_label": 3,
+      "variant_e15_pred_label": 1,
+      "variant_e15_tie_break_level": 3
+    },
+    "verify_equiv": {
+      "samples_checked": 490,
+      "differences": 0,
+      "prediction_mismatches": 0,
+      "topk_mismatches": 0,
+      "max_distance_diff": 0,
+      "tolerance": 1e-09
+    },
+    "bench_json": "artifacts/optimization/avx2_opt_in_wsl/bench_default.json",
+    "bench": {
+      "linear_median_ms": 453.02031199999874,
+      "linear_trials_ms": [
+        445.67579000000114,
+        454.8700829999998,
+        453.02031199999874
+      ],
+      "balltree_median_ms": 47.43635399999948,
+      "balltree_trials_ms": [
+        48.661363999999594,
+        46.41356799999994,
+        47.43635399999948
+      ],
+      "linear_avg_dist_calcs": 8585,
+      "balltree_avg_dist_calcs": 703.361224489796,
+      "balltree_nodes_visited": 122846,
+      "balltree_nodes_pruned": 28533,
+      "balltree_points_pruned_annular": 114293,
+      "balltree_prune_rate": 0.23226641486088273,
+      "speedup_linear_over_balltree": 9.550066010553923,
+      "index_build_ms": 107.64749499999925,
+      "equivalence_gate": {
+        "passed": true,
+        "samples_checked": 490,
+        "differences": 0,
+        "max_distance_diff": 0.0,
+        "modes": [
+          "linear",
+          "balltree",
+          "fullsort"
+        ]
+      }
+    },
+    "exit_codes": {
+      "version": 0,
+      "test_ds": 0,
+      "test_ae": 0,
+      "verify_equiv": 0,
+      "bench": 0
+    }
+  },
+  "avx2_opt_in": {
+    "engine_path": "artifacts/optimization/avx2_opt_in_wsl/rose_engine_avx2",
+    "engine_bytes": 173096,
+    "engine_sha256": "f64f70bbb6ec694ac9e833cc804ea70f9d38a14a9cfeb9bb8c03759417c0b30b",
+    "version": {
+      "command": "version",
+      "ok": true,
+      "version": "1.0.0",
+      "protocol": "ROSE_ENGINE_JSON_V1"
+    },
+    "test_ds_summary": {
+      "total": 34,
+      "passed": 34,
+      "failed": 0
+    },
+    "test_ae": {
+      "k3_pred_label": 1,
+      "k3_pred_zh": "霜霉病",
+      "k1_pred_label": 3,
+      "variant_e15_pred_label": 1,
+      "variant_e15_tie_break_level": 3
+    },
+    "verify_equiv": {
+      "samples_checked": 490,
+      "differences": 0,
+      "prediction_mismatches": 0,
+      "topk_mismatches": 0,
+      "max_distance_diff": 0,
+      "tolerance": 1e-09
+    },
+    "bench_json": "artifacts/optimization/avx2_opt_in_wsl/bench_avx2.json",
+    "bench": {
+      "linear_median_ms": 164.44460600000093,
+      "linear_trials_ms": [
+        164.57733500000177,
+        162.30365600000005,
+        164.44460600000093
+      ],
+      "balltree_median_ms": 23.291207000002032,
+      "balltree_trials_ms": [
+        23.291207000002032,
+        20.92053699999815,
+        24.04645800000071
+      ],
+      "linear_avg_dist_calcs": 8585,
+      "balltree_avg_dist_calcs": 703.361224489796,
+      "balltree_nodes_visited": 122846,
+      "balltree_nodes_pruned": 28533,
+      "balltree_points_pruned_annular": 114293,
+      "balltree_prune_rate": 0.23226641486088273,
+      "speedup_linear_over_balltree": 7.060372869469005,
+      "index_build_ms": 63.76234399999885,
+      "equivalence_gate": {
+        "passed": true,
+        "samples_checked": 490,
+        "differences": 0,
+        "max_distance_diff": 0.0,
+        "modes": [
+          "linear",
+          "balltree",
+          "fullsort"
+        ]
+      }
+    },
+    "exit_codes": {
+      "version": 0,
+      "test_ds": 0,
+      "test_ae": 0,
+      "verify_equiv": 0,
+      "bench": 0
+    }
+  },
+  "comparison": {
+    "linear_speedup_default_over_avx2": 2.7548505421941063,
+    "balltree_speedup_default_over_avx2": 2.036663621597427,
+    "deterministic_counters_equal": true,
+    "deterministic_keys": [
+      "linear_avg_dist_calcs",
+      "balltree_avg_dist_calcs",
+      "balltree_nodes_visited",
+      "balltree_nodes_pruned",
+      "balltree_points_pruned_annular",
+      "balltree_prune_rate"
+    ],
+    "both_equivalence_gates_passed": true
+  },
+  "conclusion": "AVX2 opt-in kernel is bit-equivalent (0 diffs) and faster; keep default build pure ISO C11, enable only via -DROSE_ENABLE_AVX2_KERNEL=1"
+}

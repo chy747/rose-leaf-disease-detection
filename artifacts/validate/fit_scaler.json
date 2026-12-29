@@ -1,0 +1,24 @@
+{
+  "command": "fit-scaler",
+  "ok": true,
+  "status": 0,
+  "feat_dim": 256,
+  "num_samples_in_bank": 9321,
+  "n_train": 8585,
+  "include_aug": 1,
+  "enable_fisher": 1,
+  "train_class_counts": [
+    1170,
+    1105,
+    2495,
+    2335,
+    1480
+  ],
+  "zero_variance_dims": 0,
+  "fisher_weight_min": 0.4093947777659364,
+  "fisher_weight_max": 1.8053382159946032,
+  "fisher_weight_mean": 0.9635780090468146,
+  "eps_std": 1e-08,
+  "fisher_gamma": 0.25,
+  "out": "artifacts\\validate\\scaler.bin"
+}

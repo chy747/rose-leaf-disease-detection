@@ -1,0 +1,35 @@
+{
+  "command": "dump-vec",
+  "ok": true,
+  "status": 0,
+  "sample_id": 6,
+  "lookup": "scan",
+  "row_idx": 5,
+  "feat_dim": 256,
+  "split": "TEST",
+  "split_id": 2,
+  "label": 0,
+  "label_en": "Black Spot",
+  "label_zh": "黑斑病",
+  "first8": [
+    0.002357003279030323,
+    -0.06910698860883713,
+    -0.08860240131616592,
+    0.07700266689062119,
+    -0.11493662744760513,
+    0.025261089205741882,
+    -0.0633770227432251,
+    0.02755090221762657
+  ],
+  "ops": {
+    "comparisons": 6
+  },
+  "hash_stats": {
+    "bucket_count": 32768,
+    "size": 9321,
+    "load_factor": 0.284454345703125,
+    "collision_count": 1243,
+    "max_chain_len": 4
+  },
+  "seq_size": 9321
+}

@@ -1,0 +1,4 @@
+[channels_last] batch=64 contiguous=99.065 ms channels_last=101.394 ms speedup=0.977x
+[channels_last] batch=1  contiguous=4.472 ms channels_last=4.399 ms speedup=1.017x
+[channels_last] output max abs diff=2.980232e-08 decision=keep default contiguous format (channels_last shows no consistent gain)
+{"out": "artifacts\\optimization\\channels_last_probe.json", "conclusions": {"channels_last_faster_on_both_batch_sizes": false, "decision": "keep default contiguous format (channels_last shows no consistent gain)"}}

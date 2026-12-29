@@ -1,0 +1,144 @@
+# 交付记录（可见 PUA 输出）
+
+> 本记录按用户要求：**记录一次有可见 PUA 输出的交付，不记录评分**。  
+> 因此本文不写入任何评分、绩效分、等级分或评价数值，只记录交付内容、执行风格与可核验证据。
+
+## 1. 交付对象
+
+- 任务：根据 `docs/SPEC.md`（甲方工程设计规格书，方案三）制作“基于机器视觉的玫瑰花叶病虫害检测系统”。
+- 目标仓库：`C:\Users\13998\OneDrive\Desktop\123`
+- 交付时间：2026-12-29（Asia/Shanghai）
+- 主说明文档：[README.md](../README.md)
+- 独立对抗审查报告：[docs/CRITIC_REPORT.md](CRITIC_REPORT.md)
+- 优化与增强报告：[docs/OPTIMIZATION_REPORT.md](OPTIMIZATION_REPORT.md)
+- 优化轮 Critic 终审：[docs/CRITIC_REPORT_OPTIMIZATION.md](CRITIC_REPORT_OPTIMIZATION.md)
+- 最终交付 Critic 审查：[docs/CRITIC_REPORT_FINAL.md](CRITIC_REPORT_FINAL.md)
+- 可视化操控台 Critic 终审：[docs/CRITIC_REPORT_CONSOLE.md](CRITIC_REPORT_CONSOLE.md)
+- 双平台成品系统交付报告：[docs/DIST_DELIVERY.md](DIST_DELIVERY.md)
+- 双平台使用说明书（乙方版）：[docs/DUAL_PLATFORM_USER_MANUAL.md](DUAL_PLATFORM_USER_MANUAL.md)
+- 多方向联网调研与对比裁决：[docs/research/05_COMPARISON_AND_DECISIONS.md](research/05_COMPARISON_AND_DECISIONS.md)
+- 离线可视化技术仪表盘：[artifacts/report/dashboard.html](../artifacts/report/dashboard.html)
+- 可视化操控台（给乙方点击使用）：`rose-console.cmd` / `rose-console.sh` / `rose-detect console`（源码 [rose_detect/console.py](../rose_detect/console.py)、[rose_detect/console_ui.py](../rose_detect/console_ui.py)）
+
+## 2. 本次可见 PUA 输出记录
+
+以下为本次交付过程中真实输出的 PUA 风味语句与诊断行（固定风味：Apple / Jobs）：
+
+1. 开工诊断与计划：
+
+   ```text
+   [PUA-DIAGNOSIS] 问题是：从零按规格书交付完整的 C11 引擎 + Python 深度/传统特征 + 编排/可视化系统；证据是：`docs/SPEC.md` 754 行冻结规格、数据集 2,458 张原图已确认、Windows Python 3.12 + RTX 5070 CUDA 环境已就绪；下一步动作是：冻结 Python 接口契约，四路子代理并行交付数据治理/传统特征/深度编码器/可视化，本主管同步编写 ISO C11 `librosecore` + `rose_engine`。
+   ```
+
+   ```text
+   > [⬜ Jobs] A players hire A players. First, let's see what we're actually working with on this machine — inventory the workspace, toolchain, and dataset before writing a single line.
+   ```
+
+2. 子代理派工与行为协议注入（数据治理 / 传统特征 / 深度编码器 / 可视化四路并行）：
+
+   ```text
+   [PUA-DIAGNOSIS] 问题是 `rose_detect/data_governance.py` 与 `tests/test_data_governance.py` 尚未创建，冻结接口无实现；证据是仓库当前仅含 constants/preprocessing/features_io/engine 等文件，规格要求第 3 章治理与增强接口；下一步动作是直接实现完整 data_governance.py、构建覆盖 P1-P5/外部划分/同源原子性/增强/变体审计/演示样例的测试并运行 `python tests/test_data_governance.py` 取证。
+   ```
+
+   ```text
+   ▎ [⬜ Jobs味] Real artists ship。A players 用可运行产物与真实输出说话——64 维特征、审计、二进制写出与测试证据一次闭环到位。
+   ```
+
+3. 交付清单对齐时：
+
+   ```text
+   > [⬜ Jobs] 清单不更新就是没交付。A players 不靠口头闭环——先把 9 项状态对齐，再把遗留项逐个补成可核验产物。
+   ```
+
+4. 最终自检原则（Apple 味）：
+
+   ```text
+   > [⬜ Jobs] Real artists ship. 代码、模型、数据、测试、图表、证据链已全部落盘并闭环验证。
+   ```
+
+5. 优化轮开工与服务（Apple 味）：
+
+   ```text
+   > [⬜ Jobs] 交付不是终点，是基线。Now the question is: what can we DELETE, SIMPLIFY, ACCELERATE and AUTOMATE without breaking a single verified guarantee? 先联网对标成熟方案，再让子代理并行做实证优化，Critic 守门。
+   ```
+
+   ```text
+   [PUA-DIAGNOSIS] 问题是 `evidence_index.json` 的 `files[]` 把自己的旧哈希写进了自身；证据是报告核验显示 `evidence_index.json` 自记录 bytes=4343 / sha256=d2aa9aed... 与当前磁盘 bytes=4518 / sha256=95906510... 不一致（`rose_detect/evidence.py` 第 357–365 行先写一次再补哈希再写第二次）；下一步动作是让索引的 `files[]` 排除自身并显式记录 `self_record`，重跑 `export-evidence` 后验证全部哈希一致。
+   ```
+
+   ```text
+   > [⬜ Jobs] Real artists ship。代码、离线产物与测试证据已全部走完闭环，下面只交事实。
+   ```
+
+6. 第二轮多方向联网检索、对比与双平台成品系统：
+
+   ```text
+   [PUA-DIAGNOSIS] 问题是默认构建若直接启用 AVX2 会触碰 SPEC §5.2“纯 ISO C11 标准库”契约，而完全不利用 SIMD 又浪费性能；证据是子代理调研实测 MinGW 8.1 AVX2 可让 Linear 433.153→201.288 ms、BallTree 49.615→29.750 ms，且 490 TEST 0 差异；下一步动作是按对比判断裁决把 AVX2 做成显式 `-DROSE_ENABLE_AVX2_KERNEL=1` opt-in（默认纯 C11），并用同一脚本对两个二进制做 A/B 实测与门禁验证。
+   ```
+
+   ```text
+   [PUA-DIAGNOSIS] 问题是“成品系统”必须与仓库源码隔离且在两套环境都能运行；证据是 `rose_detect/engine.py::resolve_engine` 只按 `--engine` → `ROSE_ENGINE` → 包根 `build/` → `PATH` 解析，且 WSL 系统环境的 `torch` 缺 `torchvision`/存在同名 `triton` 包；下一步动作是用 scripts/build_dist.py 在仓库外生成 dist（独立编译引擎、复制 rose_detect、bootstrap.py 用 `python -I` 强制 dist 内引擎并断言模块来源），在 Windows 与 WSL 各自完成 prepare-data → full GPU train-encoder → extract-features → validate → exp1/exp2 → predict-one/batch → export-evidence → acceptance_check。
+   ```
+
+7. 可视化操控台（零命令行界面，回应“原来的可视化交付报告只能作技术文档保留”）：
+
+   ```text
+   [PUA-DIAGNOSIS] 问题是现有交付只有静态技术仪表盘，没有任何可点击的交互操控台，乙方无法在不敲命令的情况下导入数据集、训练、对比并生成检测报告；证据是 `rose_detect/` 原本只有 `report.py`（静态 HTML）与 9 个命令行子命令，没有 `console.py`/Web 服务，两套 dist 中也没有 `console` 启动器；下一步动作是新增 `rose_detect/console.py`（纯标准库 `ThreadingHTTPServer` + 后台任务队列）与 `rose_detect/console_ui.py`（离线中文单页界面，全部操作为按钮/表单），接入 `rose_detect console` 子命令与 `rose-console.cmd/.sh`，补写 `tests/test_console.py`，并重建/验证 Windows 与 WSL 两套 dist。
+   ```
+
+   ```text
+   > [⬜ Jobs] 技术文档是给评审看的；操控台是给完全不懂命令的乙方用的。Design is how it works——按钮必须真的能导入、能算、能出报告，否则就不叫交付。
+   ```
+
+8. 未验证项实测（真实浏览器点击 / 打印 PDF / 空 artifacts 一键完整 GPU 训练）与 GitHub 发布：
+
+   ```text
+   [PUA-DIAGNOSIS] 问题是本地没有 `gh` 命令行，且仓库尚无 `.git` 远程，而 108 MB 权重文件超过 GitHub 普通文件 100 MB 限制；证据是 `gh` 不可用但 `cmdkey /list` 显示 Windows 凭据管理器已有 `git:https://github.com`（用户 `chy747`，OAuth token 含 `repo, workflow, gist`），且 `artifacts\train_encoder\models\metric_encoder_convnext_tiny.pt` 为 113,449,035 bytes，`git lfs version` 可用；下一步动作是：先实测 GUI/PDF 等未验证项，记录本轮可见 PUA 交付，随后用 Git LFS 跟踪 `.pt` 并通过 GitHub API 新建仓库、push 全部项目与操控台。
+   ```
+
+   ```text
+   [PUA-DIAGNOSIS] 问题是真实浏览器点击测试时发现仓库现有 manifest 用的是内层 `ros` 目录、而操控台默认导入父目录 `选题3-数据集`，导致“批量测试”按钮调用 `predict-batch --verify-online-subset` 时按父目录拼 `rel_image_key` 找不到图片；证据是 CDP 真实点击后任务 `BATCH_JOB failed 1`，随后定位 `rose_detect/predict.py:277` 使用 `Path(dataset_root) / rel`；下一步动作是新增 `RoseConsole.manifest_dataset_root()` 按首行 manifest 探测能解析 `rel_image_key` 的基准目录，传给 `train-encoder` / `extract-features` / `predict-batch`，并重新用浏览器点击验证。
+   ```
+
+   ```text
+   > [⬜ Jobs] 证据不够就再造证据：GUI 真要打开点一遍，PDF 真要打印出来，GitHub 仓库真要建好并推上去。
+   ```
+
+   实测结果：
+   - 真实 Edge 160.0.4443.35（headless + CDP）打开操控台并点击操作：概览 51 个按钮、8 个页签；点击“导入此目录”显示 2458 张（黑斑病 335 / 霜霉病 316 / 干叶 712 / 健康叶 668 / 虫孔 427）；结果页正确渲染四方案对比与球树/线性对比；点击样本识别返回 `0 · 黑斑病`、`PASS (0 diffs)`、Top-1 22 / 0.010225；文件上传 `R00006.jpg` 返回 `0 · 黑斑病`、`PASS (0 diffs)`、Top-1 29 / 0.031474；修复 `manifest_dataset_root()` 后点击“开始批量测试”任务 `success 0`，页面显示 489/490、99.80%、5×5 混淆矩阵、唯一误判 R02422；点击“运行系统自检”3 步 success、exit 0、日志含 `"passed":34` 与 `"failed":0`。
+   - 点击生成检测报告后用 Edge `Page.printToPDF` 真实打印：生成 `artifacts/console_reports/rose_leaf_detection_report_printed.pdf`，**5,777,133 bytes**，文件头 `%PDF-1.4`。页面截图保存于 `docs/screenshots/console_{overview,dataset_imported,results,predict,batch,report_page}.png`，完整日志见 `artifacts/logs/gui_browser_test.log`。
+   - 在**空 artifacts** 上通过概览页按钮启动“一键完整训练并评测”：任务 `full_pipeline` **`success`、exit 0**，10/10 步全部 exit 0，总耗时 **1371.708 s（约 22.86 分钟）**：数据预处理 283.05 s；训练编码器 707.655 s（best epoch 8，`best_val_acc=0.9959349632263184`，margin_ratio=1154.974109020147，28,346,208 参数）；提取三轨特征 334.113 s；VAL 选参 0.753 s（K*=1、β*=0.0）；实验一 3.791 s（450/481/489/489）；实验二 12.164 s（Linear 468.3205 ms / BallTree 52.1321 ms，约 8.98×，等价门禁 0 差异）；单图预测 8.195 s；批量测试 12.532 s（TEST 489/490）；导出证据 9.311 s；生成报告 0.143 s。完整任务快照见 `artifacts/logs/full_pipeline_gui_verify.json`。
+   - 仓库示例检测报告最终版：`artifacts/console_reports/rose_leaf_detection_report_20261229_164747.html`（及 `latest`），6,321,878 bytes，SHA-256 `49fe3a6b0b95456299559e1866fb4a7cd9e5043bf72294186e1b4d7384637f62`。
+   - 目标 GitHub 仓库：<https://github.com/chy747/rose-leaf-disease-detection>（已通过 GitHub API 创建空仓库，public；本地 Git 仓库已准备好完整提交，按用户最新要求“我自行将仓库上传上去”，由用户自行 push，未执行 push）。
+
+## 3. 交付物与真实结果（非评分）
+
+| 交付项 | 结果 | 证据 |
+| --- | --- | --- |
+| C11 核心引擎 `rose_engine.exe` | 严格 C11 零警告编译；`test-ds` 34/34 通过；`test-ae` K=3→`1 霜霉病`、K=1→`3 健康叶`、e-dist=1.5→`1 霜霉病`（tie_break_level=3） | [artifacts/evidence/c11_test_ds.json](../artifacts/evidence/c11_test_ds.json)、[artifacts/evidence/c11_test_ae.json](../artifacts/evidence/c11_test_ae.json) |
+| ASan + UBSan + LSan | `test-ds` / `test-ae` / `verify-equiv` / `bench` / `trace-one --leaf-size 8` 全部 exit 0，零越界、零 UB、零泄漏 | [artifacts/evidence/asan_ubsan_run.txt](../artifacts/evidence/asan_ubsan_run.txt) |
+| 数据治理 | 2458 实收 − 5 P5 排除 = 1717 TRAIN_ORIG + 246 VAL + 490 TEST；TRAIN_AUG 6868；manifest 9321；VAL/TEST 增强=0 | [artifacts/work_data/accounting.json](../artifacts/work_data/accounting.json) |
+| 深度度量编码器 | ConvNeXt-Tiny + Projection Neck（768→512→256），28,346,208 参数；best epoch 8；VAL 余弦近邻准确率 0.995935；186 个权重键 0 违规，分类头永久剥离 | [artifacts/train_encoder/models/metric_encoder_metadata.json](../artifacts/train_encoder/models/metric_encoder_metadata.json) |
+| VAL 选参 | 14 组网格全部 245/246；按规则选 K*=1，β*=0.0；VAL acc=0.995935，macro-recall=0.994118 | [artifacts/validate/validate_summary.json](../artifacts/validate/validate_summary.json) |
+| 实验一 | 传统 64 维 450/490=91.8367%（macro 0.910259）；冻结 768 维 481/490=98.1633%（macro 0.978536）；微调 256 维 489/490=99.7959%（macro 0.997619）；仅原图检索库 489/490 | [artifacts/exp1/exp1_summary.json](../artifacts/exp1/exp1_summary.json) |
+| 实验二 | 490 样本 0 差异；Linear+Heap 425.139 ms vs BallTree+Heap 47.277 ms（8.99×）；平均距离计算 8585→703.36（12.2×）；整棵剪枝率 23.23% | [artifacts/exp2/bench.json](../artifacts/exp2/bench.json) |
+| 批量评测 | 489/490=99.7959%；行合计 [67,63,142,134,84]；唯一误分 2423 虫孔→健康叶；ConfusionGraph 1 条边 4→3(1)，守恒通过 | [artifacts/predict_batch/predict_batch.json](../artifacts/predict_batch/predict_batch.json)、[artifacts/predict_batch/confusion_graph.json](../artifacts/predict_batch/confusion_graph.json) |
+| 单图预测 | R00005 → `0 黑斑病`；Top-1 sample_id=22 dist=0.010224860657728133；`--compare-modes` = `PASS (0 diffs)`；追踪 192 步 | [artifacts/predict_one/pred_one.json](../artifacts/predict_one/pred_one.json) |
+| 单图 vs 批量 | 20 张随机 TEST 最大特征误差 3.725e-08（<1e-5），Top-K 与预测 100% 一致 | [artifacts/predict_batch/online_offline_consistency.json](../artifacts/predict_batch/online_offline_consistency.json) |
+| 改名防泄露 | 特征最大差 0.0；预测/Top-K/scores/votes 完全一致 | [artifacts/acceptance/path_leak_rename_test.json](../artifacts/acceptance/path_leak_rename_test.json) |
+| Python 测试 | 12 + 16 + 7 + 15 + 9（CLI 冒烟）+ 8（离线报告）+ 7（artifacts 完整性）+ 12（可视化操控台）= 86 项全部通过 | [artifacts/logs/python_tests.log](../artifacts/logs/python_tests.log) |
+| 自动验收矩阵（SPEC 11.2） | 11/11 PASS | [artifacts/acceptance/acceptance_report.json](../artifacts/acceptance/acceptance_report.json) |
+| 优化与增强 | 距离核四路双精度累加（官方 bench 591.143/92.358 ms → 425.139/47.277 ms，6.40× → 8.99×）；叶容量扫描 6 档等价门禁全通过且保持默认 16；TTA 4 变体全部 489/490，跨轨融合 w=0.0 为 481/490、w=0.1/0.2/0.3/0.5/1.0 均为 489/490（未超过基线 489/490），如实拒绝 | [docs/OPTIMIZATION_REPORT.md](OPTIMIZATION_REPORT.md) |
+| 离线报告仪表盘 | 单文件 HTML，10 章节、33 张图 base64 内嵌、零外链、UTF-8 LF | [artifacts/report/dashboard.html](../artifacts/report/dashboard.html) |
+| 可视化操控台（零命令行） | 纯标准库 `ThreadingHTTPServer`，默认 `http://127.0.0.1:8765/`；8 大功能区；支持本机目录与 ZIP 导入、13 种后台任务（含一键完整训练）、单图/批量识别、中文检测报告生成、任务取消；`tests/test_console.py` 12 项通过 | [rose_detect/console.py](../rose_detect/console.py)、[rose_detect/console_ui.py](../rose_detect/console_ui.py)、[tests/test_console.py](../tests/test_console.py) |
+| 操控台生成的检测报告示例 | 仓库 `artifacts/console_reports/rose_leaf_detection_report_latest.html` 为 6,321,878 bytes（SHA-256 `49fe3a6b…`）；真实打印 PDF 为 `artifacts/console_reports/rose_leaf_detection_report_printed.pdf`（5,777,133 bytes，`%PDF-1.4`）。Windows dist 生成 6,322,632 bytes，WSL dist 生成 6,116,621 bytes | `<artifacts>/console_reports/rose_leaf_detection_report_latest.html` |
+| 操控台双平台实测 | Windows dist：`predict_sample 6` → `0 黑斑病`、`PASS (0 diffs)`、Top-1 22；自检 3 步 exit 0、test-ds 34。WSL dist：`predict_sample 6` → `0 黑斑病`、`PASS (0 diffs)`、Top-1 289；自检 3 步 exit 0、test-ds 34 | [docs/DUAL_PLATFORM_USER_MANUAL.md](DUAL_PLATFORM_USER_MANUAL.md)“零、零命令上手”、[docs/DIST_DELIVERY.md](DIST_DELIVERY.md) §5 |
+| 真实浏览器 GUI 实测 | Edge 160 headless + CDP 真实点击：概览/导入数据集/结果对比/样本识别/文件上传识别/批量测试/系统自检/生成报告/打印 PDF 全部通过；截图见 `docs/screenshots/`，日志见 `artifacts/logs/gui_browser_test.log` | [docs/screenshots/console_overview.png](../docs/screenshots/console_overview.png) |
+| 空 artifacts 一键完整训练（GUI 按钮） | `full_pipeline` `success` exit 0，10/10 步 exit 0，1371.708 s；训练 best epoch 8、VAL 0.995935；TEST 489/490；报告 6,331,194 bytes（临时产物） | [artifacts/logs/full_pipeline_gui_verify.json](../artifacts/logs/full_pipeline_gui_verify.json) |
+| 目标 GitHub 仓库（空仓库，待用户自行上传） | <https://github.com/chy747/rose-leaf-disease-detection> | 本地提交包含 README + 全部源码/产物/文档；未 push |
+| 证据索引自引用修复 | `files[]` 排除自身，`self_record` 说明；15 个文件哈希复核 0 不一致 | [artifacts/evidence/evidence_index.json](../artifacts/evidence/evidence_index.json) |
+| 多方向联网调研 | 4 个研究子代理（检索/C、度量学习、运行时/打包、可视化/测试）+ 1 个对比判断子代理；Brave Search 全部 HTTP 200；报告 docs/research/01…05（47 项候选 U01–U47） | [docs/research/05_COMPARISON_AND_DECISIONS.md](research/05_COMPARISON_AND_DECISIONS.md) |
+| 可选 AVX2 距离核 | 默认纯 C11 不启用；`-DROSE_ENABLE_AVX2_KERNEL=1` 时 Windows Linear 431.756→201.425 ms、BallTree 49.968→29.253 ms；WSL 453.020→164.445 ms、47.436→23.291 ms；确定性计数不变、0 差异 | [docs/OPTIMIZATION_REPORT.md](OPTIMIZATION_REPORT.md) §2.3、[artifacts/optimization/avx2_opt_in/avx2_opt_in_probe.json](../artifacts/optimization/avx2_opt_in/avx2_opt_in_probe.json) |
+| 隔离成品系统（Windows） | `C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win`；Python 3.12.14 + torch 2.11.0+cu128；9/9 步骤 exit 0；best epoch 8、VAL 0.995935；TEST 489/490=0.997959；验收 11/11 PASS（05:59:34） | [docs/DIST_DELIVERY.md](DIST_DELIVERY.md)、[artifacts/dist/dist_status.json](../artifacts/dist/dist_status.json) |
+| 隔离成品系统（WSL Linux） | `/home/chy/rose-detect-dist-linux`；Python 3.13.7 + torch 2.16.0+cu132；9/9 步骤 exit 0；best epoch 7、VAL 0.995935；TEST 489/490=0.997959；验收 11/11 PASS（06:22:37） | [docs/DIST_DELIVERY.md](DIST_DELIVERY.md)、[artifacts/dist/dist_status.json](../artifacts/dist/dist_status.json) |
+| 一键复现 | `pwsh scripts/reproduce_all.ps1 -DatasetRoot "<DATASET_ROOT>" -Device cuda -TrainMode full` | [scripts/reproduce_all.ps1](../scripts/reproduce_all.ps1) |

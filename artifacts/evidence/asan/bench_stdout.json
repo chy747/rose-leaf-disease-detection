@@ -1,0 +1,1 @@
+{"command":"bench","ok":true,"status":0,"out":"artifacts/evidence/asan/bench.json","linear_median_ms":1868.6024049999978,"balltree_median_ms":213.35222900000008,"linear_avg_dist_calcs":8585,"balltree_avg_dist_calcs":703.36122448979597,"prune_rate":0.23226641486088273,"equivalence_gate":"PASS"}

@@ -1,0 +1,72 @@
+# Real browser GUI smoke test for the visual console
+# Browser: Microsoft Edge 160.0.4443.35 (headless=new) with --remote-debugging-port=9222
+# Automation: Node.js 24 WebSocket -> Chrome DevTools Protocol (Page.navigate / Runtime.evaluate / DOM.setFileInputFiles / Page.captureScreenshot / Page.printToPDF)
+# Console under test: python -B -m rose_detect console --port 8790 --no-browser --dataset-root <DATASET_ROOT> (repo artifacts)
+# Date: 2026-12-29 (Asia/Shanghai)
+
+=== Run 1: overview, dataset import, results, predict sample, report generation, print to PDF ===
+INIT {"title":"玫瑰花叶病虫害检测 · 可视化操控台","pills":["引擎：正常 v1.0.0","数据集：已导入（2458 张）","模型：已就绪（VAL 99.59%）","任务：空闲"],"hint":"系统已就绪：可直接做“4. 单图识别”“5. 批量测试”或“6. 生成检测报告”。如需用新数据重新训练，到“2. 训练与评测”。","tabs":["🏠 系统概览","📁 1. 导入数据集","🚀 2. 训练与评测","📊 3. 结果对比","🔍 4. 单图识别","🧪 5. 批量测试","📝 6. 检测报告","🛠 7. 系统自检与日志"],"buttons":51,"overviewImg":"99.80%"}
+SHOT overview bytes 208436
+SHOT dataset bytes 165397
+DATASET_RESULT ✅ 数据集已导入：C:\Users\13998\OneDrive\Desktop\选题3-数据集找到原始数据集目录：C:\Users\13998\OneDrive\Desktop\选题3-数据集\ros\Original_Rose_leaf_Disease_Dataset原始图片总数：2458 张（Train/Test 内：2458 张）目录（Train/Test 子目录）图片数健康叶668干叶712虫孔427霜霉病316黑斑病335注：只使用 Original_Rose_leaf_Disease_Dataset；Precessed/Augmented 不参与训练。
+SHOT dataset_imported bytes 166210
+RESULTS_LEN 973 HAS_TRACKS [
+  [ '传统特征', true ],
+  [ '冻结预训练', true ],
+  [ '微调深度度量', true ],
+  [ '度量球树', true ],
+  [ '等价门禁', true ]
+]
+SHOT results bytes 187720
+SAMPLE_OPTIONS [
+  'R00005 · 黑斑病 · Black_Sport (14).jpg',
+  'R00006 · 黑斑病 · Black_Sport (15).jpg',
+  'R00010 · 黑斑病 · Black_Sport (19).jpg'
+]
+PREDICT_TEXT 识别结果0 · 黑斑病英文类别：Black Spot | K=1，β=0，叶容量=16线性扫描 vs 球树等价核验：PASS (0 diffs)五类得分与票数类别得分票数黑斑病9474.38251霜霉病0.00000干叶0.00000健康叶0.00000虫孔0.00000最相似的训练样本（Top-3）排名样本编号类别距离122黑斑病0.010225球树访问结点 189，整棵剪枝 45，距离计算 420 次。🖼 打开预测说明图
+SHOT predict bytes 256973
+REPORT_TEXT ✅ 检测报告已生成： rose_leaf_detection_report_20261229_160307.html（6321894 字节） 📄 打开检测报告
+SHOT report bytes 163162
+REPORT_HREF /api/report/download?name=rose_leaf_detection_report_20261229_160307.html
+REPORT_PAGE_TITLE 玫瑰花叶病虫害检测报告 H2S [
+  '一、数据来源与数据治理',
+  '二、模型与训练结果',
+  '三、对比结果',
+  '四、单图识别结果',
+  '五、结论与建议',
+  '六、主要证据文件'
+]
+SHOT report_page bytes 122154
+PDF bytes 5777262 magic %PDF-1.4
+GUI_TEST_DONE
+
+=== Run 2: file upload prediction, batch test, self-check ===
+FILE_SELECTED R00006.jpg
+UPLOAD_PREDICT 识别结果0 · 黑斑病英文类别：Black Spot | K=1，β=0，叶容量=16线性扫描 vs 球树等价核验：PASS (0 diffs)五类得分与票数类别得分票数黑斑病1008.46901霜霉病0.00000干叶0.00000健康叶0.00000虫孔0.00000最相似的训练样本（Top-3）排名样本编号类别距离129黑斑病0.031474球树访问结点 157，整棵剪枝 42，距离计算 300 次。🖼 打开预测说明图
+SHOT predict_upload bytes 257743
+BATCH_JOB failed 1 [ '批量测试 TEST 490 张 + 5×5 混淆矩阵 + 在线离线一致性抽检:failed:1' ]
+# Root cause found: repo manifest rel_image_key is relative to the inner ros directory while the UI imports the parent dataset folder.
+# Fixed by adding RoseConsole.manifest_dataset_root() and using it for train-encoder / extract-features / predict-batch.
+
+=== Run 3: after manifest_dataset_root fix ===
+PREV_JOB null idle
+BATCH_JOB success 0 [ '批量测试 TEST 490 张 + 5×5 混淆矩阵 + 在线离线一致性抽检:success:0' ]
+BATCH_TEXT 测试集总数490识别正确489准确率99.80%K / β / 检索方式1 / 0 / balltree分类明细（每一类的正确率）类别测试张数正确张数召回率黑斑病6767100.00%霜霉病6363100.00%干叶142142100.00%健康叶134134100.00%虫孔848398.81%5×5 混淆矩阵（行=真实类别，列=预测类别）真实 ↓ / 预测 →黑斑病霜霉病干叶健康叶虫孔黑斑病670000霜霉病063000干叶0014200健康叶0001340虫孔000183被误判的图片（共 1 张，建议人工复核）编号真实类别预测类别Top-1 距离R02422虫孔健康叶0.043464在线/离线一致性抽检：20 张，最大特征误差 3.725290298461914e-8，Top-K 全部一致=true，预测全部一致=true
+SHOT batch bytes 180103
+SELFCHECK_JOB success 0 [
+  '检查 Python 包版本:success:0',
+  '检查 C11 引擎版本:success:0',
+  '运行 C11 引擎原生测试（test-ds）:success:0'
+]
+SELFCHECK_LOG_HAS true true len 11276
+SHOT system bytes 210836
+GUI_TEST_3_DONE
+
+=== Notes ===
+# Edge extension noise (not from the console page): aegisInject / zybTrackerStatisticsAction / rumt-zh.com ERR_BLOCKED_BY_CLIENT.
+# Saved screenshots: docs/screenshots/console_{overview,dataset_imported,results,predict,batch,report_page}.png
+# Saved print-to-PDF evidence: artifacts/console_reports/rose_leaf_detection_report_printed.pdf (generated from the report page)
+# Final print-to-PDF from the final repo report (artifacts/console_reports/rose_leaf_detection_report_latest.html, 6,321,878 bytes) on 2026-12-29 16:51:
+# PDF_PAGE_TITLE 玫瑰花叶病虫害检测报告
+# PDF_BYTES 5777133 MAGIC %PDF-1.4
+# Final PDF file: artifacts/console_reports/rose_leaf_detection_report_printed.pdf, 5,777,133 bytes, SHA-256 27221ba503983e4e6adcd78aa18cd1609e6886f8ae7c3c39285bc886ba851752

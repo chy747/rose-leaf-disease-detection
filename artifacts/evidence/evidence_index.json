@@ -1,0 +1,129 @@
+{
+  "export_evidence": true,
+  "out_dir": "artifacts\\evidence",
+  "elapsed_sec": 7.87,
+  "c11_test_ds_summary": {
+    "total": 34,
+    "passed": 34,
+    "failed": 0
+  },
+  "c11_test_ae_e_dist": 2.0,
+  "c11_test_ae_k3_pred_label": 1,
+  "c11_test_ae_k3_pred_zh": "霜霉病",
+  "c11_test_ae_k1_pred_label": 3,
+  "c11_test_ae_variant_e15_pred_label": 1,
+  "trace_one_summary": {
+    "command": "trace-one",
+    "ok": true,
+    "status": 0,
+    "out": "artifacts\\evidence\\trace_one.json",
+    "pred_label": 0,
+    "pred_en": "Black Spot",
+    "pred_zh": "黑斑病",
+    "k_used": 5,
+    "tie_break_level": 1,
+    "steps_count": 202
+  },
+  "trace_one_json": "artifacts\\evidence\\trace_one.json",
+  "dump_vec_hash_json": "artifacts\\evidence\\dump_vec_hash.json",
+  "dump_vec_scan_json": "artifacts\\evidence\\dump_vec_scan.json",
+  "figures": {
+    "fig1_system_flow": "artifacts\\evidence\\fig1_system_flow.png",
+    "figS1_balltree_state": "artifacts\\evidence\\figS1_balltree_state.png",
+    "figS2_heap_state": "artifacts\\evidence\\figS2_heap_state.png",
+    "figA1_ae_flow": "artifacts\\evidence\\figA1_ae_flow.png",
+    "fig_exp1_accuracy": "artifacts\\evidence\\fig_exp1_accuracy.png",
+    "fig_confusion_pair": "artifacts\\evidence\\fig_confusion_pair.png",
+    "fig2_exp2_bench": "artifacts\\evidence\\fig2_exp2_bench.png",
+    "fig3_single_prediction": "artifacts\\evidence\\fig3_single_prediction.png"
+  },
+  "head_strip_static_audit": {
+    "path": "artifacts\\evidence\\head_strip_static_audit.json",
+    "passed": true
+  },
+  "source_compliance_audit": {
+    "path": "artifacts\\evidence\\source_compliance_audit.json",
+    "passed": true
+  },
+  "files": [
+    {
+      "path": "artifacts\\evidence\\c11_test_ds.json",
+      "bytes": 10690,
+      "sha256": "adb7e7f7cb618624d1accab254207a1ce966417ce925573dadbab5c36d739dcc"
+    },
+    {
+      "path": "artifacts\\evidence\\c11_test_ae.json",
+      "bytes": 25120,
+      "sha256": "d9b6f65dfdad45af5bd64906f9052315a09ae8eb243c1b14c4e9182e41e866c2"
+    },
+    {
+      "path": "artifacts\\evidence\\trace_one.json",
+      "bytes": 71794,
+      "sha256": "04b00767eeff74c458aaa027d7ee93ca2b40005665febbd9c069fd2b337550df"
+    },
+    {
+      "path": "artifacts\\evidence\\dump_vec_hash.json",
+      "bytes": 673,
+      "sha256": "341841b0eb1868019434d0b9dada03f928b5314a9bb135f8636a187001a54b44"
+    },
+    {
+      "path": "artifacts\\evidence\\dump_vec_scan.json",
+      "bytes": 673,
+      "sha256": "e97893a0e2a7a4a0e0cbfaa676114d84dc19b1c5a38d0c681fd567324801875f"
+    },
+    {
+      "path": "artifacts\\evidence\\fig1_system_flow.png",
+      "bytes": 773799,
+      "sha256": "373eae04f1ed8a0bf39c82856b33d8931768b589445dd156988d2c92e91fade7"
+    },
+    {
+      "path": "artifacts\\evidence\\figS1_balltree_state.png",
+      "bytes": 766343,
+      "sha256": "8bdd48df684670ffe039fab5f942f7e466aab995248ff885a04e2668cbe3d542"
+    },
+    {
+      "path": "artifacts\\evidence\\figS2_heap_state.png",
+      "bytes": 437507,
+      "sha256": "dd73b74ab7dd91989f27281e38566ad7e6e97c94fbffc215452b5da45b3e46bf"
+    },
+    {
+      "path": "artifacts\\evidence\\figA1_ae_flow.png",
+      "bytes": 523749,
+      "sha256": "b0407a174f15c8a7e24dfd3cc6c61a307499e93b503f7c2ec5e72ff07bb10bf9"
+    },
+    {
+      "path": "artifacts\\evidence\\fig_exp1_accuracy.png",
+      "bytes": 250511,
+      "sha256": "1fc7a91a5330b525840aac3727583467a10b627a7be598abc59ee5b5cc6ab92f"
+    },
+    {
+      "path": "artifacts\\evidence\\fig_confusion_pair.png",
+      "bytes": 325033,
+      "sha256": "4b31deec9758bef003481056c3d01e60b21769e62adb878398d22f2c272f02fa"
+    },
+    {
+      "path": "artifacts\\evidence\\fig2_exp2_bench.png",
+      "bytes": 981209,
+      "sha256": "37e053caad691dbb024238724b5ce654fd343bd61ae313cf4dd4e9613d5f6c36"
+    },
+    {
+      "path": "artifacts\\evidence\\fig3_single_prediction.png",
+      "bytes": 3156883,
+      "sha256": "696036854f8d5d7225c71251df8f1f9271181a261092b1095baf57d6fceaaa4e"
+    },
+    {
+      "path": "artifacts\\evidence\\head_strip_static_audit.json",
+      "bytes": 7319,
+      "sha256": "5dc85f3d1b8c132fb0e02bb7381744394bc25b5c1f7448268072f73f117d91e1"
+    },
+    {
+      "path": "artifacts\\evidence\\source_compliance_audit.json",
+      "bytes": 2866,
+      "sha256": "6d39e5b40bfd583200bafc96a9aafee35b29cb264aa8e6d30e731e7d8a269597"
+    }
+  ],
+  "self_record": {
+    "path": "artifacts\\evidence\\evidence_index.json",
+    "note": "evidence_index.json is excluded from files[] because a file cannot embed its own final sha256"
+  }
+}

@@ -1,0 +1,6 @@
+true_label,true_en,true_zh,pred_0,pred_1,pred_2,pred_3,pred_4,row_total
+0,Black Spot,黑斑病,64,1,0,2,0,67
+1,Downy Mildew,霜霉病,0,63,0,0,0,63
+2,Dry Leaf,干叶,0,0,142,0,0,142
+3,Healthy Leaf,健康叶,0,0,0,132,2,134
+4,Insect Hole,虫孔,0,1,0,3,80,84

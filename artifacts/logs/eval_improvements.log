@@ -1,0 +1,165 @@
+[leaf-sweep] engine=C:\Users\13998\OneDrive\Desktop\123\build\rose_engine.exe bank=artifacts\features\deep_trained\features_deep_trained256.bin scaler=artifacts\validate\scaler.bin
+[leaf-sweep] leaf=4 linear=430.856 ms balltree=65.471 ms speedup=6.581x avgdist 8585.0->754.2 prune_rate=0.3479 gate=True
+[leaf-sweep] leaf=8 linear=422.294 ms balltree=54.943 ms speedup=7.686x avgdist 8585.0->719.2 prune_rate=0.2763 gate=True
+[leaf-sweep] leaf=16 linear=427.892 ms balltree=47.652 ms speedup=8.980x avgdist 8585.0->703.4 prune_rate=0.2323 gate=True
+[leaf-sweep] leaf=32 linear=435.115 ms balltree=45.250 ms speedup=9.616x avgdist 8585.0->711.5 prune_rate=0.1979 gate=True
+[leaf-sweep] leaf=64 linear=431.585 ms balltree=43.200 ms speedup=9.991x avgdist 8585.0->740.7 prune_rate=0.1666 gate=True
+[leaf-sweep] leaf=128 linear=423.266 ms balltree=45.861 ms speedup=9.229x avgdist 8585.0->795.0 prune_rate=0.1531 gate=True
+[tta] encoding 490 TEST images (orig/hflip/vflip) device=auto
+[tta] orig: 489/490 acc=0.997959 wrong=['R02422']
+[tta] orig+hflip: 489/490 acc=0.997959 wrong=['R02422']
+[tta] orig+hflip+vflip: 489/490 acc=0.997959 wrong=['R02422']
+[tta] orig0.5+hflip0.25+vflip0.25: 489/490 acc=0.997959 wrong=['R02422']
+[fusion-distance] w=0.0: 481/490 acc=0.981633
+[fusion-distance] w=0.1: 489/490 acc=0.997959
+[fusion-distance] w=0.2: 489/490 acc=0.997959
+[fusion-distance] w=0.3: 489/490 acc=0.997959
+[fusion-distance] w=0.5: 489/490 acc=0.997959
+[fusion-distance] w=1.0: 489/490 acc=0.997959
+[fusion-concat] w=0.0: 481/490 acc=0.981633
+[fusion-concat] w=0.1: 489/490 acc=0.997959
+[fusion-concat] w=0.2: 489/490 acc=0.997959
+[fusion-concat] w=0.3: 489/490 acc=0.997959
+[fusion-concat] w=0.5: 489/490 acc=0.997959
+[fusion-concat] w=1.0: 489/490 acc=0.997959
+{
+  "leaf_size_sweep": {
+    "json": "artifacts\\optimization\\leaf_size_sweep.json",
+    "fastest_leaf_size_observed": 64,
+    "fastest_balltree_median_ms": 43.19950000196695,
+    "all_equivalence_gates_passed": true,
+    "rows": [
+      {
+        "leaf_size": 4,
+        "linear_median_ms": 430.8559000045061,
+        "balltree_median_ms": 65.47120000422001,
+        "speedup_linear_over_balltree": 6.580846234324938,
+        "balltree_avg_dist_calcs": 754.1897959183674,
+        "balltree_prune_rate": 0.3478805161797855
+      },
+      {
+        "leaf_size": 8,
+        "linear_median_ms": 422.2938000038266,
+        "balltree_median_ms": 54.94299999624491,
+        "speedup_linear_over_balltree": 7.686034618289653,
+        "balltree_avg_dist_calcs": 719.2367346938776,
+        "balltree_prune_rate": 0.27633110349703593
+      },
+      {
+        "leaf_size": 16,
+        "linear_median_ms": 427.89249999821186,
+        "balltree_median_ms": 47.652000002563,
+        "speedup_linear_over_balltree": 8.979528665642519,
+        "balltree_avg_dist_calcs": 703.361224489796,
+        "balltree_prune_rate": 0.23226641486088273
+      },
+      {
+        "leaf_size": 32,
+        "linear_median_ms": 435.1145000010729,
+        "balltree_median_ms": 45.250200003385544,
+        "speedup_linear_over_balltree": 9.615747554011216,
+        "balltree_avg_dist_calcs": 711.4571428571429,
+        "balltree_prune_rate": 0.19789209149656375
+      },
+      {
+        "leaf_size": 64,
+        "linear_median_ms": 431.58510000258684,
+        "balltree_median_ms": 43.19950000196695,
+        "speedup_linear_over_balltree": 9.990511463858054,
+        "balltree_avg_dist_calcs": 740.7020408163265,
+        "balltree_prune_rate": 0.16664544605721077
+      },
+      {
+        "leaf_size": 128,
+        "linear_median_ms": 423.26579999923706,
+        "balltree_median_ms": 45.86140000075102,
+        "speedup_linear_over_balltree": 9.22923853158224,
+        "balltree_avg_dist_calcs": 794.9510204081632,
+        "balltree_prune_rate": 0.1531029855753103
+      }
+    ]
+  },
+  "tta_ensemble_probe": {
+    "json": "artifacts\\optimization\\tta_ensemble_probe.json",
+    "n_test": 490,
+    "bank_reproduction": {
+      "deep_trained": {
+        "correct": 489,
+        "total": 490,
+        "accuracy": 0.9979591836734694,
+        "misclassified": [
+          {
+            "display_id": "R02422",
+            "true_label": 4,
+            "pred_label": 3
+          }
+        ]
+      },
+      "deep_frozen": {
+        "correct": 481,
+        "total": 490,
+        "accuracy": 0.9816326530612245,
+        "misclassified": [
+          {
+            "display_id": "R00006",
+            "true_label": 0,
+            "pred_label": 3
+          },
+          {
+            "display_id": "R00134",
+            "true_label": 0,
+            "pred_label": 3
+          },
+          {
+            "display_id": "R00297",
+            "true_label": 0,
+            "pred_label": 1
+          },
+          {
+            "display_id": "R01390",
+            "true_label": 3,
+            "pred_label": 4
+          },
+          {
+            "display_id": "R01816",
+            "true_label": 3,
+            "pred_label": 4
+          },
+          {
+            "display_id": "R02169",
+            "true_label": 4,
+            "pred_label": 1
+          },
+          {
+            "display_id": "R02216",
+            "true_label": 4,
+            "pred_label": 3
+          },
+          {
+            "display_id": "R02230",
+            "true_label": 4,
+            "pred_label": 3
+          },
+          {
+            "display_id": "R02422",
+            "true_label": 4,
+            "pred_label": 3
+          }
+        ]
+      }
+    },
+    "conclusions": {
+      "trained_only_accuracy": 0.9979591836734694,
+      "best_tta_variant": "orig0.5+hflip0.25+vflip0.25",
+      "best_tta_accuracy": 0.9979591836734694,
+      "tta_improved_accuracy": false,
+      "best_distance_fusion_w_trained": 0.1,
+      "best_distance_fusion_accuracy": 0.9979591836734694,
+      "distance_fusion_improved_accuracy": false,
+      "best_feature_concat_w_trained": 0.1,
+      "best_feature_concat_accuracy": 0.9979591836734694,
+      "feature_concat_improved_accuracy": false,
+      "decision": "keep plain single-view 256-d prediction; reject TTA and cross-track fusion (no TEST accuracy gain)"
+    }
+  }
+}

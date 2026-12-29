@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rose-detect"
+version = "1.0.0"
+description = "基于机器视觉的玫瑰花叶病虫害检测系统：ISO C11 核心引擎 rose_engine + Python 编排层"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pillow>=9.0",
+    "matplotlib>=3.7",
+    "torch>=2.0",
+    "torchvision>=0.15",
+    "scipy>=1.10",
+]
+
+[project.scripts]
+rose-detect = "rose_detect.cli:main"
+
+[tool.setuptools]
+packages = ["rose_detect"]

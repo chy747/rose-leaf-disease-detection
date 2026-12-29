@@ -1,0 +1,21 @@
+=== gcc version ===
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+=== compile ===
+$ gcc -std=c11 -O2 artifacts/optimization/microbench_distance.c -o /tmp/bench_dist -lm
+exit=0
+=== run (3 runs) ===
+--- run 1 ---
+$ /tmp/bench_dist
+old: 51.650 ms acc=2.81174e+06
+unroll4: 38.559 ms acc=2.81174e+06
+exit=0
+--- run 2 ---
+$ /tmp/bench_dist
+old: 52.245 ms acc=2.81174e+06
+unroll4: 38.835 ms acc=2.81174e+06
+exit=0
+--- run 3 ---
+$ /tmp/bench_dist
+old: 50.821 ms acc=2.81174e+06
+unroll4: 42.676 ms acc=2.81174e+06
+exit=0

@@ -1,0 +1,29 @@
+{
+  "manifest_test_counts": [
+    67,
+    63,
+    142,
+    134,
+    84
+  ],
+  "manifest_test_total": 490,
+  "cm_row_totals": [
+    67,
+    63,
+    142,
+    134,
+    84
+  ],
+  "cm_total": 490,
+  "cm_correct": 489,
+  "accuracy_from_cm": 0.9979591836734694,
+  "accuracy_reported": 0.9979591836734694,
+  "checks": {
+    "row_totals_match_manifest_test": true,
+    "total_matches_manifest_test": true,
+    "accuracy_matches_cm": true,
+    "graph_conservation_ok": true,
+    "graph_misclassified_matches_cm": true
+  },
+  "passed": true
+}

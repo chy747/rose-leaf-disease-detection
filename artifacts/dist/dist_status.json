@@ -1,0 +1,642 @@
+{
+  "schema": "rose_detect.dist_status.v1",
+  "generated_at": "2026-12-29T06:56:15Z",
+  "repo_root": "C:\\Users\\13998\\OneDrive\\Desktop\\123",
+  "windows": {
+    "dist_dir": "C:\\Users\\13998\\OneDrive\\Desktop\\rose-detect-dist-win",
+    "exists": true,
+    "isolated_from_repo": true,
+    "manifest_found": true,
+    "manifest_path": "C:\\Users\\13998\\OneDrive\\Desktop\\rose-detect-dist-win\\dist_manifest.json",
+    "version": "1.0.0",
+    "built_at": "2026-12-29T06:55:59Z",
+    "platform": {
+      "os_name": "nt",
+      "sys_platform": "win32",
+      "machine": "AMD64",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "is_windows": true
+    },
+    "runtime_python": "C:\\Users\\13998\\OneDrive\\Desktop\\rose-detect-dist-win\\.venv\\Scripts\\python.exe",
+    "runtime_python_version": "Python 3.12.14",
+    "engine_path": "C:\\Users\\13998\\OneDrive\\Desktop\\rose-detect-dist-win\\engine\\rose_engine.exe",
+    "engine_bytes": 248940,
+    "engine_sha256": "84437b5997617723008c1066da429efde7c44750ce7a588e2e2d6dcd2a7cd662",
+    "package_files_count": 18,
+    "build_selfcheck_passed": true,
+    "pretrained_weights": {
+      "file": "C:\\Users\\13998\\OneDrive\\Desktop\\rose-detect-dist-win\\cache\\torch\\hub\\checkpoints\\convnext_tiny-983f1562.pth",
+      "bytes": 114419221,
+      "sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d"
+    },
+    "pipeline_summary_path": "C:\\Users\\13998\\OneDrive\\Desktop\\rose-detect-dist-win\\run\\pipeline_summary.json",
+    "pipeline_passed": true,
+    "dataset_root": "C:\\Users\\13998\\OneDrive\\Desktop\\选题3-数据集",
+    "config": {
+      "device": "cuda",
+      "train_mode": "full",
+      "epochs_warmup": 5,
+      "epochs_finetune": 25,
+      "batch_size": 32,
+      "extract_batch_size": 64,
+      "seed": 42,
+      "patience": 6
+    },
+    "steps_count": 9,
+    "all_steps_exit_zero": true,
+    "pipeline": {
+      "accounting_totals": {
+        "received": 2458,
+        "excluded": 5,
+        "train_orig": 1717,
+        "val": 246,
+        "test": 490,
+        "train_aug": 6868,
+        "manifest_rows": 9321
+      },
+      "train_encoder": {
+        "best_epoch": 8,
+        "best_val_acc": 0.9959349632263184,
+        "best_val_margin_ratio": 1154.974109020147,
+        "num_params_total": 28346208,
+        "train_rows": 8585,
+        "val_rows": 246,
+        "test_rows_excluded_from_training": 490,
+        "checkpoint_sha256": "90a1f1946a4012521c2356f62d078f506eac2c16a136c17af2e44e1068c5cbb1"
+      },
+      "validate_best": {
+        "k": 1,
+        "beta": 0,
+        "accuracy": 0.9959349593495935,
+        "macro_recall": 0.9941176470588236,
+        "selection_rule": "VAL accuracy max -> macro recall max -> smaller K -> smaller beta"
+      },
+      "exp1_tracks": [
+        {
+          "track": "traditional",
+          "feat_dim": 64,
+          "include_aug": 1,
+          "correct": 450,
+          "total": 490,
+          "accuracy": 0.9183673469387755,
+          "macro_recall": 0.9102594005158646
+        },
+        {
+          "track": "deep_frozen",
+          "feat_dim": 768,
+          "include_aug": 1,
+          "correct": 481,
+          "total": 490,
+          "accuracy": 0.9816326530612245,
+          "macro_recall": 0.9785358919687278
+        },
+        {
+          "track": "deep_trained",
+          "feat_dim": 256,
+          "include_aug": 1,
+          "correct": 489,
+          "total": 490,
+          "accuracy": 0.9979591836734694,
+          "macro_recall": 0.9976190476190476
+        },
+        {
+          "track": "deep_trained_orig_only",
+          "feat_dim": 256,
+          "include_aug": 0,
+          "correct": 489,
+          "total": 490,
+          "accuracy": 0.9979591836734694,
+          "macro_recall": 0.9976190476190476
+        }
+      ],
+      "exp2_bench": {
+        "linear_median_ms": 470.70549999922514,
+        "balltree_median_ms": 52.491899996995926,
+        "speedup_linear_over_balltree": 8.967202559369413,
+        "linear_avg_dist_calcs": 8585,
+        "balltree_avg_dist_calcs": 703.361224489796,
+        "balltree_prune_rate": 0.23226641486088273,
+        "equivalence_gate": {
+          "passed": true,
+          "samples_checked": 490,
+          "differences": 0,
+          "max_distance_diff": 0.0,
+          "modes": [
+            "linear",
+            "balltree",
+            "fullsort"
+          ]
+        },
+        "verify_equiv_differences": 0,
+        "verify_equiv_samples": 490,
+        "verify_equiv_max_distance_diff": 0
+      },
+      "predict_one": {
+        "pred_label": 0,
+        "pred_zh": "黑斑病",
+        "k_used": 1,
+        "beta": 0,
+        "top1_sample_id": 22,
+        "top1_dist": 0.010224860657728131,
+        "compare_modes": {
+          "linear": {
+            "pred_label": 0,
+            "pred_en": "Black Spot",
+            "pred_zh": "黑斑病",
+            "scores": [
+              9474.38253006709,
+              0,
+              0,
+              0,
+              0
+            ],
+            "votes": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dist_sum": [
+              0.010224860657728131,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tie_break_level": 1,
+            "neighbors": [
+              {
+                "rank": 1,
+                "sample_id": 22,
+                "row_idx": 21,
+                "label": 0,
+                "label_en": "Black Spot",
+                "label_zh": "黑斑病",
+                "dist": 0.010224860657728131
+              }
+            ],
+            "ops": {
+              "dist_calcs": 8585,
+              "comparisons": 8840,
+              "swaps_or_moves": 5,
+              "nodes_visited": 0,
+              "nodes_pruned": 0,
+              "points_pruned_annular": 0,
+              "extra_bytes": 48
+            }
+          },
+          "balltree": {
+            "pred_label": 0,
+            "pred_en": "Black Spot",
+            "pred_zh": "黑斑病",
+            "scores": [
+              9474.38253006709,
+              0,
+              0,
+              0,
+              0
+            ],
+            "votes": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dist_sum": [
+              0.010224860657728131,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tie_break_level": 1,
+            "neighbors": [
+              {
+                "rank": 1,
+                "sample_id": 22,
+                "row_idx": 21,
+                "label": 0,
+                "label_en": "Black Spot",
+                "label_zh": "黑斑病",
+                "dist": 0.010224860657728131
+              }
+            ],
+            "ops": {
+              "dist_calcs": 420,
+              "comparisons": 486,
+              "swaps_or_moves": 3,
+              "nodes_visited": 189,
+              "nodes_pruned": 45,
+              "points_pruned_annular": 246,
+              "extra_bytes": 48
+            }
+          },
+          "equivalent": true,
+          "differences": 0,
+          "max_distance_diff": 0,
+          "equivalence": "PASS (0 diffs)"
+        }
+      },
+      "predict_batch": {
+        "total": 490,
+        "correct": 489,
+        "accuracy": 0.9979591836734694,
+        "confusion_matrix": [
+          [
+            67,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            63,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            142,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            134,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            83
+          ]
+        ],
+        "row_totals": [
+          67,
+          63,
+          142,
+          134,
+          84
+        ]
+      },
+      "evidence_index": {
+        "test_ds_summary": {
+          "total": 34,
+          "passed": 34,
+          "failed": 0
+        },
+        "test_ae_k3_pred_zh": "霜霉病",
+        "test_ae_k1_pred_label": 3,
+        "trace_one_steps": 202,
+        "head_strip_passed": true,
+        "source_compliance_passed": true,
+        "files_count": 15
+      },
+      "artifact_files": {
+        "json_count": 29,
+        "csv_count": 22,
+        "total_bytes": 169810390
+      }
+    },
+    "acceptance": {
+      "passed": true,
+      "passed_count": 11,
+      "total": 11,
+      "failed_count": 0,
+      "timestamp": "2026-12-29 05:59:34",
+      "report_path": "C:\\Users\\13998\\OneDrive\\Desktop\\rose-detect-dist-win\\run\\artifacts\\acceptance\\acceptance_report.json"
+    },
+    "acceptance_log": "artifacts\\logs\\dist_win_acceptance.log"
+  },
+  "wsl": {
+    "dist_dir": "\\\\wsl.localhost\\Ubuntu\\home\\chy\\rose-detect-dist-linux",
+    "exists": true,
+    "isolated_from_repo": true,
+    "manifest_found": true,
+    "manifest_path": "\\\\wsl.localhost\\Ubuntu\\home\\chy\\rose-detect-dist-linux\\dist_manifest.json",
+    "version": "1.0.0",
+    "built_at": "2026-12-29T06:56:00Z",
+    "platform": {
+      "os_name": "posix",
+      "sys_platform": "linux",
+      "machine": "x86_64",
+      "platform": "Linux-6.18.64.1-microsoft-standard-WSL2+-x86_64-with-glibc2.43",
+      "is_windows": false
+    },
+    "runtime_python": "/home/chy/rose-detect-dist-linux/.venv/bin/python",
+    "runtime_python_version": "Python 3.13.7",
+    "engine_path": "/home/chy/rose-detect-dist-linux/engine/rose_engine",
+    "engine_bytes": 168832,
+    "engine_sha256": "1729cafad56d483fa753d0ad9e104c7d3296dd04aa7906b54c64441a64593ed0",
+    "package_files_count": 18,
+    "build_selfcheck_passed": true,
+    "pretrained_weights": {
+      "file": "/home/chy/rose-detect-dist-linux/cache/torch/hub/checkpoints/convnext_tiny-983f1562.pth",
+      "bytes": 114419221,
+      "sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d"
+    },
+    "pipeline_summary_path": "\\\\wsl.localhost\\Ubuntu\\home\\chy\\rose-detect-dist-linux\\run\\pipeline_summary.json",
+    "pipeline_passed": true,
+    "dataset_root": "/mnt/c/Users/13998/OneDrive/Desktop/选题3-数据集",
+    "config": {
+      "device": "cuda",
+      "train_mode": "full",
+      "epochs_warmup": 5,
+      "epochs_finetune": 25,
+      "batch_size": 32,
+      "extract_batch_size": 64,
+      "seed": 42,
+      "patience": 6
+    },
+    "steps_count": 9,
+    "all_steps_exit_zero": true,
+    "pipeline": {
+      "accounting_totals": {
+        "received": 2458,
+        "excluded": 5,
+        "train_orig": 1717,
+        "val": 246,
+        "test": 490,
+        "train_aug": 6868,
+        "manifest_rows": 9321
+      },
+      "train_encoder": {
+        "best_epoch": 7,
+        "best_val_acc": 0.9959349632263184,
+        "best_val_margin_ratio": 659.4455657163318,
+        "num_params_total": 28346208,
+        "train_rows": 8585,
+        "val_rows": 246,
+        "test_rows_excluded_from_training": 490,
+        "checkpoint_sha256": "5a24d293c20e0bce747e21476afc3051254f1698be305c7e779da92f62c76929"
+      },
+      "validate_best": {
+        "k": 1,
+        "beta": 0,
+        "accuracy": 0.9959349593495935,
+        "macro_recall": 0.99375,
+        "selection_rule": "VAL accuracy max -> macro recall max -> smaller K -> smaller beta"
+      },
+      "exp1_tracks": [
+        {
+          "track": "traditional",
+          "feat_dim": 64,
+          "include_aug": 1,
+          "correct": 450,
+          "total": 490,
+          "accuracy": 0.9183673469387755,
+          "macro_recall": 0.9102594005158646
+        },
+        {
+          "track": "deep_frozen",
+          "feat_dim": 768,
+          "include_aug": 1,
+          "correct": 481,
+          "total": 490,
+          "accuracy": 0.9816326530612245,
+          "macro_recall": 0.9785358919687278
+        },
+        {
+          "track": "deep_trained",
+          "feat_dim": 256,
+          "include_aug": 1,
+          "correct": 489,
+          "total": 490,
+          "accuracy": 0.9979591836734694,
+          "macro_recall": 0.9976190476190476
+        },
+        {
+          "track": "deep_trained_orig_only",
+          "feat_dim": 256,
+          "include_aug": 0,
+          "correct": 489,
+          "total": 490,
+          "accuracy": 0.9979591836734694,
+          "macro_recall": 0.9976190476190476
+        }
+      ],
+      "exp2_bench": {
+        "linear_median_ms": 479.1417970000766,
+        "balltree_median_ms": 36.793414999963716,
+        "speedup_linear_over_balltree": 13.022487773982087,
+        "linear_avg_dist_calcs": 8585,
+        "balltree_avg_dist_calcs": 509.94489795918366,
+        "balltree_prune_rate": 0.26192056413979053,
+        "equivalence_gate": {
+          "passed": true,
+          "samples_checked": 490,
+          "differences": 0,
+          "max_distance_diff": 0.0,
+          "modes": [
+            "linear",
+            "balltree",
+            "fullsort"
+          ]
+        },
+        "verify_equiv_differences": 0,
+        "verify_equiv_samples": 490,
+        "verify_equiv_max_distance_diff": 0
+      },
+      "predict_one": {
+        "pred_label": 0,
+        "pred_zh": "黑斑病",
+        "k_used": 1,
+        "beta": 0,
+        "top1_sample_id": 289,
+        "top1_dist": 0.012523144805518454,
+        "compare_modes": {
+          "linear": {
+            "pred_label": 0,
+            "pred_en": "Black Spot",
+            "pred_zh": "黑斑病",
+            "scores": [
+              6335.964954032804,
+              0,
+              0,
+              0,
+              0
+            ],
+            "votes": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dist_sum": [
+              0.012523144805518454,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tie_break_level": 1,
+            "neighbors": [
+              {
+                "rank": 1,
+                "sample_id": 289,
+                "row_idx": 288,
+                "label": 0,
+                "label_en": "Black Spot",
+                "label_zh": "黑斑病",
+                "dist": 0.012523144805518454
+              }
+            ],
+            "ops": {
+              "dist_calcs": 8585,
+              "comparisons": 8840,
+              "swaps_or_moves": 8,
+              "nodes_visited": 0,
+              "nodes_pruned": 0,
+              "points_pruned_annular": 0,
+              "extra_bytes": 48
+            }
+          },
+          "balltree": {
+            "pred_label": 0,
+            "pred_en": "Black Spot",
+            "pred_zh": "黑斑病",
+            "scores": [
+              6335.964954032804,
+              0,
+              0,
+              0,
+              0
+            ],
+            "votes": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dist_sum": [
+              0.012523144805518454,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tie_break_level": 1,
+            "neighbors": [
+              {
+                "rank": 1,
+                "sample_id": 289,
+                "row_idx": 288,
+                "label": 0,
+                "label_en": "Black Spot",
+                "label_zh": "黑斑病",
+                "dist": 0.012523144805518454
+              }
+            ],
+            "ops": {
+              "dist_calcs": 343,
+              "comparisons": 435,
+              "swaps_or_moves": 6,
+              "nodes_visited": 163,
+              "nodes_pruned": 51,
+              "points_pruned_annular": 161,
+              "extra_bytes": 48
+            }
+          },
+          "equivalent": true,
+          "differences": 0,
+          "max_distance_diff": 0,
+          "equivalence": "PASS (0 diffs)"
+        }
+      },
+      "predict_batch": {
+        "total": 490,
+        "correct": 489,
+        "accuracy": 0.9979591836734694,
+        "confusion_matrix": [
+          [
+            67,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            63,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            142,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            134,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            83
+          ]
+        ],
+        "row_totals": [
+          67,
+          63,
+          142,
+          134,
+          84
+        ]
+      },
+      "evidence_index": {
+        "test_ds_summary": {
+          "total": 34,
+          "passed": 34,
+          "failed": 0
+        },
+        "test_ae_k3_pred_zh": "霜霉病",
+        "test_ae_k1_pred_label": 3,
+        "trace_one_steps": 184,
+        "head_strip_passed": true,
+        "source_compliance_passed": true,
+        "files_count": 15
+      },
+      "artifact_files": {
+        "json_count": 29,
+        "csv_count": 22,
+        "total_bytes": 168908683
+      }
+    },
+    "acceptance": {
+      "passed": true,
+      "passed_count": 11,
+      "total": 11,
+      "failed_count": 0,
+      "timestamp": "2026-12-29 06:22:37",
+      "report_path": "\\\\wsl.localhost\\Ubuntu\\home\\chy\\rose-detect-dist-linux\\run\\artifacts\\acceptance\\acceptance_report.json"
+    },
+    "acceptance_log": "artifacts\\logs\\dist_wsl_acceptance.log"
+  },
+  "summary": {
+    "both_dist_exist": true,
+    "both_isolated_from_repo": true,
+    "both_build_selfcheck_passed": true,
+    "both_pipeline_passed": true,
+    "both_acceptance_passed": true
+  }
+}

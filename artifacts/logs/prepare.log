@@ -1,0 +1,68 @@
+ELAPSED 389.5
+{
+ "totals": {
+  "received": 2458,
+  "excluded": 5,
+  "train_orig": 1717,
+  "val": 246,
+  "test": 490,
+  "train_aug": 6868,
+  "manifest_rows": 9321
+ },
+ "exclusion_reasons": {
+  "P1_UNMAPPED_LABEL": 0,
+  "P2_CORRUPT_IMAGE": 0,
+  "P3_SHA256_LABEL_CONFLICT": 0,
+  "P4_SHA256_EXACT_DUP": 0,
+  "P5_HOMOLOGY_LABEL_CONFLICT": 5
+ },
+ "homology_groups_total": 2441,
+ "homology_groups_multi": 12,
+ "per_class": [
+  [
+   0,
+   335,
+   0,
+   234,
+   34,
+   67,
+   936
+  ],
+  [
+   1,
+   316,
+   0,
+   221,
+   32,
+   63,
+   884
+  ],
+  [
+   2,
+   712,
+   0,
+   499,
+   71,
+   142,
+   1996
+  ],
+  [
+   3,
+   668,
+   0,
+   467,
+   67,
+   134,
+   1868
+  ],
+  [
+   4,
+   427,
+   5,
+   296,
+   42,
+   84,
+   1184
+  ]
+ ]
+}

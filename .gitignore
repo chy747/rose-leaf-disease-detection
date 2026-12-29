@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/*.o
+build/*.log
+build/cli_probe/
+build/CMakeCache.txt
+build/CMakeFiles/
+build/cmake_install.cmake
+build/Makefile
+.DS_Store
+artifacts/console_uploads/
+artifacts/console_outputs/
+artifacts/console_state.json

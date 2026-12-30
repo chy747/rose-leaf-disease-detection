@@ -1,9 +1,14 @@
-TIMESTAMP_START=2026-12-29 23:40:27 HKT
-COMMAND=bash scripts/build.sh /mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/rose_engine
-WORKDIR=/mnt/c/Users/13998/OneDrive/Desktop/123
-GCC_VERSION=gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
------ OUTPUT (stdout+stderr) -----
-Built: /mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/rose_engine
------ END -----
+COMMAND=bash /mnt/c/Users/13998/OneDrive/Desktop/123/scripts/build.sh /mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/rose_engine
+CWD=/mnt/c/Users/13998/OneDrive/Desktop/123
+ENV_OVERRIDES=(none)
+TIMESTAMP_START=2026-12-30 10:16:00 +0800
+TIMESTAMP_END=2026-12-30 10:16:05 +0800
 EXIT_CODE=0
-TIMESTAMP_END=2026-12-29 23:40:32 HKT
+STDOUT_BYTES=87
+STDERR_BYTES=0
+----- STDOUT -----
+Built: /mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/rose_engine
+
+----- STDERR -----
+
+----- END -----

@@ -1,6 +1,6 @@
 {
   "schema": "rose_detect.dist_status.v1",
-  "generated_at": "2026-12-29T06:56:15Z",
+  "generated_at": "2026-12-30T02:17:23Z",
   "repo_root": "C:\\Users\\13998\\OneDrive\\Desktop\\123",
   "windows": {
     "dist_dir": "C:\\Users\\13998\\OneDrive\\Desktop\\rose-detect-dist-win",
@@ -9,7 +9,7 @@
     "manifest_found": true,
     "manifest_path": "C:\\Users\\13998\\OneDrive\\Desktop\\rose-detect-dist-win\\dist_manifest.json",
     "version": "1.0.0",
-    "built_at": "2026-12-29T06:55:59Z",
+    "built_at": "2026-12-29T08:56:16Z",
     "platform": {
       "os_name": "nt",
       "sys_platform": "win32",
@@ -20,8 +20,8 @@
     "runtime_python": "C:\\Users\\13998\\OneDrive\\Desktop\\rose-detect-dist-win\\.venv\\Scripts\\python.exe",
     "runtime_python_version": "Python 3.12.14",
     "engine_path": "C:\\Users\\13998\\OneDrive\\Desktop\\rose-detect-dist-win\\engine\\rose_engine.exe",
-    "engine_bytes": 248940,
-    "engine_sha256": "84437b5997617723008c1066da429efde7c44750ce7a588e2e2d6dcd2a7cd662",
+    "engine_bytes": 251258,
+    "engine_sha256": "4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d",
     "package_files_count": 18,
     "build_selfcheck_passed": true,
     "pretrained_weights": {
@@ -324,7 +324,7 @@
     "manifest_found": true,
     "manifest_path": "\\\\wsl.localhost\\Ubuntu\\home\\chy\\rose-detect-dist-linux\\dist_manifest.json",
     "version": "1.0.0",
-    "built_at": "2026-12-29T06:56:00Z",
+    "built_at": "2026-12-29T08:56:22Z",
     "platform": {
       "os_name": "posix",
       "sys_platform": "linux",
@@ -335,8 +335,8 @@
     "runtime_python": "/home/chy/rose-detect-dist-linux/.venv/bin/python",
     "runtime_python_version": "Python 3.13.7",
     "engine_path": "/home/chy/rose-detect-dist-linux/engine/rose_engine",
-    "engine_bytes": 168832,
-    "engine_sha256": "1729cafad56d483fa753d0ad9e104c7d3296dd04aa7906b54c64441a64593ed0",
+    "engine_bytes": 169024,
+    "engine_sha256": "64526be3263d4ed66c40f3593ebebd8856bc42c6380f59d539dfe2ebc46a7bb1",
     "package_files_count": 18,
     "build_selfcheck_passed": true,
     "pretrained_weights": {

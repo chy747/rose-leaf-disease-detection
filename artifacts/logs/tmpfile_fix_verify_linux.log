@@ -1,0 +1,17 @@
+=== TIMESTAMP 2026-12-30T10:15:21+08:00 ===
+CMAKE_CONFIGURE_EXIT=0
+-- Configuring done (5.0s)
+-- Generating done (0.5s)
+-- Build files have been written to: /mnt/c/Users/13998/AppData/Local/Temp/rose_cmake_tmpfile2/build
+CMAKE_BUILD_EXIT=0
+[ 87%] Built target rosecore
+[ 93%] Building C object CMakeFiles/rose_engine.dir/c/cli/rose_engine_main.c.o
+[100%] Linking C executable rose_engine
+[100%] Built target rose_engine
+{"command":"version","ok":true,"version":"1.0.0","protocol":"ROSE_ENGINE_JSON_V1"}
+VERSION_EXIT=0
+test-ds summary {'total': 34, 'passed': 34, 'failed': 0}
+TEST_DS_EXIT=0
+{"command":"trace-one","ok":true,"status":0,"out":"/mnt/c/Users/13998/AppData/Local/Temp/rose_tmpfile_fix_trace_linux2.json","pred_label":0,"pred_en":"Black Spot","pred_zh":"黑斑病","k_used":1,"tie_break_level":1,"steps_count":192}
+TRACE_ONE_EXIT=0
+=== leftover rosetmp files in repo/tmp ===

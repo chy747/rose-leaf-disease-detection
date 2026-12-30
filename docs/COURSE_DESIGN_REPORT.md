@@ -689,6 +689,13 @@ EXIT_CODE=0
 
 - **回归复测：** `python -B tests/test_console.py` 输出 `Ran 12 tests in 13.777s`、`OK`、`EXIT_CODE=0`，其中 `test_http_job_cancel_idle_and_running_no_deadlock`、`test_report_generation_real_artifacts` 等全部通过；修复后 GUI 日志第 53 行为 `BATCH_JOB success 0 [ '批量测试 TEST 490 张 + 5×5 混淆矩阵 + 在线离线一致性抽检:success:0' ]`，页面显示 490 张、489 正确、99.80%、5×5 矩阵与 R02422（见 7.5 节图 P2）。
 
+**真实调试问题 2（Windows 非管理员用户下的临时文件）：**
+
+- **现象：** 普通用户双击运行 Windows 成品时，系统自检第 3 步 `rose_engine.exe test-ds` 退出码 2；单图识别返回 `{"command":"trace-one","ok":false,"status":8,"status_name":"ROSE_ERR_OUT_OF_MEMORY","error":"out of memory"}`、退出码 8。
+- **根因：** MinGW 的 `tmpfile()` 在当前盘根目录创建文件（实测路径 `\\?\C:\tq50`）；非管理员进程无权在 `C:\` 根目录创建文件，`tmpfile()` 返回 `NULL`。`rose_run_test_ds` 将其返回 `ROSE_ERR_IO`（数值 2），`cmd_trace_one` 将其与内存分配失败合并处理而误报 `ROSE_ERR_OUT_OF_MEMORY`（数值 8）。提权环境测试因此不暴露该问题，而普通用户启动必现。
+- **修复：** 新增 `rose_tmpfile()`（`c/src/rose_platform.c`，声明于 `c/include/rose_util.h`）：Windows 用 `GetTempPathA` 取得 `%TEMP%`，以 `_open(..., _O_TEMPORARY | _O_CREAT | _O_EXCL | _O_BINARY, ...)` + `_fdopen` 创建关闭即删除的临时文件；POSIX 用 `mkstemp` + `fdopen` + `unlink`。替换 `c/src/rose_tests.c` 与 `c/cli/rose_engine_main.c` 中全部 `tmpfile()` 调用；`cmd_trace_one` 将临时文件失败单列为 `ROSE_ERR_IO`。
+- **复测：** 受限令牌（`runas /trustlevel:0x20000`）下修复前 `TEST_DS_EXIT=2`、`TRACE_ONE_EXIT=8`；修复后 `TEST_DS_EXIT=0`、`TRACE_ONE_EXIT=0`。修复后探针确认临时文件位于 `%TEMP%\rosetmp_*.tmp` 且关闭后自动删除；操控台系统自检 3/3 成功，上传 `Dry_Leaf (4).jpg` 返回 `2 干叶`（Top-1 sample 727，距离 `1.46243078982617e-07`）。完整记录见 `docs/ISSUE_WIN_TMPFILE_FIX.md` 与 `artifacts/logs/tmpfile_fix_*.log`。
+
 ### 7.2　个人分工与答辩准备
 
 | 姓名及学号 | 本人完成的工作 | 源文件与关键函数 | 测试或答辩证据 |
@@ -736,7 +743,7 @@ EXIT_CODE=0
 - ☑ 实验记录与混淆矩阵（`artifacts/exp1/`、`artifacts/exp2/`、`artifacts/predict_batch/`）
 - ☑ 课程设计报告及个人分工（本文件第 7.2、7.5 节）
 
-**DOCX 生成与校验说明：** `docs/COURSE_DESIGN_REPORT.docx` 由 `scripts/build_course_report_docx.py` 使用 python-docx 生成，并重新打开核对段落、表格、内嵌图片、章节标题与模板禁止标记（191 段、38 个表格、9 张内嵌图片）。生成脚本已清除 python-docx 模板默认的 `Microsoft Macintosh Word` 与 `<Pages>1</Pages>` 元数据并改写为 `python-docx`，不声称任何实际页数。另用 LibreOffice 26.2.7.3 headless 将 DOCX 转为 PDF（exit 0、38 页）并抽查封面、结构表页与图 A1/表 A2 页的渲染；本机未安装 Microsoft Word，未在 Microsoft Word 中核对分页。
+**DOCX 生成与校验说明：** `docs/COURSE_DESIGN_REPORT.docx` 由 `scripts/build_course_report_docx.py` 使用 python-docx 生成，并重新打开核对段落、表格、内嵌图片、章节标题与模板禁止标记（196 段、38 个表格、9 张内嵌图片）。生成脚本已清除 python-docx 模板默认的 `Microsoft Macintosh Word` 与 `<Pages>1</Pages>` 元数据并改写为 `python-docx`，不声称任何实际页数。另用 LibreOffice 26.2.7.3 headless 将 DOCX 转为 PDF（exit 0、39 页）并抽查封面、结构表页与图 A1/表 A2 页的渲染；本机未安装 Microsoft Word，未在 Microsoft Word 中核对分页。
 
 ### 7.5　个人过程记录与迭代佐证
 

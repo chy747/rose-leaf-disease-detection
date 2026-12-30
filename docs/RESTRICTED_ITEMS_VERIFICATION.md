@@ -14,10 +14,11 @@
 | 6 | C11 引擎从源码重新编译 | ✅ 通过（34/34） | `artifacts/logs/restricted_build_win.log`、`artifacts/restricted_checks/cmake_wsl.log` |
 | 7 | 空 artifacts 完整 5× 训练 + 一键全流程（10 步） | ✅ 通过（10/10 步 exit 0） | `artifacts/logs/restricted_full_pipeline.log`、`artifacts/restricted_checks/full_pipeline_rerun.json` |
 | 8 | 真实浏览器 GUI 点击 + 打印 PDF | ✅ 通过 | `artifacts/logs/restricted_gui_browser_test.log`、`artifacts/restricted_checks/rose_gui_report_printed.pdf`、`docs/screenshots/console_fresh_report.png` |
-| 9 | DOCX 页面级渲染（Word / LibreOffice） | ⚠️ 部分：LibreOffice 26.2.7.3 渲染通过（38 页）；本机无 Microsoft Word，未在 Word 中验证分页 | `artifacts/logs/restricted_docx_render.log`、`artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf`、`docs/screenshots/course_report_page_*.png` |
+| 9 | DOCX 页面级渲染（Word / LibreOffice） | ⚠️ 部分：LibreOffice 26.2.7.3 渲染通过（39 页）；本机无 Microsoft Word，未在 Word 中验证分页 | `artifacts/logs/restricted_docx_render.log`、`artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf`、`docs/screenshots/course_report_page_*.png` |
 | 10 | GitHub 仓库网页视觉渲染 | ✅ 通过（Edge 160 截图已人工查看） | `docs/screenshots/github_repo_page.png` |
 | 11 | `scripts/build_dist.py` / `scripts/run_dist_pipeline.py` 重跑 | 未在本轮重跑；既有两套仓库外 dist 证据保留在 `docs/DIST_DELIVERY.md` 与 `artifacts/dist/dist_status.json` | 见 `docs/DIST_DELIVERY.md` |
 | 12 | 现场答辩 / 教师评价附录 | 不适用（课程现场环节） | 报告模板附录为教师填写 |
+| 13 | Windows 非管理员令牌下引擎运行（用户反馈的 `ROSE_ERR_OUT_OF_MEMORY` / `test-ds` exit 2） | ✅ 已修复并验证 | `docs/ISSUE_WIN_TMPFILE_FIX.md`、`artifacts/logs/tmpfile_fix_verify.log`、`artifacts/logs/tmpfile_fix_console_verify.log` |
 
 ---
 
@@ -78,7 +79,7 @@ ROSE_ENGINE=/mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/
 ## 6. C11 引擎重新编译
 
 - `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build.ps1 -Out "artifacts\restricted_checks\rose_engine_rebuild.exe"` → **exit 0**（严格 C11 flags 见日志）；随后 `version` **exit 0**、`test-ds` **exit 0**（34/34）；重新编译的临时二进制记录 SHA-256 后已删除，未改动仓库 `build/rose_engine.exe`。
-- WSL CMake 也重新编译并通过（见第 2 节）；Release 引擎另见 `artifacts/release/RELEASE_MANIFEST.json`（Windows PE 248,940 bytes，Linux ELF 168,832 bytes）。
+- WSL CMake 也重新编译并通过（见第 2 节）；Release 引擎另见 `artifacts/release/RELEASE_MANIFEST.json`（Windows PE 251,258 bytes，Linux ELF 169,024 bytes；包含 `rose_tmpfile()` 修复）。
 
 ## 7. 空 artifacts 完整 5× 训练 + 一键全流程
 
@@ -112,7 +113,7 @@ ROSE_ENGINE=/mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/
 ## 9. DOCX 页面级渲染
 
 - 本机原本无 Word / LibreOffice / pandoc；通过 `sudo apt-get -y --no-install-recommends install libreoffice-writer` 安装 LibreOffice 26.2.7.3（exit 0）。
-- `soffice -env:UserInstallation=file:///mnt/c/Users/13998/AppData/Local/Temp/rose_lo_profile --headless --convert-to pdf --outdir <OUT> docs/COURSE_DESIGN_REPORT.docx` → **SOFFICE_EXIT=0**；`pdfinfo` 显示 **Pages: 38**，Title 为《数据结构》课程设计报告：基于机器视觉的玫瑰花叶病虫害检测系统，Author 为 `〔请填写〕`，Producer 为 `LibreOffice 26.2.7.3 (X86_64)`。
+- `soffice -env:UserInstallation=file:///mnt/c/Users/13998/AppData/Local/Temp/rose_lo_profile --headless --convert-to pdf --outdir <OUT> docs/COURSE_DESIGN_REPORT.docx` → **SOFFICE_EXIT=0**；`pdfinfo` 显示 **Pages: 39**，Title 为《数据结构》课程设计报告：基于机器视觉的玫瑰花叶病虫害检测系统，Author 为 `〔请填写〕`，Producer 为 `LibreOffice 26.2.7.3 (X86_64)`。
 - 用 `pdftoppm` 抽查封面、结构表页、图 A1/表 A2 页：`docs/screenshots/course_report_page_01.png`、`course_report_page_10.png`、`course_report_page_17.png`；完整 PDF 副本 `artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf`（2,895,900 bytes，SHA-256 `7d33a1463e141eb0203fbd4f809224621db639a427505c82f28eee590c963277`）。
 - 如实说明：本机没有 Microsoft Word，未在 Word 中核对分页；DOCX 的 `docProps/app.xml` 已去除模板默认的 `Microsoft Macintosh Word` / `<Pages>1</Pages>`，元数据为 `python-docx`。
 
@@ -126,4 +127,4 @@ ROSE_ENGINE=/mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/
 
 - `scripts/build_dist.py` 与 `scripts/run_dist_pipeline.py`：本轮未重跑（两套仓库外成品系统之前已构建并验收 11/11，记录在 `docs/DIST_DELIVERY.md`、`artifacts/dist/dist_status.json`）。
 - 现场答辩与教师填写附录：属于课程现场环节，不适用自动验证。
-- Microsoft Word 中的分页核对：本机无 Word，已用 LibreOffice 26.2.7.3 渲染 38 页替代验证。
+- Microsoft Word 中的分页核对：本机无 Word，已用 LibreOffice 26.2.7.3 渲染 39 页替代验证。

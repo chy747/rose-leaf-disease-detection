@@ -1,67 +1,54 @@
-COMMAND=python -B scripts/build_release.py
-CWD=C:\Users\13998\OneDrive\Desktop\123
-ENV_OVERRIDES=(none)
-TIMESTAMP_START=2026-12-30 00:36:49 +0800
-TIMESTAMP_END=2026-12-30 00:37:08 +0800
-EXIT_CODE=0
-STDOUT_BYTES=1881
-STDERR_BYTES=0
------ STDOUT -----
-{
-  "schema": "rose_detect.release_manifest.v1",
-  "platform": "win",
-  "repo_root": "C:\\Users\\13998\\OneDrive\\Desktop\\123",
-  "engine": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe",
-  "compiled": true,
-  "engine_checks": {
-    "version": {
-      "passed": true,
-      "exit_code": 0,
-      "stdout_file": "artifacts/release/acceptance/c11_version.json"
-    },
-    "test_ds": {
-      "passed": true,
-      "exit_code": 0,
-      "stdout_file": "artifacts/release/acceptance/c11_test_ds.json"
-    },
-    "test_ae": {
-      "passed": true,
-      "exit_code": 0,
-      "stdout_file": "artifacts/release/acceptance/c11_test_ae.json"
-    },
-    "test_ae_edist1_5": {
-      "passed": true,
-      "exit_code": 0,
-      "stdout_file": "artifacts/release/acceptance/c11_test_ae_edist1_5.json"
-    }
-  },
-  "release_acceptance": {
-    "passed": true,
-    "passed_count": 11,
-    "total": 11,
-    "failed_count": 0,
-    "timestamp": "2026-12-30 00:37:00",
-    "report_path": "artifacts/release/acceptance/acceptance_report.json",
-    "executed_this_run": true
-  },
-  "predict_one": {
-    "pred_label": 0,
-    "pred_zh": "黑斑病",
-    "compare_modes_equivalence": "PASS (0 diffs)",
-    "top1_sample_id": 22,
-    "top1_dist": 0.010224860657728131,
-    "out_json": "artifacts/release/predict_one/pred_one.json",
-    "trace_json": "artifacts/release/predict_one/trace_one.json",
-    "figure": "artifacts/release/predict_one/fig3_single_prediction.png",
-    "image": "C:\\Users\\13998\\OneDrive\\Desktop\\选题3-数据集\\ros\\Original_Rose_leaf_Disease_Dataset\\Test\\Black Sport\\Black_Sport (14).jpg",
-    "compare_modes_equivalent": true,
-    "compare_modes_differences": 0,
-    "executed_this_run": true
-  },
-  "manifest": "artifacts/release/RELEASE_MANIFEST.json",
-  "failures": []
-}
-
------ STDERR -----
-
------ END -----
+{
+  "schema": "rose_detect.release_manifest.v1",
+  "platform": "win",
+  "repo_root": "C:\\Users\\13998\\OneDrive\\Desktop\\123",
+  "engine": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe",
+  "compiled": true,
+  "engine_checks": {
+    "version": {
+      "passed": true,
+      "exit_code": 0,
+      "stdout_file": "artifacts/release/acceptance/c11_version.json"
+    },
+    "test_ds": {
+      "passed": true,
+      "exit_code": 0,
+      "stdout_file": "artifacts/release/acceptance/c11_test_ds.json"
+    },
+    "test_ae": {
+      "passed": true,
+      "exit_code": 0,
+      "stdout_file": "artifacts/release/acceptance/c11_test_ae.json"
+    },
+    "test_ae_edist1_5": {
+      "passed": true,
+      "exit_code": 0,
+      "stdout_file": "artifacts/release/acceptance/c11_test_ae_edist1_5.json"
+    }
+  },
+  "release_acceptance": {
+    "passed": true,
+    "passed_count": 11,
+    "total": 11,
+    "failed_count": 0,
+    "timestamp": "2026-12-30 10:16:56",
+    "report_path": "artifacts/release/acceptance/acceptance_report.json",
+    "executed_this_run": true
+  },
+  "predict_one": {
+    "pred_label": 0,
+    "pred_zh": "黑斑病",
+    "compare_modes_equivalence": "PASS (0 diffs)",
+    "top1_sample_id": 22,
+    "top1_dist": 0.010224860657728131,
+    "out_json": "artifacts/release/predict_one/pred_one.json",
+    "trace_json": "artifacts/release/predict_one/trace_one.json",
+    "figure": "artifacts/release/predict_one/fig3_single_prediction.png",
+    "image": "C:\\Users\\13998\\OneDrive\\Desktop\\选题3-数据集\\ros\\Original_Rose_leaf_Disease_Dataset\\Test\\Black Sport\\Black_Sport (14).jpg",
+    "compare_modes_equivalent": true,
+    "compare_modes_differences": 0,
+    "executed_this_run": true
+  },
+  "manifest": "artifacts/release/RELEASE_MANIFEST.json",
+  "failures": []
+}

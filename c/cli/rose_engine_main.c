@@ -2024,16 +2024,19 @@ static int cmd_trace_one(int argc, char **argv) {
         scaled_norm = (float)sqrt(ss);
     }
     nbuf = (HeapItem *)calloc((size_t)k, sizeof(HeapItem));
-    tmp = tmpfile();
-    if (nbuf == NULL || tmp == NULL) {
-        free(nbuf);
-        if (tmp != NULL) {
-            fclose(tmp);
-        }
+    if (nbuf == NULL) {
         free(q_scaled);
         free(qvec_owned);
         rose_engine_free(eng);
         return print_error("trace-one", ROSE_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    tmp = rose_tmpfile();
+    if (tmp == NULL) {
+        free(nbuf);
+        free(q_scaled);
+        free(qvec_owned);
+        rose_engine_free(eng);
+        return print_error("trace-one", ROSE_ERR_IO, "cannot create temporary file for trace");
     }
     tctx.fp = tmp;
     tctx.counter = 3;
@@ -2349,25 +2352,30 @@ static int cmd_graph_analyze(int argc, char **argv) {
     }
     {
         /* write graph JSON with command fields prefixed by wrapping into the object */
-        FILE *tf = tmpfile();
-        if (tf != NULL) {
-            (void)cg_dump_json(&g, tf, total);
-            {
-                char *dump = read_tmpfile_string(tf);
-                fclose(tf);
-                if (dump != NULL) {
-                    fputs("{\"command\":\"graph-analyze\",\"ok\":true,\"status\":0,", fo);
-                    /* dump starts with '{', skip it */
-                    if (dump[0] == '{') {
-                        fputs(dump + 1, fo);
-                    } else {
-                        fputs(dump, fo);
-                    }
-                    fputc('\n', fo);
-                    free(dump);
-                }
-            }
+        FILE *tf = rose_tmpfile();
+        char *dump;
+        if (tf == NULL) {
+            fclose(fo);
+            cg_free(&g);
+            return print_error("graph-analyze", ROSE_ERR_IO, "cannot create temporary file for graph");
         }
+        (void)cg_dump_json(&g, tf, total);
+        dump = read_tmpfile_string(tf);
+        fclose(tf);
+        if (dump == NULL) {
+            fclose(fo);
+            cg_free(&g);
+            return print_error("graph-analyze", ROSE_ERR_IO, "cannot read temporary graph output");
+        }
+        fputs("{\"command\":\"graph-analyze\",\"ok\":true,\"status\":0,", fo);
+        /* dump starts with '{', skip it */
+        if (dump[0] == '{') {
+            fputs(dump + 1, fo);
+        } else {
+            fputs(dump, fo);
+        }
+        fputc('\n', fo);
+        free(dump);
     }
     fclose(fo);
     {

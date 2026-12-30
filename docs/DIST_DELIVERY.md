@@ -10,10 +10,12 @@
 
 | 成品系统 | 位置（仓库外） | 运行时 | C11 引擎 | 全流程训练+测试 | 自动验收 |
 | --- | --- | --- | --- | --- | --- |
-| **Windows** | `C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win` | Python 3.12.14 + torch 2.11.0+cu128（CUDA: RTX 5070 Ti Laptop GPU） | `engine\rose_engine.exe`，248,940 bytes，SHA-256 `84437b5997617723008c1066da429efde7c44750ce7a588e2e2d6dcd2a7cd662` | 9/9 步骤 exit 0；TEST **489/490 = 0.9979591836734694** | **11/11 PASS**（2026-12-29 05:59:34） |
-| **WSL Linux** | `/home/chy/rose-detect-dist-linux` | Python 3.13.7 + torch 2.16.0+cu132（CUDA: RTX 5070 Ti Laptop GPU） | `engine/rose_engine`，168,832 bytes，SHA-256 `1729cafad56d483fa753d0ad9e104c7d3296dd04aa7906b54c64441a64593ed0` | 9/9 步骤 exit 0；TEST **489/490 = 0.9979591836734694** | **11/11 PASS**（2026-12-29 06:22:37） |
+| **Windows** | `C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win` | Python 3.12.14 + torch 2.11.0+cu128（CUDA: RTX 5070 Ti Laptop GPU） | `engine\rose_engine.exe`，251,258 bytes，SHA-256 `4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d` | 9/9 步骤 exit 0；TEST **489/490 = 0.9979591836734694** | **11/11 PASS**（2026-12-29 05:59:34；2026-12-30 换装修复引擎后自检与单图识别复测通过） |
+| **WSL Linux** | `/home/chy/rose-detect-dist-linux` | Python 3.13.7 + torch 2.16.0+cu132（CUDA: RTX 5070 Ti Laptop GPU） | `engine/rose_engine`，169,024 bytes，SHA-256 `64526be3263d4ed66c40f3593ebebd8856bc42c6380f59d539dfe2ebc46a7bb1` | 9/9 步骤 exit 0；TEST **489/490 = 0.9979591836734694** | **11/11 PASS**（2026-12-29 06:22:37；2026-12-30 换装修复引擎） |
 
 两套成品均通过 `python -I bootstrap.py` 启动，`bootstrap.py` 强制 `ROSE_ENGINE` 指向各自 dist 的引擎，并在导入前后断言所有 `rose_detect*` 模块都来自各自 dist 的 `app/`；运行时不从源码仓库导入任何 `.py`。
+
+> 更新（2026-12-30）：修复 Windows 非管理员环境下 MinGW `tmpfile()` 写 `C:\` 根目录导致 `test-ds` exit 2 / `trace-one` `ROSE_ERR_OUT_OF_MEMORY` 的问题（见 [ISSUE_WIN_TMPFILE_FIX.md](ISSUE_WIN_TMPFILE_FIX.md)），并已替换两套 dist 的引擎、重写 `dist_manifest.json` 与 `artifacts/dist/dist_status.json`。本文下方引用的历史构建日志 JSON 为 2026-12-29 原始构建输出，其中的旧哈希仅作历史记录；当前哈希以上表、`dist_manifest.json` 与 `artifacts/dist/dist_status.json` 为准。
 
 ---
 
@@ -30,7 +32,7 @@
 | 隔离引导 | `bootstrap.py`：`sys.path.insert(0, app)`；读取 `dist_manifest.json` 删除 `source_repo` 路径；强制 `os.environ["ROSE_ENGINE"]` 为 dist 引擎；设置 `TORCH_HOME` / `MPLCONFIGDIR` 到 dist `cache/`；导入 `rose_detect` 与 `rose_detect.cli` 前后两次断言所有 `rose_detect*` 模块 `__file__` 位于 dist 内 | 同左 |
 | venv 兜底隔离 | `.venv\Lib\site-packages\sitecustomize.py`（由 `scripts/build_dist.py` 生成）：即使直接运行裸 `.venv\Scripts\python.exe -I`，也会在 site 初始化时把 dist `app` 置顶并移除宿主 editable finder；实测 `rose_detect.__file__` 位于 dist、`under_repo=False` | `.venv/lib/python3.13/site-packages/sitecustomize.py` 同左；实测 `rose_detect.__file__` 位于 dist |
 | 离线预训练权重缓存 | `cache\torch\hub\checkpoints\convnext_tiny-983f1562.pth`（114,419,221 bytes，SHA-256 `983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d`） | `cache/torch/hub/checkpoints/convnext_tiny-983f1562.pth`（同一官方权重副本） |
-| 构建清单 | `dist_manifest.json`（5,503 bytes）：平台、源仓库、引擎 SHA-256、18 个包文件 SHA-256、launcher/console_launcher、自检结果（含 `console --help`） | `dist_manifest.json`（5,283 bytes）：同字段 |
+| 构建清单 | `dist_manifest.json`（5,584 bytes）：平台、源仓库、引擎 SHA-256、18 个包文件 SHA-256、launcher/console_launcher、自检结果（含 `console --help`） | `dist_manifest.json`（5,364 bytes）：同字段 |
 | 运行时依赖 | dist 内 `.venv`（`--system-site-packages`，11.4 MB）继承本机全局 torch 2.11.0+cu128 / torchvision 0.26.0+cu128 / numpy 2.3.5 / matplotlib 3.11.2 等 | dist 内独立 `.venv`（约 6.0 GB）：torch 2.16.0+cu132、torchvision 0.29.2+cu132、matplotlib 3.11.2、numpy 2.6.0、Pillow 13.0.0、scipy 1.18.1、pandas 3.1.2、scikit-image 0.26.0 |
 
 隔离自检（两套 dist 均通过）：`engine version` 返回 `{"command":"version","ok":true,"version":"1.0.0","protocol":"ROSE_ENGINE_JSON_V1"}`，`engine test-ds` 返回 `{"total":34,"passed":34,"failed":0}`，`<launcher> --version` 返回 `rose-detect 1.0.0`。

@@ -482,10 +482,12 @@ python scripts\acceptance_check.py --dataset-root "<DATASET_ROOT>" --artifacts a
 
 | 成品 | 位置（仓库外） | 引擎 | 训练 + 测试真实结果 | 验收 |
 | --- | --- | --- | --- | --- |
-| Windows | `C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win` | `engine\rose_engine.exe`（248,940 bytes，SHA-256 `84437b5997617723008c1066da429efde7c44750ce7a588e2e2d6dcd2a7cd662`） | 9/9 步 exit 0；full GPU 训练 best epoch 8、VAL 0.9959349632263184；TEST **489/490 = 0.9979591836734694**；混淆矩阵行合计 `[67,63,142,134,84]` | 11/11 PASS |
-| WSL Linux | `/home/chy/rose-detect-dist-linux` | `engine/rose_engine`（168,832 bytes，SHA-256 `1729cafad56d483fa753d0ad9e104c7d3296dd04aa7906b54c64441a64593ed0`） | 9/9 步 exit 0；full GPU 训练 best epoch 7、VAL 0.9959349632263184；TEST **489/490 = 0.9979591836734694**；混淆矩阵行合计 `[67,63,142,134,84]` | 11/11 PASS |
+| Windows | `C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win` | `engine\rose_engine.exe`（251,258 bytes，SHA-256 `4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d`） | 9/9 步 exit 0；full GPU 训练 best epoch 8、VAL 0.9959349632263184；TEST **489/490 = 0.9979591836734694**；混淆矩阵行合计 `[67,63,142,134,84]` | 11/11 PASS |
+| WSL Linux | `/home/chy/rose-detect-dist-linux` | `engine/rose_engine`（169,024 bytes，SHA-256 `64526be3263d4ed66c40f3593ebebd8856bc42c6380f59d539dfe2ebc46a7bb1`） | 9/9 步 exit 0；full GPU 训练 best epoch 7、VAL 0.9959349632263184；TEST **489/490 = 0.9979591836734694**；混淆矩阵行合计 `[67,63,142,134,84]` | 11/11 PASS |
 
 两套 dist 均通过 `python -I bootstrap.py` 启动并强制 `ROSE_ENGINE` 指向 dist 内引擎；`dist_status.json` 的 `summary` 为 `{"both_dist_exist": true, "both_isolated_from_repo": true, "both_build_selfcheck_passed": true, "both_pipeline_passed": true, "both_acceptance_passed": true}`。仓库默认 C11 构建仍为纯 ISO C11 标量核（AVX2 仅显式宏 opt-in），`docs/SPEC.md` 未改动。
+
+> 更新（2026-12-30）：两套 dist 引擎已替换为包含 Windows 非管理员 `tmpfile()` 修复的新版（详见 [ISSUE_WIN_TMPFILE_FIX.md](ISSUE_WIN_TMPFILE_FIX.md)），上表哈希与字节数为替换后的实测值。
 
 ---
 

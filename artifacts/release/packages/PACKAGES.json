@@ -1,7 +1,7 @@
 {
   "schema": "rose_detect.release_packages.v1",
-  "generated_at": "2026-12-30T03:21:32+0800",
-  "base_commit": "76a45e6dd4799190af15fe441dc2fd98518d540d",
+  "generated_at": "2026-12-30T10:17:41+0800",
+  "engine_fix": "rose_tmpfile (Windows non-admin safe) + graph-analyze/snapshot temp-file error handling; see docs/ISSUE_WIN_TMPFILE_FIX.md",
   "contents": [
     "acceptance/acceptance_report.json",
     "acceptance/c11_test_ae.json",
@@ -33,18 +33,18 @@
       "name": "rose-release-1.0.0-win-x64.zip",
       "platform": "windows-x64",
       "format": "zip",
-      "bytes": 3298311,
-      "sha256": "18c85a8ed3701fb3cb1d6aaef9d238fc49d3d0358b84ea346d768fcd5aaa95e7",
+      "bytes": 3299752,
+      "sha256": "db533e49a340ce55ae6f3dfe17473a23074ee3d511f1e3716d323cbb7ce434aa",
       "path": "artifacts/release/packages/rose-release-1.0.0-win-x64.zip"
     },
     {
       "name": "rose-release-1.0.0-linux-x64.tar.gz",
       "platform": "linux-x64",
       "format": "tar.gz",
-      "bytes": 3291667,
-      "sha256": "5950fca5f5c7a6b79aee007ba74180ed136302a0817d389b36027670d07d872a",
+      "bytes": 3293325,
+      "sha256": "aab966f8515a65071bf9636a11c25059aaa31dd956b7bbb533b689f984489b14",
       "path": "artifacts/release/packages/rose-release-1.0.0-linux-x64.tar.gz"
     }
   ],
-  "notes": "Archives mirror artifacts/release/ (excluding packages/) plus SHA256SUMS.txt. They contain the compiled Windows PE32+ and Linux ELF rose_engine binaries, RELEASE_MANIFEST.json, acceptance JSONs, build logs and predict_one evidence."
+  "notes": "Archives mirror artifacts/release/ (excluding packages/) plus SHA256SUMS.txt. They contain the compiled Windows PE32+ and Linux ELF rose_engine binaries (with rose_tmpfile and temp-file error handling fixes), RELEASE_MANIFEST.json, acceptance JSONs, build logs and predict_one evidence."
 }

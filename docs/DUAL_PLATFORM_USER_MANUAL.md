@@ -296,7 +296,7 @@ C:\Users\13998\OneDrive\Desktop\123\artifacts\report\dashboard.html
 - 单文件、纯内联 CSS/JS，33 张图片全部以 base64 内嵌（8 张 300 DPI 图 + 25 张演示缩略图），**零外链**（无 `http://` / `https://` 字面量、无 `<script src=`、无 `<link rel="stylesheet"`），断网可看；
 - 10 个章节：总览与核心指标、数据治理、编码器与特征、VAL 选参、实验一、实验二基准、单图预测与批量评测、C11 引擎与证据、验收与优化、文件索引；
 - “验收与优化”章节已包含：11 项验收、叶容量扫描 6 档、TTA/跨轨融合探针、`channels_last` 探针、优化前后 bench 对照、优化轮 Critic 报告、9.4 成品系统与隔离构建状态；
-- 当前最终构建（2026-12-30 17:50 左右，已包含课程设计优化轮、受限项补测、PR #1/#2、双端 Release 打包、tmpfile 修复与运行环境预检）：**11,524,250 bytes**，SHA-256 `a296cca730797d6efebb02d7d5441153ec917562b05be091d61af6637e18e2ff`，与 `artifacts\logs\build_report.log` 一致。
+- 当前最终构建（2026-12-30 17:50 左右，已包含课程设计优化轮、受限项补测、PR #1/#2、双端 Release 打包、tmpfile 修复与运行环境预检）：**11,524,932 bytes**，SHA-256 `8259eccc856bc135be0c17f8e60f282944fbb644a8bb18d88442a06a4617659f`，与 `artifacts\logs\build_report.log` 一致。
 - 如需重新生成报告：
 
 ```powershell

@@ -1,6 +1,6 @@
 {
   "schema": "rose_detect.course_acceptance.v1",
-  "timestamp": "2026-12-30T10:28:41+08:00",
+  "timestamp": "2026-12-30T10:37:00+08:00",
   "repo_root": "C:\\Users\\13998\\OneDrive\\Desktop\\123",
   "artifacts": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts",
   "passed": true,
@@ -292,7 +292,7 @@
       "id": "T01_dashboard_log_match",
       "requirement": "技术仪表盘：dashboard.html 与 build_report.log 的 bytes/sha256 一致",
       "passed": true,
-      "detail": "dashboard bytes=11519903, sha256=725ddac1b087d7d3d9a1eaf0d8b1877efbeebf966e47d1c089abb76eb993a0e0，与 build_report.log 完全一致",
+      "detail": "dashboard bytes=11520139, sha256=6b61b6e7178b3d06210413860d0fbc1d08397cecd89c989873dcb71b9cf6771e，与 build_report.log 完全一致",
       "evidence": [
         "artifacts/report/dashboard.html",
         "artifacts/logs/build_report.log"

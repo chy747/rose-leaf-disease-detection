@@ -150,7 +150,7 @@
      - 真实浏览器点击“结果对比/单图识别/生成报告”成功；Edge 160 `--print-to-pdf` 打印新报告 5,782,207 bytes、`%PDF-1.4`、8 页、exit 0；
      - GitHub 仓库页面用 Edge 160 headless 截图渲染成功（`docs/screenshots/github_repo_page.png`）；
      - 未重跑 `scripts/build_dist.py` / `scripts/run_dist_pipeline.py`（既有两套仓库外 dist 11/11 验收记录保留）；Microsoft Word 页面核对因本机无 Word 未验证（已用 LibreOffice 替代）。
-    - PR：通过 `gh pr create` 向 `chy747/rose-leaf-disease-detection` 的 `main` 发起 **PR #1**：<https://github.com/chy747/rose-leaf-disease-detection/pull/1>（head `feat/course-requirements-optimization`，base `main`，state OPEN）；`main` 仍为 `45d53da38796ca40fd236ec4d0d4304cfdbf1778`，未直接修改 main。
+    - PR：通过 `gh pr create` 向 `chy747/rose-leaf-disease-detection` 的 `main` 发起 **PR #1**：<https://github.com/chy747/rose-leaf-disease-detection/pull/1>（head `feat/course-requirements-optimization`，base `main`）；该 PR 已合并，merge commit 为 `df6e64360b9ad6de17a839675434947611497074`。Windows 非管理员 `tmpfile` 修复作为后续提交 `da11a8a6c9bc6811aab39755bc9ac659f1e6ae09` 推送到同一分支，并发起 **PR #2**：<https://github.com/chy747/rose-leaf-disease-detection/pull/2>（base `main`，state OPEN）。
     - 参考仓库审查：用户提示的 `C:\Users\13998\OneDrive\Desktop\Google shijian zhou`（`https://github.com/MSZ047/datastructure.git`，commit `c50c25a`）已完整只读检查；其 C11 大根堆/哈希、18 维传统特征、ResNet18 512 维特征、报告合稿和 CI 等模块与本仓库对比后未复制/合入（本仓库实现更完整且测试准确率更高），详见 [docs/REFERENCE_REPO_REVIEW.md](REFERENCE_REPO_REVIEW.md)。
 
 10. Windows 非管理员运行单图识别报 `ROSE_ERR_OUT_OF_MEMORY` / 系统自检失败（真实问题定位与修复）：

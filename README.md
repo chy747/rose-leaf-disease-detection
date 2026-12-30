@@ -93,6 +93,45 @@ python -m pip install -r requirements.txt
 
 > 如果使用本机交付的 **Windows 成品系统** `C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win` 或 **WSL 成品系统** `/home/chy/rose-detect-dist-linux`，它们已自带隔离的 `.venv`、已编译引擎、已训练模型与预训练权重缓存，无需再安装依赖。
 
+### 3.1) 运行前环境预检（preflight，缺失依赖会阻止启动）
+
+系统在**启动操控台或执行任何业务子命令之前**会自动做一次运行环境预检；缺失必需项时直接阻止继续使用，并把安装命令打印出来（可直接复制执行）。
+
+```powershell
+# 只检查，不启动系统；有必需项缺失时退出码为 3
+python -m rose_detect preflight
+python -m rose_detect preflight --json
+# 从源码编译引擎的档位：gcc / cmake / make 变为必需项
+python -m rose_detect preflight --profile build
+```
+
+检查分两类：
+
+| 档位 | 必需项（缺失即阻止） | 建议项（缺失只提醒） |
+| --- | --- | --- |
+| `runtime`（默认，使用已编译引擎） | Python >= 3.10；`numpy`、`pillow`、`torch`、`torchvision`；可执行的 `rose_engine` | `matplotlib`、`scipy`、`pandas`、`scikit-image`；`gcc`、`cmake`、`make`；数据集目录 |
+| `build`（从源码编译） | 上述全部 + `gcc`、`cmake`（>= 3.16）、`make` / `mingw32-make` / `ninja` | 数据集目录 |
+
+本机实测缺失项与安装命令示例（Windows 未装 CMake 时会这样提示，命令可直接复制）：
+
+```powershell
+winget install -e --id Kitware.CMake
+python -m pip install --index-url https://pypi.org/simple cmake
+```
+
+WSL / Ubuntu：
+
+```bash
+sudo apt-get update && sudo apt-get install -y cmake build-essential make
+```
+
+相关开关与入口：
+
+- 跳过门禁（仅在已确认环境可用时使用）：`python -m rose_detect console --skip-preflight` 或设置环境变量 `ROSE_SKIP_PREFLIGHT=1`；
+- 操控台页面：**7. 系统自检 → 7.1 运行环境预检**，逐项显示状态，并给出“📋 复制命令”按钮；
+- HTTP 接口：`GET /api/preflight`（`?refresh=1` 强制重新检查）；
+- 详细说明与实测证据：[docs/ENV_PREFLIGHT.md](docs/ENV_PREFLIGHT.md)。
+
 ### 4) 启动可视化操控台（推荐，全部按钮操作）
 
 Windows：
@@ -232,9 +271,10 @@ C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win\rose-console.cmd
 │   ├── report.py                  # 离线单文件 HTML 可视化交付报告（内联 CSS/JS + base64 图）
 │   ├── console.py                 # 可视化操控台后端（纯标准库 HTTP 服务、任务队列、报告生成、数据集导入）
 │   ├── console_ui.py              # 可视化操控台前端（离线中文单页 HTML/CSS/JS，无外链）
-│   ├── cli.py / __main__.py       # 9 个业务子命令 + console 可视化操控台统一入口
+│   ├── preflight.py               # 运行环境预检（缺依赖时阻止启动并打印可复制的安装命令）
+│   ├── cli.py / __main__.py       # 9 个业务子命令 + console + preflight 统一入口
 ├── tests/                         # Python 单元/集成测试（data_governance 12 / traditional 16 / encoder 7 /
-│                                    #   plots 15 / cli_smoke 9 / report 8 / artifacts_integrity 7 / console 12 = 86 项）
+│                                    #   plots 15 / cli_smoke 9 / report 8 / artifacts_integrity 7 / console 12 / preflight 10 = 96 项）
 ├── scripts/
 │   ├── build.ps1 / build.sh       # Windows MinGW / Linux-WSL 构建
 │   ├── eval_improvements.py       # 叶容量扫描 + TTA/跨轨融合探针

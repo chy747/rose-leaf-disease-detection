@@ -1,6 +1,6 @@
 {
   "schema": "rose_detect.course_acceptance.v1",
-  "timestamp": "2026-12-30T10:50:07+08:00",
+  "timestamp": "2026-12-30T17:53:21+08:00",
   "repo_root": "C:\\Users\\13998\\OneDrive\\Desktop\\123",
   "artifacts": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts",
   "passed": true,
@@ -260,7 +260,7 @@
       "id": "C01_console_ui_html",
       "requirement": "操控台：build_html() 含 7 个关键字且无 http://、https://、<script src=",
       "passed": true,
-      "detail": "build_html() 长度=38717 字符；7 个关键字全部存在；http://=0, https://=0, <script src=0",
+      "detail": "build_html() 长度=41525 字符；7 个关键字全部存在；http://=0, https://=0, <script src=0",
       "evidence": [
         "rose_detect/console_ui.py::build_html"
       ]
@@ -292,7 +292,7 @@
       "id": "T01_dashboard_log_match",
       "requirement": "技术仪表盘：dashboard.html 与 build_report.log 的 bytes/sha256 一致",
       "passed": true,
-      "detail": "dashboard bytes=11520139, sha256=6b61b6e7178b3d06210413860d0fbc1d08397cecd89c989873dcb71b9cf6771e，与 build_report.log 完全一致",
+      "detail": "dashboard bytes=11524250, sha256=a296cca730797d6efebb02d7d5441153ec917562b05be091d61af6637e18e2ff，与 build_report.log 完全一致",
       "evidence": [
         "artifacts/report/dashboard.html",
         "artifacts/logs/build_report.log"
@@ -357,7 +357,7 @@
       "id": "M05_engineer_notes",
       "requirement": "交付文档：docs/ENGINEER_TECHNICAL_NOTES.md 存在且非空",
       "passed": true,
-      "detail": "存在，116122 bytes",
+      "detail": "存在，116501 bytes",
       "evidence": [
         "docs/ENGINEER_TECHNICAL_NOTES.md"
       ]
@@ -366,7 +366,7 @@
       "id": "M06_markdown_links",
       "requirement": "交付文档：README + docs/*.md 本地 Markdown 链接无缺失（排除行内代码/代码块）",
       "passed": true,
-      "detail": "检查 19 个 Markdown 文件、506 个本地链接，全部存在",
+      "detail": "检查 20 个 Markdown 文件、509 个本地链接，全部存在",
       "evidence": [
         "README.md",
         "docs/COURSE_DESIGN_REPORT.md",
@@ -382,6 +382,7 @@
         "docs/DIST_DELIVERY.md",
         "docs/DUAL_PLATFORM_USER_MANUAL.md",
         "docs/ENGINEER_TECHNICAL_NOTES.md",
+        "docs/ENV_PREFLIGHT.md",
         "docs/ISSUE_WIN_TMPFILE_FIX.md",
         "docs/OPTIMIZATION_REPORT.md",
         "docs/REFERENCE_REPO_REVIEW.md",

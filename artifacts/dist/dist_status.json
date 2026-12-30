@@ -1,6 +1,6 @@
 {
   "schema": "rose_detect.dist_status.v1",
-  "generated_at": "2026-12-30T02:17:23Z",
+  "generated_at": "2026-12-30T09:27:20Z",
   "repo_root": "C:\\Users\\13998\\OneDrive\\Desktop\\123",
   "windows": {
     "dist_dir": "C:\\Users\\13998\\OneDrive\\Desktop\\rose-detect-dist-win",
@@ -22,7 +22,7 @@
     "engine_path": "C:\\Users\\13998\\OneDrive\\Desktop\\rose-detect-dist-win\\engine\\rose_engine.exe",
     "engine_bytes": 251258,
     "engine_sha256": "4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d",
-    "package_files_count": 18,
+    "package_files_count": 19,
     "build_selfcheck_passed": true,
     "pretrained_weights": {
       "file": "C:\\Users\\13998\\OneDrive\\Desktop\\rose-detect-dist-win\\cache\\torch\\hub\\checkpoints\\convnext_tiny-983f1562.pth",
@@ -337,7 +337,7 @@
     "engine_path": "/home/chy/rose-detect-dist-linux/engine/rose_engine",
     "engine_bytes": 169024,
     "engine_sha256": "64526be3263d4ed66c40f3593ebebd8856bc42c6380f59d539dfe2ebc46a7bb1",
-    "package_files_count": 18,
+    "package_files_count": 19,
     "build_selfcheck_passed": true,
     "pretrained_weights": {
       "file": "/home/chy/rose-detect-dist-linux/cache/torch/hub/checkpoints/convnext_tiny-983f1562.pth",

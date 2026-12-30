@@ -31,7 +31,7 @@
 | Linux Release 引擎 | WSL 中 `./artifacts/release/bin/linux/rose_engine version`、`test-ds`、`test-ae --e-dist 2.0 --trace`、`test-ae --e-dist 1.5`（GCC 15.2.0） | 0（4 条） | version 1.0.0；test-ds 34/34；K=3 → `1 霜霉病`，K=1 → `3 健康叶`；e-dist=1.5 K=3 → `1 霜霉病` `tie_break_level=3` | [`linux_version.json`](../artifacts/release/acceptance/linux_version.json)、[`linux_test_ds.json`](../artifacts/release/acceptance/linux_test_ds.json)、[`linux_test_ae.json`](../artifacts/release/acceptance/linux_test_ae.json)、[`linux_checks.log`](../artifacts/release/logs/linux_checks.log) |
 | Release 一键脚本（默认） | `python -B scripts/build_release.py`（日志包装：`python -B artifacts/release/run_logged.py --log artifacts/logs/release_build_release.log --cwd "C:\Users\13998\OneDrive\Desktop\123" -- python -B scripts/build_release.py`） | 0 | stdout JSON 摘要 `compiled: true`、`failures: []`；写出 `RELEASE_MANIFEST.json` | [`artifacts/logs/release_build_release.log`](../artifacts/logs/release_build_release.log) |
 | Release 一键脚本（复用二进制） | `python -B scripts/build_release.py --skip-compile --skip-acceptance` | 0 | `compiled: false`、`failures: []`；复用已构建 Release 引擎并重跑引擎检查 + 单图预测 | 本轮终端输出（见 `artifacts/logs/release_build_release.log` 为默认运行） |
-| 源码合规审计 | `python -B -c "from rose_detect.evidence import audit_source_compliance; r=audit_source_compliance(r'C:\Users\13998\OneDrive\Desktop\123'); print(r['passed'], r['banned_import_hits'], r['hardcoded_path_hits'])"` | 0 | `passed=True`、`banned_import_hits=[]`、`hardcoded_path_hits=[]`（扫描 36 个 `.py`，含 `scripts/build_release.py`、`scripts/build_course_report_docx.py`、`scripts/course_acceptance_check.py`） | [`source_compliance_audit.json`](../artifacts/release/acceptance/source_compliance_audit.json) |
+| 源码合规审计 | `python -B -c "from rose_detect.evidence import audit_source_compliance; r=audit_source_compliance(r'C:\Users\13998\OneDrive\Desktop\123'); print(r['passed'], r['banned_import_hits'], r['hardcoded_path_hits'])"` | 0 | `passed=True`、`banned_import_hits=[]`、`hardcoded_path_hits=[]`（扫描 38 个 `.py`，含 `rose_detect/preflight.py`、`scripts/build_release.py`、`scripts/build_course_report_docx.py`、`scripts/course_acceptance_check.py`） | [`source_compliance_audit.json`](../artifacts/acceptance/source_compliance_audit.json) |
 
 **Release 引擎文件（写入 `RELEASE_MANIFEST.json`）**：
 
@@ -59,7 +59,7 @@
 | C11 核心引擎 | [`c/`](../c/) | 特征库/标准化/哈希索引/顺序表/定容大根堆/度量球树/混淆图加载与计算；全部检索、距离计算、K 近邻维护、FW-KkNN 投票与破平；`test-ds` 34 项原生测试；`test-ae` A–E 手算验收；`bench` 原生计时；JSON 输出 |
 | Python 编排层 | [`rose_detect/`](../rose_detect/) | 数据治理（扫描/排除/同源聚类/划分/增强）、图像解码与预处理、ConvNeXt-Tiny 度量微调与去头、64 维传统特征、特征库二进制读写、子进程调用 `rose_engine`、VAL 选参、实验一/二、单图/批量预测、证据导出、300 DPI 绘图、离线仪表盘、可视化操控台、统一 CLI |
 | 脚本 | [`scripts/`](../scripts/) | 引擎构建（`build.ps1`/`build.sh`）、Release 构建（`build_release.py`）、自动验收（`acceptance_check.py`）、dist 构建与全流程（`build_dist.py`/`run_dist_pipeline.py`/`build_dist_status.py`）、报告构建（`build_report.py`）、优化探针（`eval_*.py`）、一键复现（`reproduce_all.ps1`） |
-| 测试 | [`tests/`](../tests/) | 8 个 unittest 文件共 86 项（详见 §7） |
+| 测试 | [`tests/`](../tests/) | 9 个 unittest 文件共 96 项（详见 §7） |
 | 证据 | [`artifacts/`](../artifacts/) | 实际运行产物（数据治理、训练、特征库、实验、预测、证据、验收、Release、日志、成品状态、仪表盘） |
 | 文档 | [`docs/`](../docs/) | 规格书 `SPEC.md`、双平台手册、dist 交付报告、优化报告、Critic 报告、课程需求抽取与追溯矩阵 |
 | 仓库外成品（dist） | Windows：`C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win`；WSL：`/home/chy/rose-detect-dist-linux` | 各自独立引擎、Python 包副本、venv、启动器、模型与 9321 行特征、完整 `run/artifacts`（见 §6.3） |
@@ -104,7 +104,7 @@
 │   ├── build_dist_status.py           # 汇总两套 dist 状态 → artifacts/dist/dist_status.json
 │   ├── build_report.py                # 生成 artifacts/report/dashboard.html
 │   └── eval_improvements.py / eval_channels_last.py / eval_avx2_opt_in.py
-├── tests/                             # 8 个测试文件 = 86 项（见 §7.1）
+├── tests/                             # 9 个测试文件 = 96 项（见 §7.1）
 ├── artifacts/
 │   ├── work_data/                     # split_manifest.csv(9321 行) / excluded_audit.csv / accounting.json / variant_diff.csv / demo_samples(25)
 │   ├── train_encoder/models/          # metric_encoder_convnext_tiny.pt + metadata + head_strip_audit + train_log
@@ -731,7 +731,7 @@ python -B scripts/build_release.py [--repo-root .] [--artifacts artifacts]
 `scripts/build_dist.py`（[`scripts/build_dist.py`](../scripts/build_dist.py)）把一个隔离成品写到 `--dist-dir`，包含：
 
 - `engine/rose_engine.exe`（Windows）或 `engine/rose_engine`（Linux）：用同一套严格 flags 重新编译（`--skip-compile` 可复用已有引擎并保持 SHA-256 不变）；
-- `app/rose_detect/` + `app/rose_detect-1.0.0.dist-info/METADATA`（18 个文件：17 个 `.py` + METADATA）；
+- `app/rose_detect/` + `app/rose_detect-1.0.0.dist-info/METADATA`（19 个文件：18 个 `.py` + METADATA，含 `preflight.py`）；
 - `bootstrap.py`：`sys.path.insert(0, app)`，从 `dist_manifest.json` 读并删除 `source_repo` 路径，强制 `ROSE_ENGINE` 指向 dist 引擎，设置 `TORCH_HOME`/`MPLCONFIGDIR` 到 dist `cache/`，导入 `rose_detect`/`rose_detect.cli` 前后两次断言所有 `rose_detect*` 模块 `__file__` 位于 dist 内；
 - `rose-detect.cmd/.sh`、`rose-console.cmd/.sh`：以 `python -I bootstrap.py` 启动；
 - `.venv/Lib/site-packages/sitecustomize.py`（或 `.venv/lib/pythonX.Y/site-packages/sitecustomize.py`）：兜底把 dist `app` 置顶并移除宿主 editable finder；
@@ -780,7 +780,7 @@ python3 scripts/build_dist.py --dist-dir "/home/chy/rose-detect-dist-linux" \
 
 ## 7. 测试与验收
 
-### 7.1 86 项 Python 测试（8 个文件）
+### 7.1 96 项 Python 测试（9 个文件）
 
 运行方式（在仓库根目录，逐文件直接运行，unittest）：
 
@@ -793,6 +793,7 @@ python -B tests\test_cli_smoke.py
 python -B tests\test_report.py
 python -B tests\test_artifacts_integrity.py
 python -B tests\test_console.py
+python -B tests\test_preflight.py
 ```
 
 | 文件 | 项数 | 覆盖内容 |
@@ -805,12 +806,13 @@ python -B tests\test_console.py
 | `tests/test_report.py` | 8 | 合成仪表盘结构、原始数值保留、缺失容错、无外部链接/硬编码路径、真实 artifacts 仪表盘结构 |
 | `tests/test_artifacts_integrity.py` | 7 | 只读检查 artifacts/** 的 JSON 数量、仪表盘哈希与 build_report.log 一致、bench/等价门禁、叶容量、TTA、channels_last、evidence_index、dist_status |
 | `tests/test_console.py` | 12 | 静态 UI 无外链、目录/真实数据集统计与 Black Sport 归并、ZIP 安全解压、13 任务目录与 deferred 步骤、报告生成、CLI `console --help`、真实 HTTP 端到端/路径穿越/非法路径、单图预测与非法图片拒绝、合成数据集 HTTP 导入、任务取消无死锁 |
-| **合计** | **86** | 12 + 16 + 7 + 15 + 9 + 8 + 7 + 12 |
+| `tests/test_preflight.py` | 10 | 预检报告结构、必需项缺失阻塞、build 档要求 gcc/cmake/make、引擎缺失时给出构建命令、缓存复用、`enforce_preflight` 仅在阻塞时返回报告、CLI `preflight --json`/文本输出、被阻止时退出码 3 |
+| **合计** | **96** | 12 + 16 + 7 + 15 + 9 + 8 + 7 + 12 + 10 |
 
 **本轮实测情况（如实记录）**：
 
-- 完整日志 [`artifacts/logs/python_tests.log`](../artifacts/logs/python_tests.log) 记录 8 个文件 **86/86 全部通过**（`Ran 12/16/15/9/8/7/12 tests ... OK`、`TOTAL: 7 passed, 0 failed`、`EXIT_CODE=0` ×8）。
-- Release 轮复跑日志 [`artifacts/logs/release_python_tests.log`](../artifacts/logs/release_python_tests.log) 记录 `TOTAL_FILES=8 TOTAL_ELAPSED_SEC=97.62 ALL_EXIT_ZERO=True`，8 个文件共 **86/86 全部通过**、全部 exit 0。
+- 完整日志 [`artifacts/logs/python_tests.log`](../artifacts/logs/python_tests.log) 记录 9 个文件 **96/96 全部通过**（`Ran 12/16/15/9/8/7/12/10 tests ... OK`、`TOTAL: 7 passed, 0 failed`、`EXIT_CODE=0` ×9）。
+- Release 轮复跑日志 [`artifacts/logs/release_python_tests.log`](../artifacts/logs/release_python_tests.log) 记录 `TOTAL_FILES=9 TOTAL_ELAPSED_SEC=105 ALL_EXIT_ZERO=True`，9 个文件共 **96/96 全部通过**、全部 exit 0。
 - 修复记录：`artifacts/analysis/` 中新增的 4 张辅助分析 PNG（`param_change/k1_beta0_linear/fig.png`、`k3_beta05_balltree/fig.png`、`k3_beta0_balltree/fig.png`、`r02422_fig.png`）曾被 `rose_detect/report.py` 的额外图片发现逻辑识别为第 11 个章节 `extra-images`，导致固定 10 章节的 `tests/test_report.py` 断言失败；已在 `rose_detect/report.py` 中把 `analysis` 加入与 `console_outputs`/`console_uploads`/`console_reports` 相同的辅助目录跳过列表（辅助分析图记录在 `docs/COURSE_EVIDENCE_APPENDIX.md`，不嵌入静态仪表盘），随后 `test_report.py` 8/8 通过、`test_artifacts_integrity.py` 7/7 通过，静态仪表盘保持 10 章节、33 图、零外链。
 - 本次 Release 产物自身由 `acceptance_check.py` 验证（11/11 PASS，含源码合规、去头审计、路径泄露、C11 测试、实验二等价、混淆矩阵/图、在线离线一致性、300DPI 图等）。
 
@@ -852,7 +854,7 @@ python -B tests\test_console.py
 python -B -c "from rose_detect.evidence import audit_source_compliance; r=audit_source_compliance(r'C:\Users\13998\OneDrive\Desktop\123'); print(r['passed'], r['banned_import_hits'], r['hardcoded_path_hits'])"
 ```
 
-实测输出：`True [] []`，exit code 0。审计报告：[`artifacts/release/acceptance/source_compliance_audit.json`](../artifacts/release/acceptance/source_compliance_audit.json)（`python_files_scanned` 36 个，包含 `scripts/build_release.py`、`scripts/build_course_report_docx.py`、`scripts/course_acceptance_check.py`；`banned_import_hits=[]`、`hardcoded_path_hits=[]`、`passed=true`）。
+实测输出：`True [] []`，exit code 0。最新审计报告：[`artifacts/acceptance/source_compliance_audit.json`](../artifacts/acceptance/source_compliance_audit.json)（`python_files_scanned` 38 个，包含 `rose_detect/preflight.py`、`scripts/build_release.py`、`scripts/build_course_report_docx.py`、`scripts/course_acceptance_check.py`；`banned_import_hits=[]`、`hardcoded_path_hits=[]`、`passed=true`）。
 
 - 禁用库：`sklearn`、`scikit-learn`、`faiss`、`annoy`、`hnswlib`。
 - 硬编码路径正则：`[A-Za-z]:\Users\`、`[A-Za-z]:/Users/`、`/home/<name>/`、`/mnt/<letter>/`（扫描所有 `.py` 与 `c/**/*.c|h`，排除 `__pycache__/.venv/build/artifacts/.git`）。

@@ -1,0 +1,21 @@
+=== TIMESTAMP 2026-12-30T16:48:22+08:00 WSL dist console preflight gate ===
+READY=1
+[rose-console] 运行环境预检通过：6 项必需项就绪；建议补齐 1 项（见页面“7. 系统自检 → 运行环境预检”）
+[rose-console] 可视化操控台已启动：http://127.0.0.1:8798/
+API_PREFLIGHT ok=True profile=runtime missing_req=[] missing_opt=['dataset']
+  CHECK=python     status=ok       required=True
+  CHECK=pkg:numpy  status=ok       required=True
+  CHECK=pkg:PIL    status=ok       required=True
+  CHECK=pkg:torch  status=ok       required=True
+  CHECK=pkg:torchvision status=ok       required=True
+  CHECK=pkg:matplotlib status=ok       required=False
+  CHECK=pkg:scipy  status=ok       required=False
+  CHECK=pkg:pandas status=ok       required=False
+  CHECK=pkg:skimage status=ok       required=False
+  CHECK=engine     status=ok       required=True
+  CHECK=compiler   status=ok       required=False
+  CHECK=cmake      status=ok       required=False
+  CHECK=make       status=ok       required=False
+  CHECK=dataset    status=warn     required=False
+STATUS_PREFLIGHT ok=True missing=[]
+UI_HAS_PREFLIGHT_CARD=True UI_HAS_ENV_PILL=True

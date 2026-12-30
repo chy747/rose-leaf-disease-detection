@@ -147,6 +147,10 @@ SELFCHECK_LOG_HAS_34 True
 | 关闭终端后页面打不开 | 操控台是本地服务，终端窗口需要保持运行；重新启动即可 |
 | 在 WSL 里启动但想在 Windows 浏览器看 | 直接访问 `http://127.0.0.1:8765/`（WSL2 默认转发 localhost）；若不通，复制终端显示的地址并在 Windows 浏览器访问 |
 | 想恢复初始状态 | 删除对应 artifacts 目录下的 `console_reports/`、`console_uploads/`、`console_outputs/`、`console_state.json` 即可；不会影响已有模型和测试结果 |
+| 启动被“运行环境预检”阻止（退出码 3） | 缺少必需项（Python 版本、numpy/pillow/torch/torchvision 或 C11 引擎）。终端与页面“7.1 运行环境预检”会逐项列出缺失项并给出安装命令，直接复制执行后重试 |
+| 提示缺少 `cmake` | `cmake` 只在从源码编译 C11 引擎时需要（`preflight --profile build`）。成品系统自带已编译引擎，`runtime` 档只把它列为建议项；需要安装时执行 `winget install -e --id Kitware.CMake`（Windows）或 `sudo apt-get install -y cmake`（WSL） |
+| 确认环境无误但仍想跳过预检 | 加 `--skip-preflight`（如 `python -m rose_detect console --skip-preflight`）或设置环境变量 `ROSE_SKIP_PREFLIGHT=1`；不建议在缺少必需依赖时使用 |
+| 仓库目录内引擎运行异常（例如 `test-ds` exit 2） | 检查目录是否被设置了低完整性标签：`icacls "C:\Users\13998\OneDrive\Desktop\123"` 若出现 `Mandatory Label\Low Mandatory Level`，执行 `icacls "C:\Users\13998\OneDrive\Desktop\123" /setintegritylevel "(OI)(CI)Medium" /T /C /Q` 修复后重试 |
 
 ---
 
@@ -179,6 +183,8 @@ SELFCHECK_LOG_HAS_34 True
 | 深度学习库 | torch 2.11.0+cu128、torchvision 0.26.0+cu128 | torch 2.16.0+cu132、torchvision 0.29.2+cu132 |
 | GPU | NVIDIA GeForce RTX 5070 Ti Laptop GPU（CUDA 可用；无 GPU 时 `--device cpu` 亦可运行，但训练很慢） | 同一 GPU 经 WSL 直通：`torch.cuda.is_available() == True` |
 | C 编译器（仅重建时需要） | MinGW-w64 gcc 8.1.0 | GCC 15.2.0 |
+| CMake（仅从源码编译时需要） | 建议安装：`winget install -e --id Kitware.CMake`（或 `python -m pip install cmake`） | 系统自带 cmake 4.2.3 |
+| 运行前环境预检 | 启动操控台/业务命令时自动检查；缺失必需项会阻止启动并打印安装命令 | 同左（`rose_detect/preflight.py`） |
 | 数据集 | `C:\Users\13998\OneDrive\Desktop\选题3-数据集`（目录下为 `ros\Original_Rose_leaf_Disease_Dataset`） | `/mnt/c/Users/13998/OneDrive/Desktop/选题3-数据集`（同一份数据） |
 | 离线可用 | 是：预训练权重已复制到成品的 `cache\torch\hub\checkpoints\convnext_tiny-983f1562.pth` | 是：同上 |
 
@@ -290,7 +296,7 @@ C:\Users\13998\OneDrive\Desktop\123\artifacts\report\dashboard.html
 - 单文件、纯内联 CSS/JS，33 张图片全部以 base64 内嵌（8 张 300 DPI 图 + 25 张演示缩略图），**零外链**（无 `http://` / `https://` 字面量、无 `<script src=`、无 `<link rel="stylesheet"`），断网可看；
 - 10 个章节：总览与核心指标、数据治理、编码器与特征、VAL 选参、实验一、实验二基准、单图预测与批量评测、C11 引擎与证据、验收与优化、文件索引；
 - “验收与优化”章节已包含：11 项验收、叶容量扫描 6 档、TTA/跨轨融合探针、`channels_last` 探针、优化前后 bench 对照、优化轮 Critic 报告、9.4 成品系统与隔离构建状态；
-- 当前最终构建（2026-12-30 10:45 左右，已包含课程设计优化轮、受限项补测、PR #1/#2、双端 Release 打包与 tmpfile 修复）：**11,520,139 bytes**，SHA-256 `6b61b6e7178b3d06210413860d0fbc1d08397cecd89c989873dcb71b9cf6771e`，与 `artifacts\logs\build_report.log` 一致。
+- 当前最终构建（2026-12-30 17:50 左右，已包含课程设计优化轮、受限项补测、PR #1/#2、双端 Release 打包、tmpfile 修复与运行环境预检）：**11,524,250 bytes**，SHA-256 `a296cca730797d6efebb02d7d5441153ec917562b05be091d61af6637e18e2ff`，与 `artifacts\logs\build_report.log` 一致。
 - 如需重新生成报告：
 
 ```powershell
@@ -581,9 +587,10 @@ python tests\test_cli_smoke.py             # 9 项（9 子命令真实子进程�
 python tests\test_report.py                # 8 项（离线报告）
 python tests\test_artifacts_integrity.py   # 7 项（只读完整性）
 python tests\test_console.py               # 12 项（可视化操控台：UI 静态检查、数据集统计、ZIP 安全导入、真实 HTTP API、单图预测、报告生成、任务取消）
+python tests\test_preflight.py             # 10 项（运行环境预检：报告结构、缺失必需项阻塞、build 档工具链检查、缓存、CLI 退出码 3）
 ```
 
-合计 **86 项 Python 测试**，最近一次运行全部通过（exit 0）。完整日志：`artifacts\logs\python_tests.log`（分项日志另有 `test_cli_smoke.log`、`test_report.log`、`test_artifacts_integrity.log`、`test_console.log`）。
+合计 **96 项 Python 测试**，最近一次运行全部通过（exit 0）。完整日志：`artifacts\logs\python_tests.log`（分项日志另有 `test_cli_smoke.log`、`test_report.log`、`test_artifacts_integrity.log`、`test_console.log`）。
 
 C11 引擎原生测试：
 
@@ -692,7 +699,7 @@ python scripts\build_dist.py --dist-dir "<NEW_DIST>" --runtime-python "<NEW_DIST
 - [ ] 两平台 `run/artifacts/acceptance/acceptance_report.json` 为 `passed=true, passed_count=11, total=11, failed_count=0`
 - [ ] 两平台 TEST 结果 `correct=489, total=490, accuracy=0.9979591836734694`，混淆矩阵行合计 `[67,63,142,134,84]`
 - [ ] 仓库 `artifacts\report\dashboard.html` 可离线打开，10 个章节、33 张图内嵌、无外链
-- [ ] 仓库 86 项 Python 测试与 `test-ds` 34 项全部通过
+- [ ] 仓库 96 项 Python 测试与 `test-ds` 34 项全部通过
 - [ ] 仓库/Windows 成品/WSL 成品均可启动可视化操控台（`rose-console.cmd` / `rose-console.sh`），页面 `http://127.0.0.1:8765/` 可打开，系统概览显示引擎/模型/数据集就绪
 - [ ] 操控台“1. 导入数据集”识别 `选题3-数据集`：2458 张，黑斑病 335 / 霜霉病 316 / 干叶 712 / 健康叶 668 / 虫孔 427
 - [ ] 操控台“4. 单图识别”上传/选择测试图返回 `0 黑斑病`，等价核验 `PASS (0 diffs)`
@@ -726,3 +733,4 @@ python scripts\build_dist.py --dist-dir "<NEW_DIST>" --runtime-python "<NEW_DIST
 - 交付记录（可见 PUA 输出，不含评分）：[DELIVERY_RECORD.md](DELIVERY_RECORD.md)
 - 离线可视化技术仪表盘（技术文档）：[../artifacts/report/dashboard.html](../artifacts/report/dashboard.html)
 - 双平台状态 JSON：[../artifacts/dist/dist_status.json](../artifacts/dist/dist_status.json)
+- 运行环境预检说明与实测证据：[ENV_PREFLIGHT.md](ENV_PREFLIGHT.md)

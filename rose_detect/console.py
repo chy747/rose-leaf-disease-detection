@@ -1103,6 +1103,7 @@ class RoseConsole:
         model = self.model_info()
         pb = _read_json(self.artifacts / "predict_batch" / "predict_batch.json") or {}
         latest_report = _read_json(self.reports_dir / "latest_report.json")
+        pre = self.preflight_info()
         return {
             "ok": True,
             "app": {
@@ -1114,6 +1115,14 @@ class RoseConsole:
                 "is_dist": self.dist_dir is not None,
             },
             "engine": eng,
+            "preflight": {
+                "ok": pre.get("ok"),
+                "profile": pre.get("profile"),
+                "generated_at": pre.get("generated_at"),
+                "missing_required": pre.get("missing_required"),
+                "missing_optional": pre.get("missing_optional"),
+                "required_count": sum(1 for c in pre.get("checks", []) if c.get("required")),
+            },
             "dataset": ds if (self.dataset_root or ds.get("valid")) else None,
             "dataset_root": self.dataset_root,
             "model": model,
@@ -1133,6 +1142,35 @@ class RoseConsole:
             "latest_report": latest_report,
             "job": self.jobs.snapshot(include_logs=False),
         }
+
+    def preflight_info(self, refresh: bool = False) -> Dict[str, Any]:
+        """Return the cached environment preflight report (TTL 120s)."""
+        from . import preflight as _preflight
+
+        try:
+            if refresh:
+                _preflight.reset_cache()
+            report = dict(_preflight.cached_report("runtime"))
+            checks = [dict(c) for c in report.get("checks", [])]
+            root = self.dataset_root
+            if root and Path(str(root)).is_dir():
+                for c in checks:
+                    if c.get("id") == "dataset":
+                        c["status"] = "ok"
+                        c["detail"] = f"操控台已导入数据集目录：{root}"
+                report["missing_optional"] = [i for i in report.get("missing_optional", []) if i != "dataset"]
+            report["checks"] = checks
+            return report
+        except Exception as exc:  # pragma: no cover - defensive
+            return {
+                "ok": True,
+                "profile": "runtime",
+                "generated_at": _now(),
+                "checks": [],
+                "missing_required": [],
+                "missing_optional": [],
+                "error": f"{type(exc).__name__}: {exc}",
+            }
 
     def _latest_prediction_doc(self) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
         candidates = [
@@ -2057,6 +2095,10 @@ class ConsoleHTTPHandler(BaseHTTPRequestHandler):
         if path == "/api/reports":
             self._json({"ok": True, "reports": console.list_reports()})
             return
+        if path == "/api/preflight":
+            refresh = (q.get("refresh") or ["0"])[0] in ("1", "true", "yes")
+            self._json({"ok": True, "preflight": console.preflight_info(refresh=refresh)})
+            return
         if path == "/api/technical_doc":
             info = console.technical_dashboard_info()
             if not info.get("exists"):
@@ -2252,7 +2294,28 @@ def console_main(
     artifacts: Optional[Any] = None,
     dataset_root: Optional[Any] = None,
     open_browser: bool = True,
+    skip_preflight: bool = False,
 ) -> int:
+    from .preflight import format_report, run_preflight, skip_requested
+
+    if not skip_preflight and not skip_requested():
+        report = run_preflight("runtime")
+        if not report.get("ok"):
+            print(format_report(report), flush=True)
+            print(
+                "[rose-console] 已阻止启动：运行环境缺失必需项。"
+                "请先按上面的安装命令补齐后重试；确认环境无误时可加 --skip-preflight 或设置 ROSE_SKIP_PREFLIGHT=1。",
+                flush=True,
+            )
+            return 3
+        miss_opt = report.get("missing_optional") or []
+        print(
+            "[rose-console] 运行环境预检通过："
+            + f"{sum(1 for c in report.get('checks', []) if c.get('required'))} 项必需项就绪"
+            + (f"；建议补齐 {len(miss_opt)} 项（见页面“7. 系统自检 → 运行环境预检”）" if miss_opt else ""),
+            flush=True,
+        )
+
     server = create_server(host=host, port=port, artifacts=artifacts, dataset_root=dataset_root)
     actual_port = server.server_address[1]
     url = f"http://{host}:{actual_port}/"

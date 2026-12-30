@@ -155,7 +155,15 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--artifacts", default=None)
     p.add_argument("--dataset-root", default=None)
     p.add_argument("--no-browser", action="store_true")
+    p.add_argument("--skip-preflight", action="store_true", help="跳过运行环境预检（仅在已确认环境可用时使用）")
     _add_common(p)
+
+    # 11. preflight (environment self-check before running anything else)
+    p = sub.add_parser("preflight", help="运行环境预检：缺失依赖时给出安装命令并阻止继续使用")
+    p.add_argument("--profile", choices=["runtime", "build"], default="runtime",
+                   help="runtime=使用已编译引擎（默认）；build=从源码编译，gcc/cmake/make 变为必需")
+    p.add_argument("--json", action="store_true", help="以 JSON 输出检查结果")
+    p.add_argument("--allow-missing", action="store_true", help="即使缺失必需项也返回 0（仅用于排查）")
 
     return parser
 
@@ -167,6 +175,36 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     cmd = args.command
 
     try:
+        if cmd == "preflight":
+            from .preflight import preflight_main
+
+            return preflight_main(
+                profile=getattr(args, "profile", "runtime"),
+                as_json=bool(getattr(args, "json", False)),
+                allow_missing=bool(getattr(args, "allow_missing", False)),
+            )
+
+        # 环境预检门禁：缺必需项时阻止业务命令与操控台启动。
+        from .preflight import enforce_preflight, format_report, skip_requested
+
+        explicit_skip = bool(getattr(args, "skip_preflight", False))
+        if not explicit_skip and not skip_requested():
+            blocked = enforce_preflight("runtime")
+            if blocked is not None:
+                sys.stderr.write(format_report(blocked) + "\n")
+                sys.stderr.write("已阻止继续使用系统：请先按上面的安装命令补齐缺失项，或确认环境后使用 --skip-preflight / ROSE_SKIP_PREFLIGHT=1。\n")
+                _print_json(
+                    {
+                        "command": cmd,
+                        "ok": False,
+                        "blocked_by": "preflight",
+                        "profile": blocked.get("profile"),
+                        "missing_required": blocked.get("missing_required"),
+                        "install_commands": blocked.get("install_commands"),
+                    }
+                )
+                return 3
+
         if cmd == "prepare-data":
             from .data_governance import prepare_data
 
@@ -455,6 +493,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 artifacts=args.artifacts,
                 dataset_root=args.dataset_root,
                 open_browser=not args.no_browser,
+                skip_preflight=explicit_skip,
             )
 
         parser.error(f"unknown command: {cmd}")

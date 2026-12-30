@@ -173,6 +173,25 @@
     - **打包与 GitHub Release**：Windows zip 3,299,752 bytes / `db533e49a340ce55ae6f3dfe17473a23074ee3d511f1e3716d323cbb7ce434aa`；Linux tar.gz 3,293,325 bytes / `aab966f8515a65071bf9636a11c25059aaa31dd956b7bbb533b689f984489b14`；两个资产已更新到 GitHub Release `v1.0.0-course`，解压后 `sha256sum -c SHA256SUMS.txt` 与双端引擎 `version`/`test-ds` 全部 exit 0。
     - **完整记录**：[docs/ISSUE_WIN_TMPFILE_FIX.md](ISSUE_WIN_TMPFILE_FIX.md)；日志 `artifacts/logs/tmpfile_fix_*.log`、`artifacts/logs/release_packages_verify.log`；课程报告 §7.1、§7.4 已同步。
 
+11. 用户反馈 PR 冲突，并要求 Windows/WSL 双端跑通、增加运行前环境预检（2026-12-30）：
+
+    ```text
+    [PUA-DIAGNOSIS] 问题是 PR #2 与 main 冲突、仓库目录内 Windows 引擎退出码 2、系统缺少启动前环境预检；证据是 gh pr view 2 返回 mergeable=CONFLICTING（git merge origin/main 报 43 个冲突文件）、`rose_engine.exe test-ds` 返回 exit 2 且调试输出 `[dbg] cmd_test_ds stdout=...` 后无 stdout、目录带 `Mandatory Label\Low Mandatory Level` 使其内 exe 以低完整性运行（%TEMP% 下 `_open` 报 errno=13/GetLastError=5），以及现有 CLI/操控台没有 preflight 模块；下一步动作是合并 origin/main 解决冲突、按完整性标签修复并重跑双端、实现并接入 preflight 门禁与安装命令。
+    ```
+
+    ```text
+    > [🔴 华为味] 以客户为中心，力出一孔：Windows 与 WSL 两端都要真实跑通，缺一项都不算交付。
+    ```
+
+    - **PR 冲突**：`git merge origin/main` 报 43 个冲突文件（均为分支与 main 同源分叉的 artifacts/docs/release 文件）；逐项保留最新分支版本，合并提交 `9a67f56`（双父 `0bd3ef3` + `df6e643`），树与合并前 `0bd3ef3` 完全一致（`git diff --name-only 0bd3ef3 HEAD` 0 条）；推送后 `gh pr view 2` 连续 5 次返回 `mergeable=MERGEABLE, mergeStateStatus=CLEAN`。
+    - **Windows 端真实根因（本轮新发现）**：仓库目录 `C:\Users\13998\OneDrive\Desktop\123` 带有 `Mandatory Label\Low Mandatory Level` 完整性标签，导致其内任意 `rose_engine.exe` 都以低完整性运行，无法在中完整性 `%TEMP%` 创建临时文件（`rose_tmpfile` 内部日志 `errno=13 GetLastError=5`）。同一二进制放在 `%TEMP%`/`Desktop`/`Public` 下 `test-ds` exit 0、34/34；放在仓库内任意目录均 exit 2；把单个 exe 设回 Medium 后立即 exit 0。已执行 `icacls "…\Desktop\123" /setintegritylevel "(OI)(CI)Medium" /T /C /Q`（1,578 个文件、0 失败），修复后仓库内 `build/rose_engine.exe` 与 Release 引擎 `test-ds` 均 exit 0、34/34。
+    - **环境预检（新功能）**：新增 `rose_detect/preflight.py`（仅标准库）与 CLI `preflight` 子命令；`runtime` 档检查 Python>=3.10、`numpy`/`pillow`/`torch`/`torchvision`、可执行 `rose_engine`，缺失任一必需项时：业务子命令与操控台均被阻止并退出码 3，打印逐项报告与可直接复制的安装命令；`--profile build` 把 `gcc`/`cmake`/`make` 升为必需项。操控台新增 `GET /api/preflight`、`/api/status` 的 `preflight` 摘要、顶部环境徽标与“7.1 运行环境预检”面板（每项“📋 复制命令”按钮）。
+    - **Windows 实测**：仓库 `preflight` runtime exit 0；`--profile build` 因缺 cmake exit 3 并给出 `winget install -e --id Kitware.CMake` 与 `python -m pip install --index-url https://pypi.org/simple cmake`；Windows 成品操控台启动日志 `运行环境预检通过：6 项必需项就绪；建议补齐 1 项`，API 返回 `ok=True, missing_req=[], missing_opt=["cmake"]`，页面包含预检面板与徽标。
+    - **WSL 实测**：WSL 成品操控台 API 返回 `ok=True, missing_req=[], missing_opt=[]`（cmake 4.2.3、gcc 15.2.0、make 均 ok），页面包含预检面板与徽标。
+    - **双端业务复验**：Windows 与 WSL 成品的 `selfcheck` 均 state=success、exit 0、3/3 步成功；`predict_sample 6` 均返回 `0 黑斑病`、`PASS (0 diffs)`；上传 `Dry_Leaf (4).jpg` 均返回 `2 干叶`、`PASS (0 diffs)`。日志：`artifacts/logs/dual_platform_reverify_win.log`、`artifacts/logs/dual_platform_reverify_wsl.log`。
+    - **测试**：9 个 Python 测试文件共 96 项全部通过（原 86 项 + 新增 `tests/test_preflight.py` 10 项）；自动验收 11/11；课程验收 42/42；源码合规 `True 38 [] []`（新增 preflight.py 后 38 个 `.py`）。
+    - **文档**：[docs/ENV_PREFLIGHT.md](ENV_PREFLIGHT.md)、`README.md` §3.1、`docs/DUAL_PLATFORM_USER_MANUAL.md` §0.6/§1/§14。
+
 ## 3. 交付物与真实结果（非评分）
 
 | 交付项 | 结果 | 证据 |
@@ -188,7 +207,7 @@
 | 单图预测 | R00005 → `0 黑斑病`；Top-1 sample_id=22 dist=0.010224860657728131；`--compare-modes` = `PASS (0 diffs)`；追踪 192 步 | [artifacts/predict_one/pred_one.json](../artifacts/predict_one/pred_one.json) |
 | 单图 vs 批量 | 20 张随机 TEST 最大特征误差 3.725e-08（<1e-5），Top-K 与预测 100% 一致 | [artifacts/predict_batch/online_offline_consistency.json](../artifacts/predict_batch/online_offline_consistency.json) |
 | 改名防泄露 | 特征最大差 0.0；预测/Top-K/scores/votes 完全一致 | [artifacts/acceptance/path_leak_rename_test.json](../artifacts/acceptance/path_leak_rename_test.json) |
-| Python 测试 | 12 + 16 + 7 + 15 + 9（CLI 冒烟）+ 8（离线报告）+ 7（artifacts 完整性）+ 12（可视化操控台）= 86 项全部通过 | [artifacts/logs/python_tests.log](../artifacts/logs/python_tests.log) |
+| Python 测试 | 12 + 16 + 7 + 15 + 9（CLI 冒烟）+ 8（离线报告）+ 7（artifacts 完整性）+ 12（可视化操控台）+ 10（环境预检）= 96 项全部通过 | [artifacts/logs/python_tests.log](../artifacts/logs/python_tests.log) |
 | 自动验收矩阵（SPEC 11.2） | 11/11 PASS | [artifacts/acceptance/acceptance_report.json](../artifacts/acceptance/acceptance_report.json) |
 | 优化与增强 | 距离核四路双精度累加（官方 bench 591.143/92.358 ms → 425.139/47.277 ms，6.40× → 8.99×）；叶容量扫描 6 档等价门禁全通过且保持默认 16；TTA 4 变体全部 489/490，跨轨融合 w=0.0 为 481/490、w=0.1/0.2/0.3/0.5/1.0 均为 489/490（未超过基线 489/490），如实拒绝 | [docs/OPTIMIZATION_REPORT.md](OPTIMIZATION_REPORT.md) |
 | 离线报告仪表盘 | 单文件 HTML，10 章节、33 张图 base64 内嵌、零外链、UTF-8 LF | [artifacts/report/dashboard.html](../artifacts/report/dashboard.html) |

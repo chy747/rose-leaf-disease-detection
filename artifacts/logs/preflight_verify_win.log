@@ -1,0 +1,99 @@
+=== TIMESTAMP 2026-12-30T16:45:35.1291919+08:00 repo CLI preflight (runtime) ===
+========================================================================
+玫瑰花叶病虫害检测系统 · 运行环境预检
+时间 2026-12-30 16:45:35　平台 windows　档位 runtime
+Python 3.12.14　C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\python.exe
+========================================================================
+[OK]       Python 解释器版本（必需）
+           当前 Python 3.12.14（要求 >= 3.10）
+[OK]       Python 包 numpy（必需）
+           数值计算与特征库读写；导入名 numpy已安装
+[OK]       Python 包 pillow（必需）
+           图像解码与 JPEG 数据 URL；导入名 PIL已安装
+[OK]       Python 包 torch（必需）
+           ConvNeXt-Tiny 深度特征编码器；导入名 torch已安装
+[OK]       Python 包 torchvision（必需）
+           预训练权重加载与图像变换；导入名 torchvision已安装
+[OK]       Python 包 matplotlib（建议）（建议）
+           300 DPI 可视化与结果图表；导入名 matplotlib已安装
+[OK]       Python 包 scipy（建议）（建议）
+           统计检验与距离核辅助；导入名 scipy已安装
+[OK]       Python 包 pandas（建议）（建议）
+           实验结果表格导出；导入名 pandas已安装
+[OK]       Python 包 scikit-image（建议）（建议）
+           传统病理特征（颜色/纹理）；导入名 skimage已安装
+[OK]       C11 引擎 rose_engine（必需）
+           已就绪：C:\Users\13998\OneDrive\Desktop\123\build\rose_engine.exe（version 1.0.0）
+[OK]       C11 编译器（gcc / clang / cl）（建议）
+           从源码编译 C11 引擎；已找到 gcc -> C:\mingw64\bin\gcc.EXE
+[WARN]     CMake（>= 3.16）（建议）
+           用 CMakeLists.txt 生成构建文件；未在 PATH 中找到（cmake）（仅从源码编译时需要）
+           安装命令: winget install -e --id Kitware.CMake
+           安装命令: python -m pip install --index-url https://pypi.org/simple cmake
+[OK]       构建驱动（make / mingw32-make / ninja）（建议）
+           CMake 或 Makefile 的构建驱动；已找到 mingw32-make -> C:\mingw64\bin\mingw32-make.EXE
+[OK]       数据集目录（建议）
+           已检测到数据集目录：C:\Users\13998\OneDrive\Desktop\选题3-数据集（也可在操控台“1. 导入数据集”中指定）
+------------------------------------------------------------------------
+必需项全部就绪，可以继续使用系统。
+建议补齐项（1）：cmake（不影响基本运行，但图表/编译等功能会受限）
+========================================================================
+RUNTIME_EXIT=0
+=== build profile ===
+========================================================================
+玫瑰花叶病虫害检测系统 · 运行环境预检
+时间 2026-12-30 16:45:35　平台 windows　档位 build
+Python 3.12.14　C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\python.exe
+========================================================================
+[OK]       Python 解释器版本（必需）
+           当前 Python 3.12.14（要求 >= 3.10）
+[OK]       Python 包 numpy（必需）
+           数值计算与特征库读写；导入名 numpy已安装
+[OK]       Python 包 pillow（必需）
+           图像解码与 JPEG 数据 URL；导入名 PIL已安装
+[OK]       Python 包 torch（必需）
+           ConvNeXt-Tiny 深度特征编码器；导入名 torch已安装
+[OK]       Python 包 torchvision（必需）
+           预训练权重加载与图像变换；导入名 torchvision已安装
+[OK]       Python 包 matplotlib（建议）（建议）
+           300 DPI 可视化与结果图表；导入名 matplotlib已安装
+[OK]       Python 包 scipy（建议）（建议）
+           统计检验与距离核辅助；导入名 scipy已安装
+[OK]       Python 包 pandas（建议）（建议）
+           实验结果表格导出；导入名 pandas已安装
+[OK]       Python 包 scikit-image（建议）（建议）
+           传统病理特征（颜色/纹理）；导入名 skimage已安装
+[OK]       C11 引擎 rose_engine（必需）
+           已就绪：C:\Users\13998\OneDrive\Desktop\123\build\rose_engine.exe（version 1.0.0）
+[OK]       C11 编译器（gcc / clang / cl）（必需）
+           从源码编译 C11 引擎；已找到 gcc -> C:\mingw64\bin\gcc.EXE
+[MISSING]  CMake（>= 3.16）（必需）
+           用 CMakeLists.txt 生成构建文件；未在 PATH 中找到（cmake）
+           安装命令: winget install -e --id Kitware.CMake
+           安装命令: python -m pip install --index-url https://pypi.org/simple cmake
+[OK]       构建驱动（make / mingw32-make / ninja）（必需）
+           CMake 或 Makefile 的构建驱动；已找到 mingw32-make -> C:\mingw64\bin\mingw32-make.EXE
+[OK]       数据集目录（建议）
+           已检测到数据集目录：C:\Users\13998\OneDrive\Desktop\选题3-数据集（也可在操控台“1. 导入数据集”中指定）
+------------------------------------------------------------------------
+缺失的必需项（1）：cmake
+请先补齐以上必需项，再重新启动系统；安装命令可直接复制上面的行执行。
+------------------------------------------------------------------------
+一次性安装命令（按顺序执行）：
+  winget install -e --id Kitware.CMake
+  python -m pip install --index-url https://pypi.org/simple cmake
+========================================================================
+BUILD_PROFILE_EXIT=3
+
+=== TIMESTAMP 2026-12-30T16:47:32.7325032+08:00 Windows dist console preflight gate ===
+READY=True
+--- startup stdout (preflight line) ---
+[rose-console] 运行环境预检通过：6 项必需项就绪；建议补齐 1 项（见页面“7. 系统自检 → 运行环境预检”）
+[rose-console] 可视化操控台已启动：http://127.0.0.1:8799/
+[rose-console] 数据集：C:\Users\13998\OneDrive\Desktop\选题3-数据集
+[rose-console] 结果与报告目录：C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win\run\artifacts
+[rose-console] 已关闭自动打开浏览器（--no-browser）；请手动打开上面的网址。按 Ctrl+C 停止服务。
+API_PREFLIGHT ok=True profile=runtime missing_req= missing_opt=cmake
+CMAKE status=warn required=False commands=winget install -e --id Kitware.CMake | python -m pip install --index-url https://pypi.org/simple cmake
+STATUS_PREFLIGHT ok=True missing=
+UI_HAS_PREFLIGHT_CARD=True UI_HAS_ENV_PILL=True UI_HAS_RUNPF=True

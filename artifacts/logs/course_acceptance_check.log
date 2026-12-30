@@ -26,7 +26,7 @@
 [PASS] C01_console_ui_html — build_html() 长度=38717 字符；7 个关键字全部存在；http://=0, https://=0, <script src=0
 [PASS] C02_screenshots — 6 张截图全部存在且 PNG 魔数正确: 6/6
 [PASS] C03_console_report — 报告存在，6318658 字符；五类中文名全部存在；“叶容量 = 16”存在；http://=0, https://=0, <script src=0
-[PASS] T01_dashboard_log_match — dashboard bytes=11519627, sha256=67f8fb798a9d4d637b35243902dc97ba04cdb15f29c33ff1aefe2d037c04245e，与 build_report.log 完全一致
+[PASS] T01_dashboard_log_match — dashboard bytes=11519903, sha256=725ddac1b087d7d3d9a1eaf0d8b1877efbeebf966e47d1c089abb76eb993a0e0，与 build_report.log 完全一致
 [PASS] T02_dashboard_content — sections=10, base64 图=33, http://=0, https://=0, <script src=0
 [PASS] T03_spec_integrity — lines=754, bytes=82077, sha256=b648b0acd5524032a4ca346748c8b64ec0d0c381f799a28c4fd20b5b7cb31d37
 [PASS] M01_readme_build_use — README 含“如何编译、如何使用”与 scripts\build.ps1、scripts/build.sh、rose-console.cmd

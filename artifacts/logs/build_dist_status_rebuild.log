@@ -1,0 +1,1 @@
+{"ok": true, "out": "artifacts\\dist\\dist_status.json", "summary": {"both_dist_exist": true, "both_isolated_from_repo": true, "both_build_selfcheck_passed": true, "both_pipeline_passed": true, "both_acceptance_passed": true}}

@@ -17,6 +17,16 @@ extern "C" {
  */
 double rose_monotonic_ms(void);
 
+/* Create an anonymous temporary file opened for binary read/write ("w+b").
+ *   Linux/POSIX : mkstemp in $TMPDIR or /tmp, unlinked immediately.
+ *   Windows      : _open(..., _O_TEMPORARY) in %TEMP% (or current dir fallback);
+ *                  never uses the drive root, unlike MinGW tmpfile() which
+ *                  creates C:\\tqNN and fails for non-administrator users.
+ * The file is removed automatically when the stream is closed.
+ * Returns NULL on failure (e.g. no writable temp directory).
+ */
+FILE *rose_tmpfile(void);
+
 /* Read an entire file into a malloc'ed buffer.  Returns ROSE_OK / ROSE_ERR_IO / ROSE_ERR_OUT_OF_MEMORY. */
 RoseStatus rose_read_file(const char *path, uint8_t **out_data, size_t *out_size);
 

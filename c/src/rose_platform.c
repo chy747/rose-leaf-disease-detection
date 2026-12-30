@@ -13,10 +13,15 @@
 
 #if !defined(_WIN32)
 #include <time.h>
+#include <unistd.h>
 #else
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
 #endif
+#include <fcntl.h>
+#include <io.h>
+#include <process.h>
+#include <sys/stat.h>
 #include <windows.h>
 #endif
 
@@ -35,6 +40,76 @@ double rose_monotonic_ms(void) {
     struct timespec ts;
     clock_gettime(CLOCK_MONOTONIC, &ts);
     return (double)ts.tv_sec * 1000.0 + (double)ts.tv_nsec / 1e6;
+#endif
+}
+
+FILE *rose_tmpfile(void) {
+#if defined(_WIN32)
+    char dir[MAX_PATH + 1];
+    DWORD dlen;
+    unsigned attempt;
+    static unsigned counter = 0;
+    int pid = _getpid();
+
+    dir[0] = '\0';
+    dlen = GetTempPathA((DWORD)sizeof(dir), dir);
+    if (dlen == 0 || dlen >= (DWORD)sizeof(dir)) {
+        dir[0] = '.';
+        dir[1] = '\\';
+        dir[2] = '\0';
+        dlen = 2;
+    } else if (dir[dlen - 1] != '\\' && dir[dlen - 1] != '/') {
+        if (dlen + 1 < (DWORD)sizeof(dir)) {
+            dir[dlen] = '\\';
+            dir[dlen + 1] = '\0';
+        }
+    }
+    for (attempt = 0; attempt < 128u; ++attempt) {
+        char path[MAX_PATH + 96];
+        int fd;
+        FILE *fp;
+        counter += 1u;
+        (void)snprintf(path, sizeof(path), "%srosetmp_%d_%lu_%u.tmp",
+                        dir, pid, (unsigned long)GetTickCount(), counter);
+        fd = _open(path,
+                   _O_RDWR | _O_CREAT | _O_EXCL | _O_BINARY | _O_TEMPORARY,
+                   _S_IREAD | _S_IWRITE);
+        if (fd < 0) {
+            continue;
+        }
+        fp = _fdopen(fd, "w+b");
+        if (fp != NULL) {
+            return fp;
+        }
+        _close(fd);
+        return NULL;
+    }
+    return NULL;
+#else
+    const char *dir = getenv("TMPDIR");
+    char tmpl[512];
+    int fd;
+    FILE *fp;
+
+    if (dir == NULL || dir[0] == '\0') {
+        dir = "/tmp";
+    }
+    if (snprintf(tmpl, sizeof(tmpl), "%s/rose_tmp_XXXXXX", dir) < 0) {
+        return NULL;
+    }
+    fd = mkstemp(tmpl);
+    if (fd < 0) {
+        return NULL;
+    }
+    fp = fdopen(fd, "w+b");
+    if (fp == NULL) {
+        close(fd);
+        (void)unlink(tmpl);
+        return NULL;
+    }
+    /* Unlink immediately: the open descriptor keeps the data alive until fclose. */
+    (void)unlink(tmpl);
+    return fp;
 #endif
 }
 

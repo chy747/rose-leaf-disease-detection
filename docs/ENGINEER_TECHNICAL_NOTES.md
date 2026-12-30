@@ -26,7 +26,7 @@
 | Windows 引擎 `test-ds` | `artifacts\release\bin\win\rose_engine.exe test-ds` | 0 | `{"total":34,"passed":34,"failed":0}` | [`c11_test_ds.json`](../artifacts/release/acceptance/c11_test_ds.json) |
 | Windows 引擎 A–E（标准） | `artifacts\release\bin\win\rose_engine.exe test-ae --e-dist 2.0 --trace` | 0 | K=3 → `1 霜霉病`；K=1 → `3 健康叶`；e-dist=1.5 → `1 霜霉病`（`tie_break_level=3`） | [`c11_test_ae.json`](../artifacts/release/acceptance/c11_test_ae.json) |
 | Windows 引擎 A–E（1.5 变体） | `artifacts\release\bin\win\rose_engine.exe test-ae --e-dist 1.5` | 0 | K=3 → `1 霜霉病`（`tie_break_level=3`）；K=1 → `3 健康叶` | [`c11_test_ae_edist1_5.json`](../artifacts/release/acceptance/c11_test_ae_edist1_5.json) |
-| 11 项自动验收（Release 引擎） | `$env:ROSE_ENGINE="...\artifacts\release\bin\win\rose_engine.exe"; python -B scripts\acceptance_check.py --dataset-root "C:\Users\13998\Desktop\选题3-数据集\ros" --artifacts artifacts --out-dir artifacts\release\acceptance`（实际解析为 OneDrive 路径） | 0 | 末行 `{"passed": true, "total": 11, "passed_count": 11, "failed_count": 0}`，时间戳 `2026-12-30 00:37:00` | [`acceptance_report.json`](../artifacts/release/acceptance/acceptance_report.json)、[`artifacts/logs/release_acceptance.log`](../artifacts/logs/release_acceptance.log) |
+| 11 项自动验收（Release 引擎） | `$env:ROSE_ENGINE="...\artifacts\release\bin\win\rose_engine.exe"; python -B scripts\acceptance_check.py --dataset-root "C:\Users\13998\Desktop\选题3-数据集\ros" --artifacts artifacts --out-dir artifacts\release\acceptance`（实际解析为 OneDrive 路径） | 0 | 末行 `{"passed": true, "total": 11, "passed_count": 11, "failed_count": 0}`，时间戳 `2026-12-30 10:16:56` | [`acceptance_report.json`](../artifacts/release/acceptance/acceptance_report.json)、[`artifacts/logs/release_acceptance.log`](../artifacts/logs/release_acceptance.log) |
 | Release 引擎单图预测 | `python -B -m rose_detect predict-one --image "...\Black_Sport (14).jpg" --encoder-ckpt artifacts/train_encoder/models/metric_encoder_convnext_tiny.pt --train-bank artifacts/features/deep_trained/features_deep_trained256.bin --scaler artifacts/validate/scaler.bin --k 1 --beta 0.0 --retrieval-mode balltree --leaf-size 16 --compare-modes --device auto --trace-out artifacts/release/predict_one/trace_one.json --out-json artifacts/release/predict_one/pred_one.json --figure-out artifacts/release/predict_one/fig3_single_prediction.png`（`ROSE_ENGINE` 指向 Release 引擎） | 0 | `pred_label=0`、`pred_zh=黑斑病`；Top-1 `sample_id=22`，`dist=0.010224860657728131`；`compare_modes.equivalence="PASS (0 diffs)"`（equivalent=true, differences=0）；trace 192 步 | [`pred_one.json`](../artifacts/release/predict_one/pred_one.json)、[`trace_one.json`](../artifacts/release/predict_one/trace_one.json)、[`fig3_single_prediction.png`](../artifacts/release/predict_one/fig3_single_prediction.png) |
 | Linux Release 引擎 | WSL 中 `./artifacts/release/bin/linux/rose_engine version`、`test-ds`、`test-ae --e-dist 2.0 --trace`、`test-ae --e-dist 1.5`（GCC 15.2.0） | 0（4 条） | version 1.0.0；test-ds 34/34；K=3 → `1 霜霉病`，K=1 → `3 健康叶`；e-dist=1.5 K=3 → `1 霜霉病` `tie_break_level=3` | [`linux_version.json`](../artifacts/release/acceptance/linux_version.json)、[`linux_test_ds.json`](../artifacts/release/acceptance/linux_test_ds.json)、[`linux_test_ae.json`](../artifacts/release/acceptance/linux_test_ae.json)、[`linux_checks.log`](../artifacts/release/logs/linux_checks.log) |
 | Release 一键脚本（默认） | `python -B scripts/build_release.py`（日志包装：`python -B artifacts/release/run_logged.py --log artifacts/logs/release_build_release.log --cwd "C:\Users\13998\OneDrive\Desktop\123" -- python -B scripts/build_release.py`） | 0 | stdout JSON 摘要 `compiled: true`、`failures: []`；写出 `RELEASE_MANIFEST.json` | [`artifacts/logs/release_build_release.log`](../artifacts/logs/release_build_release.log) |
@@ -37,10 +37,10 @@
 
 | 平台 | 路径 | 字节数 | SHA-256 | version |
 | --- | --- | ---: | --- | --- |
-| Windows | `artifacts/release/bin/win/rose_engine.exe` | 248,940 | `699fb714d169774947c0e787b379b0c4396a1201e9c06cbc65f6b5497fc7f41e` | 1.0.0 |
-| Linux/WSL | `artifacts/release/bin/linux/rose_engine` | 168,832 | `1729cafad56d483fa753d0ad9e104c7d3296dd04aa7906b54c64441a64593ed0` | 1.0.0 |
+| Windows | `artifacts/release/bin/win/rose_engine.exe` | 251,258 | `4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d` | 1.0.0 |
+| Linux/WSL | `artifacts/release/bin/linux/rose_engine` | 169,024 | `64526be3263d4ed66c40f3593ebebd8856bc42c6380f59d539dfe2ebc46a7bb1` | 1.0.0 |
 
-> Windows PE 每次重新编译会更新内嵌时间戳，SHA-256 会变化（字节数保持 248,940）；重新编译后请以 `artifacts/release/RELEASE_MANIFEST.json` 的实测值为准。Linux 二进制的 SHA-256 与两套 dist 中的 `engine/rose_engine` 相同（`1729cafad56d483fa753d0ad9e104c7d3296dd04aa7906b54c64441a64593ed0`）。
+> Windows PE 每次重新编译会更新内嵌时间戳，SHA-256 会变化；重新编译后请以 `artifacts/release/RELEASE_MANIFEST.json` 的实测值为准。Linux 二进制的 SHA-256 与 WSL dist 中的 `engine/rose_engine` 相同（`64526be3263d4ed66c40f3593ebebd8856bc42c6380f59d539dfe2ebc46a7bb1`）。本次两平台引擎均已包含 Windows 非管理员 `tmpfile()` 修复（见 [`ISSUE_WIN_TMPFILE_FIX.md`](ISSUE_WIN_TMPFILE_FIX.md)）。
 
 ---
 
@@ -126,11 +126,11 @@
 
 | 位置 | 用途 | 引擎 |
 | --- | --- | --- |
-| `build/rose_engine.exe` | 开发/测试默认引擎（`resolve_engine` 的候选路径） | MinGW gcc 8.1.0，248,940 bytes |
-| `artifacts/release/bin/win/rose_engine.exe` | **Release 包** Windows 引擎（本任务） | MinGW gcc 8.1.0，248,940 bytes，SHA-256 见 §0 |
-| `artifacts/release/bin/linux/rose_engine` | **Release 包** Linux/WSL 引擎（本任务） | GCC 15.2.0，168,832 bytes，SHA-256 `1729cafad56d483fa753d0ad9e104c7d3296dd04aa7906b54c64441a64593ed0` |
-| `C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win\engine\rose_engine.exe` | 仓库外 Windows 成品 | MinGW gcc 8.1.0，248,940 bytes，SHA-256 `84437b5997617723008c1066da429efde7c44750ce7a588e2e2d6dcd2a7cd662` |
-| `/home/chy/rose-detect-dist-linux/engine/rose_engine` | 仓库外 WSL Linux 成品 | GCC 15.2.0，168,832 bytes，SHA-256 `1729cafad56d483fa753d0ad9e104c7d3296dd04aa7906b54c64441a64593ed0` |
+| `build/rose_engine.exe` | 开发/测试默认引擎（`resolve_engine` 的候选路径） | MinGW gcc 8.1.0，251,258 bytes，SHA-256 `8eebc066491bcbb1b26ca57075e55949a05e5958c47adabf37801e3e0fdda457` |
+| `artifacts/release/bin/win/rose_engine.exe` | **Release 包** Windows 引擎（本任务） | MinGW gcc 8.1.0，251,258 bytes，SHA-256 `4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d` |
+| `artifacts/release/bin/linux/rose_engine` | **Release 包** Linux/WSL 引擎（本任务） | GCC 15.2.0，169,024 bytes，SHA-256 `64526be3263d4ed66c40f3593ebebd8856bc42c6380f59d539dfe2ebc46a7bb1` |
+| `C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win\engine\rose_engine.exe` | 仓库外 Windows 成品 | MinGW gcc 8.1.0，251,258 bytes，SHA-256 `4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d` |
+| `/home/chy/rose-detect-dist-linux/engine/rose_engine` | 仓库外 WSL Linux 成品 | GCC 15.2.0，169,024 bytes，SHA-256 `64526be3263d4ed66c40f3593ebebd8856bc42c6380f59d539dfe2ebc46a7bb1` |
 
 ---
 
@@ -475,7 +475,7 @@ ASan/UBSan：-fsanitize=address,undefined -fno-omit-frame-pointer -g
   │      8 张 300DPI 图、head_strip_static_audit.json、source_compliance_audit.json、evidence_index.json
   │
   ├─ acceptance_check ──► artifacts/acceptance/acceptance_report.json（11/11 PASS）
-  │        Release 复验：artifacts/release/acceptance/acceptance_report.json（11/11 PASS，2026-12-30 00:37:00）
+  │        Release 复验：artifacts/release/acceptance/acceptance_report.json（11/11 PASS，2026-12-30 10:16:56）
   │
   └─ build_report ──► artifacts/report/dashboard.html（技术文档，10 章节/33 图/零外链）
 ```
@@ -720,9 +720,9 @@ python -B scripts/build_release.py [--repo-root .] [--artifacts artifacts]
 **本次 Release 包位置与验证结果**（完整证据见 [`artifacts/release/README.md`](../artifacts/release/README.md) 与 [`RELEASE_MANIFEST.json`](../artifacts/release/RELEASE_MANIFEST.json)）：
 
 - 目录：`artifacts/release/`
-- Windows 引擎：`artifacts/release/bin/win/rose_engine.exe`，248,940 bytes，SHA-256 `699fb714d169774947c0e787b379b0c4396a1201e9c06cbc65f6b5497fc7f41e`，version `1.0.0`，`test-ds` 34/34。
-- Linux 引擎：`artifacts/release/bin/linux/rose_engine`，168,832 bytes，SHA-256 `1729cafad56d483fa753d0ad9e104c7d3296dd04aa7906b54c64441a64593ed0`，version `1.0.0`，`test-ds` 34/34。
-- 自动验收（Windows Release 引擎）：`11/11 PASS`，`failed_count=0`，`timestamp=2026-12-30 00:37:00`，报告 `artifacts/release/acceptance/acceptance_report.json`。
+- Windows 引擎：`artifacts/release/bin/win/rose_engine.exe`，251,258 bytes，SHA-256 `4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d`，version `1.0.0`，`test-ds` 34/34。
+- Linux 引擎：`artifacts/release/bin/linux/rose_engine`，169,024 bytes，SHA-256 `64526be3263d4ed66c40f3593ebebd8856bc42c6380f59d539dfe2ebc46a7bb1`，version `1.0.0`，`test-ds` 34/34。
+- 自动验收（Windows Release 引擎）：`11/11 PASS`，`failed_count=0`，`timestamp=2026-12-30 10:16:56`，报告 `artifacts/release/acceptance/acceptance_report.json`。
 - 单图预测（Windows Release 引擎）：`0 黑斑病`，Top-1 `sample_id=22`，`dist=0.010224860657728131`，`--compare-modes` = `PASS (0 diffs)`；输出 `artifacts/release/predict_one/{pred_one.json,trace_one.json,fig3_single_prediction.png}`。
 - 一键脚本实测：`python -B scripts/build_release.py` exit 0，`failures: []`；`python -B scripts/build_release.py --skip-compile --skip-acceptance` exit 0。
 
@@ -771,8 +771,8 @@ python3 scripts/build_dist.py --dist-dir "/home/chy/rose-detect-dist-linux" \
 
 | 成品 | 引擎 SHA-256 | TEST | 验收 |
 | --- | --- | --- | --- |
-| Windows `C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win` | `84437b5997617723008c1066da429efde7c44750ce7a588e2e2d6dcd2a7cd662`（248,940 bytes） | 489/490 = 0.9979591836734694 | 11/11 PASS（2026-12-29 05:59:34） |
-| WSL Linux `/home/chy/rose-detect-dist-linux` | `1729cafad56d483fa753d0ad9e104c7d3296dd04aa7906b54c64441a64593ed0`（168,832 bytes） | 489/490 = 0.9979591836734694 | 11/11 PASS（2026-12-29 06:22:37） |
+| Windows `C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win` | `4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d`（251,258 bytes） | 489/490 = 0.9979591836734694 | 11/11 PASS（2026-12-29 05:59:34；2026-12-30 换装修复引擎后自检/单图识别复测通过） |
+| WSL Linux `/home/chy/rose-detect-dist-linux` | `64526be3263d4ed66c40f3593ebebd8856bc42c6380f59d539dfe2ebc46a7bb1`（169,024 bytes） | 489/490 = 0.9979591836734694 | 11/11 PASS（2026-12-29 06:22:37；2026-12-30 换装修复引擎） |
 
 > 注意：`scripts/build_release.py` **不会**调用 `build_dist.py`，也不会写 dist；它只写 `artifacts/release/**` 与 `artifacts/logs/release_*.log`。两套 dist 保持既有二进制与 SHA-256 不变。
 
@@ -810,7 +810,7 @@ python -B tests\test_console.py
 **本轮实测情况（如实记录）**：
 
 - 完整日志 [`artifacts/logs/python_tests.log`](../artifacts/logs/python_tests.log) 记录 8 个文件 **86/86 全部通过**（`Ran 12/16/15/9/8/7/12 tests ... OK`、`TOTAL: 7 passed, 0 failed`、`EXIT_CODE=0` ×8）。
-- Release 轮复跑日志 [`artifacts/logs/release_python_tests.log`](../artifacts/logs/release_python_tests.log) 记录 `TOTAL_FILES=8 TOTAL_ELAPSED_SEC=93.57 ALL_EXIT_ZERO=True`，8 个文件共 **86/86 全部通过**、全部 exit 0。
+- Release 轮复跑日志 [`artifacts/logs/release_python_tests.log`](../artifacts/logs/release_python_tests.log) 记录 `TOTAL_FILES=8 TOTAL_ELAPSED_SEC=97.62 ALL_EXIT_ZERO=True`，8 个文件共 **86/86 全部通过**、全部 exit 0。
 - 修复记录：`artifacts/analysis/` 中新增的 4 张辅助分析 PNG（`param_change/k1_beta0_linear/fig.png`、`k3_beta05_balltree/fig.png`、`k3_beta0_balltree/fig.png`、`r02422_fig.png`）曾被 `rose_detect/report.py` 的额外图片发现逻辑识别为第 11 个章节 `extra-images`，导致固定 10 章节的 `tests/test_report.py` 断言失败；已在 `rose_detect/report.py` 中把 `analysis` 加入与 `console_outputs`/`console_uploads`/`console_reports` 相同的辅助目录跳过列表（辅助分析图记录在 `docs/COURSE_EVIDENCE_APPENDIX.md`，不嵌入静态仪表盘），随后 `test_report.py` 8/8 通过、`test_artifacts_integrity.py` 7/7 通过，静态仪表盘保持 10 章节、33 图、零外链。
 - 本次 Release 产物自身由 `acceptance_check.py` 验证（11/11 PASS，含源码合规、去头审计、路径泄露、C11 测试、实验二等价、混淆矩阵/图、在线离线一致性、300DPI 图等）。
 
@@ -975,7 +975,7 @@ python -B -c "from rose_detect.engine import resolve_engine; print(resolve_engin
 
 ### 9.8 Release 引擎哈希为何与 dist 不同
 
-Windows PE 每次重新编译会写入新的时间戳，导致 `rose_engine.exe` 的 SHA-256 变化（字节数仍 248,940）；`RELEASE_MANIFEST.json` 记录的是本次构建的实测值。Linux 引擎本次 Release 与 WSL dist 的 SHA-256 相同（`1729cafad56d483fa753d0ad9e104c7d3296dd04aa7906b54c64441a64593ed0`）。
+Windows PE 每次重新编译会写入新的时间戳，导致 `rose_engine.exe` 的 SHA-256 变化；`RELEASE_MANIFEST.json` 记录的是本次构建的实测值。Linux 引擎本次 Release 与 WSL dist 的 SHA-256 相同（`64526be3263d4ed66c40f3593ebebd8856bc42c6380f59d539dfe2ebc46a7bb1`）。本次 Windows/Linux 引擎都包含 `rose_tmpfile()` 修复（见 [`ISSUE_WIN_TMPFILE_FIX.md`](ISSUE_WIN_TMPFILE_FIX.md)）。
 
 ### 9.9 自动验收为什么需要数据集
 
@@ -990,7 +990,7 @@ Windows PE 每次重新编译会写入新的时间戳，导致 `rose_engine.exe`
 3. **`tests/test_report.py` 已恢复全部通过**：并发产生的 `artifacts/analysis/*.png` 曾触发 `extra-images` 章节，而测试固定期望 10 个章节；已在 `rose_detect/report.py` 中把 `analysis` 加入辅助目录跳过列表（与 `console_outputs`/`console_uploads`/`console_reports` 相同），随后 `tests/test_report.py` 8/8 通过、`tests/test_artifacts_integrity.py` 7/7 通过，完整 8 文件 86/86 通过（见 §7.1 与 `artifacts/logs/release_python_tests.log`，`ALL_EXIT_ZERO=True`）。
 4. **Release 与 dist 的隔离**：`scripts/build_release.py` 只写 `artifacts/release/**` 与 `artifacts/logs/release_*.log`，不会覆盖 `artifacts/logs/` 下其它日志、`build/`、`dist` 或两套仓库外成品；其输出路径由 `artifacts` 参数推导，未硬编码任何机器绝对路径（源码合规审计通过）。
 5. **时间与哈希**：Windows 重新编译后 `rose_engine.exe` SHA-256 可能变化；文档/清单中的哈希以 `artifacts/release/RELEASE_MANIFEST.json` 和 `artifacts/logs/release_build.log` 为准。
-6. **DOCX 渲染核验范围**：`docs/COURSE_DESIGN_REPORT.docx` 由 `scripts/build_course_report_docx.py` 使用 python-docx 生成，并通过 python-docx 重新打开核对段落、表格、内嵌图片与关键数字（191 段、38 个表格、9 张内嵌图片）。另用 LibreOffice 26.2.7.3 headless 转为 PDF（exit 0、38 页）并用 pdftoppm 抽查封面与表格页渲染（`docs/screenshots/course_report_page_*.png`）；本机未安装 Microsoft Word，未在 Microsoft Word 中核对分页。
+6. **DOCX 渲染核验范围**：`docs/COURSE_DESIGN_REPORT.docx` 由 `scripts/build_course_report_docx.py` 使用 python-docx 生成，并通过 python-docx 重新打开核对段落、表格、内嵌图片与关键数字（196 段、38 个表格、9 张内嵌图片）。另用 LibreOffice 26.2.7.3 headless 转为 PDF（exit 0、39 页）并用 pdftoppm 抽查封面与表格页渲染（`docs/screenshots/course_report_page_*.png`）；本机未安装 Microsoft Word，未在 Microsoft Word 中核对分页。
 
 ---
 

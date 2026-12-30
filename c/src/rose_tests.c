@@ -326,7 +326,7 @@ static void run_cm_tests(TestCtx *ctx) {
             uint32_t ids[4] = {101u, 102u, 103u, 104u};
             int8_t tl[4] = {0, 0, 2, 0};
             int8_t pl[4] = {1, 0, 1, 1};
-            FILE *tf = tmpfile();
+            FILE *tf = rose_tmpfile();
             char *dump = NULL;
             int filter_ok = 0;
             if (tf != NULL) {
@@ -1118,7 +1118,7 @@ static void run_graph_tests(TestCtx *ctx) {
         ok = cg_build_from_cm(&g, cm3) == ROSE_OK;
         ok = ok && g.num_edges == 0 && g.total_misclassified == 0;
         ok = ok && cg_verify_conservation(&g, 5) == 1;
-        tf = tmpfile();
+        tf = rose_tmpfile();
         ok = tf != NULL && cg_dump_json(&g, tf, 5) == ROSE_OK;
         dump = tf != NULL ? read_stream_to_string(tf) : NULL;
         if (tf != NULL) {
@@ -1403,16 +1403,22 @@ static void run_engine_tests(TestCtx *ctx) {
 /* Run test-ds                                                              */
 /* ------------------------------------------------------------------------- */
 int rose_run_test_ds(FILE *out) {
-    FILE *tests_buf = tmpfile();
+    FILE *tests_buf;
     TestCtx ctx;
     char *tests_json = NULL;
     char *s1_before = NULL;
     char *s1_after = NULL;
     char *s2_before = NULL;
     char *s2_after = NULL;
+    int s1_failed = 0;
+    int s2_failed = 0;
     int rc = 0;
 
-    if (tests_buf == NULL || out == NULL) {
+    if (out == NULL) {
+        return ROSE_ERR_IO;
+    }
+    tests_buf = rose_tmpfile();
+    if (tests_buf == NULL) {
         return ROSE_ERR_IO;
     }
     ctx.out = tests_buf;
@@ -1434,9 +1440,6 @@ int rose_run_test_ds(FILE *out) {
     run_fwkknn_tests(&ctx);
     run_engine_tests(&ctx);
 
-    tests_json = read_stream_to_string(tests_buf);
-    fclose(tests_buf);
-
     /* S1 snapshot: ball tree before / after dynamic insert */
     {
         float f[6][2] = {{0.0f, 0.0f}, {0.5f, 0.2f}, {5.0f, 0.0f},
@@ -1446,21 +1449,27 @@ int rose_run_test_ds(FILE *out) {
         MetricBallTree tree;
         FILE *tf;
         if (bt_build(&tree, &f[0][0], ids, lbs, 6u, 2u, 2u) == ROSE_OK) {
-            tf = tmpfile();
+            tf = rose_tmpfile();
             if (tf != NULL) {
                 bt_dump_state_json(&tree, tf);
                 s1_before = read_stream_to_string(tf);
                 fclose(tf);
             }
+            if (s1_before == NULL) {
+                s1_failed = 1;
+            }
             {
                 float nf[2] = {2.0f, 1.0f};
                 (void)bt_insert(&tree, nf, 7u, 0u);
             }
-            tf = tmpfile();
+            tf = rose_tmpfile();
             if (tf != NULL) {
                 bt_dump_state_json(&tree, tf);
                 s1_after = read_stream_to_string(tf);
                 fclose(tf);
+            }
+            if (s1_after == NULL) {
+                s1_failed = 1;
             }
             bt_free(&tree);
         }
@@ -1478,23 +1487,40 @@ int rose_run_test_ds(FILE *out) {
             (void)heap_offer(&h, &it, NULL);
             it.sample_id = 1003u; it.row_idx = 2u; it.label = 3u; it.dist = 1.0;
             (void)heap_offer(&h, &it, NULL);
-            tf = tmpfile();
+            tf = rose_tmpfile();
             if (tf != NULL) {
                 heap_dump_state_json(&h, tf);
                 s2_before = read_stream_to_string(tf);
                 fclose(tf);
             }
+            if (s2_before == NULL) {
+                s2_failed = 1;
+            }
             it.sample_id = 1004u; it.row_idx = 3u; it.label = 1u; it.dist = 1.0;
             (void)heap_offer(&h, &it, NULL);
-            tf = tmpfile();
+            tf = rose_tmpfile();
             if (tf != NULL) {
                 heap_dump_state_json(&h, tf);
                 s2_after = read_stream_to_string(tf);
                 fclose(tf);
             }
+            if (s2_after == NULL) {
+                s2_failed = 1;
+            }
             heap_free(&h);
         }
     }
+
+    if (s1_failed) {
+        t_record(&ctx, "MetricBallTree", "s1_snapshot_tmpfile", 0,
+                 "cannot create or read temporary file for S1 snapshot");
+    }
+    if (s2_failed) {
+        t_record(&ctx, "TopKMaxHeap", "s2_snapshot_tmpfile", 0,
+                 "cannot create or read temporary file for S2 snapshot");
+    }
+    tests_json = read_stream_to_string(tests_buf);
+    fclose(tests_buf);
 
     fprintf(out, "{\"command\":\"test-ds\",\"ok\":%s,\"summary\":{\"total\":%d,\"passed\":%d,\"failed\":%d},\"tests\":[%s],\"snapshots\":{\"s1_balltree_before\":%s,\"s1_balltree_after_insert\":%s,\"s2_heap_before\":%s,\"s2_heap_after_replace\":%s}}\n",
             ctx.failed == 0 ? "true" : "false", ctx.total, ctx.passed, ctx.failed,

@@ -4,7 +4,7 @@
 
 - 结构化清单：`RELEASE_MANIFEST.json`（schema `rose_detect.release_manifest.v1`）
 - 引擎版本：`1.0.0`，协议 `ROSE_ENGINE_JSON_V1`
-- 清单生成时间（`built_at`）：`2026-12-30T00:37:08+08:00`
+- 清单生成时间（`built_at`）：`2026-12-30T10:17:05+08:00`
 - 数据集根目录：`C:\Users\13998\OneDrive\Desktop\选题3-数据集\ros`（`C:\Users\13998\Desktop\选题3-数据集\ros` 为同一位置的目录链接，解析后为 OneDrive 路径）
 - 本目录只写 `artifacts/release/` 与 `artifacts/logs/release_*.log`，**不会覆盖**仓库外的 Windows / WSL dist 引擎。
 
@@ -123,17 +123,17 @@ python3 -B scripts/build_release.py --skip-compile --skip-acceptance --skip-pred
 | `test-ds` | exit 0 · **34/34 passed, 0 failed** | exit 0 · **34/34 passed, 0 failed** | `acceptance/c11_test_ds.json`、`acceptance/linux_test_ds.json` |
 | `test-ae --e-dist 2.0 --trace` | exit 0 · K=3 → `1 霜霉病`；K=1 → `3 健康叶` | exit 0 · K=3 → `1 霜霉病`；K=1 → `3 健康叶` | `acceptance/c11_test_ae.json`、`acceptance/linux_test_ae.json` |
 | `test-ae --e-dist 1.5` | exit 0 · K=3 → `1 霜霉病`（`tie_break_level=3`） | exit 0 · K=3 → `1 霜霉病`（`tie_break_level=3`） | `acceptance/c11_test_ae_edist1_5.json`、`acceptance/linux_test_ae_edist1_5.json` |
-| 11 项自动验收矩阵（SPEC 11.2，Release 引擎） | **11/11 PASS**（2026-12-30 00:37:00） | 未在 WSL 重跑 Python 验收（Linux Release 引擎已单独完成上述原生检查） | `acceptance/acceptance_report.json` |
+| 11 项自动验收矩阵（SPEC 11.2，Release 引擎） | **11/11 PASS**（2026-12-30 10:16:56） | 未在 WSL 重跑 Python 验收（Linux Release 引擎已单独完成上述原生检查） | `acceptance/acceptance_report.json` |
 | 单图预测（Release 引擎，`K=1, β=0.0, leaf_size=16, --compare-modes, device=auto`） | exit 0 · `0 黑斑病`；Top-1 `sample_id=22`，`dist=0.010224860657728131`；`compare_modes` = `PASS (0 diffs)`（equivalent=true, differences=0） | — | `predict_one/pred_one.json`、`predict_one/trace_one.json`、`predict_one/fig3_single_prediction.png` |
 
 引擎文件（写入 `RELEASE_MANIFEST.json`）：
 
 | 平台 | 路径 | 字节数 | SHA-256 |
 | --- | --- | ---: | --- |
-| Windows | `artifacts/release/bin/win/rose_engine.exe` | 248,940 | `699fb714d169774947c0e787b379b0c4396a1201e9c06cbc65f6b5497fc7f41e` |
-| Linux/WSL | `artifacts/release/bin/linux/rose_engine` | 168,832 | `1729cafad56d483fa753d0ad9e104c7d3296dd04aa7906b54c64441a64593ed0` |
+| Windows | `artifacts/release/bin/win/rose_engine.exe` | 251,258 | `4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d` |
+| Linux/WSL | `artifacts/release/bin/linux/rose_engine` | 169,024 | `64526be3263d4ed66c40f3593ebebd8856bc42c6380f59d539dfe2ebc46a7bb1` |
 
-> 说明：Windows PE 重新编译会更新内嵌时间戳，导致 SHA-256 变化（字节数保持 248,940）；任何重新构建后请以 `RELEASE_MANIFEST.json` 中的实测值为准。Linux 引擎的 SHA-256 与 WSL dist 中的 `engine/rose_engine` 相同（同一份编译产物）。
+> 说明：Windows PE 重新编译会更新内嵌时间戳，导致 SHA-256 变化；任何重新构建后请以 `RELEASE_MANIFEST.json` 中的实测值为准。Linux 引擎的 SHA-256 与 WSL dist 中的 `engine/rose_engine` 相同（同一份编译产物）。本次两平台引擎均已包含 Windows 非管理员 `tmpfile()` 修复（见 `docs/ISSUE_WIN_TMPFILE_FIX.md`）。
 
 ---
 

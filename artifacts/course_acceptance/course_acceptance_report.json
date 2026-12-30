@@ -1,6 +1,6 @@
 {
   "schema": "rose_detect.course_acceptance.v1",
-  "timestamp": "2026-12-30T03:23:36+08:00",
+  "timestamp": "2026-12-30T10:50:07+08:00",
   "repo_root": "C:\\Users\\13998\\OneDrive\\Desktop\\123",
   "artifacts": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts",
   "passed": true,
@@ -84,7 +84,7 @@
       "id": "E01_engine_version",
       "requirement": "C11 引擎：rose_engine version exit 0",
       "passed": true,
-      "detail": "engine=C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe sha256=699fb714d169774947c0e787b379b0c4396a1201e9c06cbc65f6b5497fc7f41e; exit=0, output={\"command\": \"version\", \"ok\": true, \"version\": \"1.0.0\", \"protocol\": \"ROSE_ENGINE_JSON_V1\"}",
+      "detail": "engine=C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe sha256=4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d; exit=0, output={\"command\": \"version\", \"ok\": true, \"version\": \"1.0.0\", \"protocol\": \"ROSE_ENGINE_JSON_V1\"}",
       "evidence": [
         "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe"
       ]
@@ -93,7 +93,7 @@
       "id": "E02_engine_test_ds",
       "requirement": "C11 引擎：rose_engine test-ds exit 0 且 total=passed=34 failed=0",
       "passed": true,
-      "detail": "engine=C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe sha256=699fb714d169774947c0e787b379b0c4396a1201e9c06cbc65f6b5497fc7f41e; exit=0, summary={\"total\": 34, \"passed\": 34, \"failed\": 0}",
+      "detail": "engine=C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe sha256=4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d; exit=0, summary={\"total\": 34, \"passed\": 34, \"failed\": 0}",
       "evidence": [
         "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe"
       ]
@@ -102,7 +102,7 @@
       "id": "E03_engine_test_ae_20",
       "requirement": "C11 引擎：test-ae --e-dist 2.0 --trace，K=3→1 霜霉病，K=1→3 健康叶",
       "passed": true,
-      "detail": "engine=C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe sha256=699fb714d169774947c0e787b379b0c4396a1201e9c06cbc65f6b5497fc7f41e; exit=0, K=3→1 霜霉病, K=1→3 健康叶",
+      "detail": "engine=C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe sha256=4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d; exit=0, K=3→1 霜霉病, K=1→3 健康叶",
       "evidence": [
         "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe"
       ]
@@ -111,7 +111,7 @@
       "id": "E04_engine_test_ae_15",
       "requirement": "C11 引擎：test-ae --e-dist 1.5，K=3→1 霜霉病且 tie_break_level=3",
       "passed": true,
-      "detail": "engine=C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe sha256=699fb714d169774947c0e787b379b0c4396a1201e9c06cbc65f6b5497fc7f41e; exit=0, e_dist=1.5, K=3→1 霜霉病, tie_break_level=3",
+      "detail": "engine=C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe sha256=4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d; exit=0, e_dist=1.5, K=3→1 霜霉病, tie_break_level=3",
       "evidence": [
         "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe"
       ]
@@ -292,7 +292,7 @@
       "id": "T01_dashboard_log_match",
       "requirement": "技术仪表盘：dashboard.html 与 build_report.log 的 bytes/sha256 一致",
       "passed": true,
-      "detail": "dashboard bytes=11514879, sha256=e861908b9e0cd981c06f1f69fb2c0aebaa3d54414c036f3e418b02beb2d19f24，与 build_report.log 完全一致",
+      "detail": "dashboard bytes=11520139, sha256=6b61b6e7178b3d06210413860d0fbc1d08397cecd89c989873dcb71b9cf6771e，与 build_report.log 完全一致",
       "evidence": [
         "artifacts/report/dashboard.html",
         "artifacts/logs/build_report.log"
@@ -347,7 +347,7 @@
       "id": "M04_course_report_files",
       "requirement": "交付文档：docs/COURSE_DESIGN_REPORT.md 与 docs/COURSE_DESIGN_REPORT.docx 存在且非空",
       "passed": true,
-      "detail": "COURSE_DESIGN_REPORT.md=100967 bytes, COURSE_DESIGN_REPORT.docx=6946179 bytes",
+      "detail": "COURSE_DESIGN_REPORT.md=102702 bytes, COURSE_DESIGN_REPORT.docx=6947660 bytes",
       "evidence": [
         "docs/COURSE_DESIGN_REPORT.md",
         "docs/COURSE_DESIGN_REPORT.docx"
@@ -357,7 +357,7 @@
       "id": "M05_engineer_notes",
       "requirement": "交付文档：docs/ENGINEER_TECHNICAL_NOTES.md 存在且非空",
       "passed": true,
-      "detail": "存在，115678 bytes",
+      "detail": "存在，116122 bytes",
       "evidence": [
         "docs/ENGINEER_TECHNICAL_NOTES.md"
       ]
@@ -366,7 +366,7 @@
       "id": "M06_markdown_links",
       "requirement": "交付文档：README + docs/*.md 本地 Markdown 链接无缺失（排除行内代码/代码块）",
       "passed": true,
-      "detail": "检查 18 个 Markdown 文件、500 个本地链接，全部存在",
+      "detail": "检查 19 个 Markdown 文件、506 个本地链接，全部存在",
       "evidence": [
         "README.md",
         "docs/COURSE_DESIGN_REPORT.md",
@@ -382,6 +382,7 @@
         "docs/DIST_DELIVERY.md",
         "docs/DUAL_PLATFORM_USER_MANUAL.md",
         "docs/ENGINEER_TECHNICAL_NOTES.md",
+        "docs/ISSUE_WIN_TMPFILE_FIX.md",
         "docs/OPTIMIZATION_REPORT.md",
         "docs/REFERENCE_REPO_REVIEW.md",
         "docs/RESTRICTED_ITEMS_VERIFICATION.md",
@@ -392,7 +393,7 @@
       "id": "R01_release_binaries",
       "requirement": "Release：Windows rose_engine.exe 为 PE（MZ）且 Linux rose_engine 为 ELF（7f454c46）",
       "passed": true,
-      "detail": "Windows PE32+ 魔数 MZ 正确；Linux ELF 魔数 7f454c46 正确；win=248940 bytes, linux=168832 bytes",
+      "detail": "Windows PE32+ 魔数 MZ 正确；Linux ELF 魔数 7f454c46 正确；win=251258 bytes, linux=169024 bytes",
       "evidence": [
         "artifacts/release/bin/win/rose_engine.exe",
         "artifacts/release/bin/linux/rose_engine"
@@ -402,7 +403,7 @@
       "id": "R02_release_manifest",
       "requirement": "Release：artifacts/release/RELEASE_MANIFEST.json 存在且 schema=rose_detect.release_manifest.v1",
       "passed": true,
-      "detail": "schema=rose_detect.release_manifest.v1, built_at=2026-12-30T00:37:08+08:00, engines=['win', 'linux']",
+      "detail": "schema=rose_detect.release_manifest.v1, built_at=2026-12-30T10:17:05+08:00, engines=['win', 'linux']",
       "evidence": [
         "artifacts/release/RELEASE_MANIFEST.json"
       ]

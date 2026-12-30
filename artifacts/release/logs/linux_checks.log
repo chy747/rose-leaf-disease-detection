@@ -1,7 +1,8 @@
 COMMAND=/mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/rose_engine version
 CWD=/mnt/c/Users/13998/OneDrive/Desktop/123
-TIMESTAMP_START=2026-12-29 23:58:01 +0800
-TIMESTAMP_END=2026-12-29 23:58:01 +0800
+ENV_OVERRIDES=(none)
+TIMESTAMP_START=2026-12-30 10:16:05 +0800
+TIMESTAMP_END=2026-12-30 10:16:05 +0800
 EXIT_CODE=0
 STDOUT_BYTES=83
 STDERR_BYTES=0
@@ -15,8 +16,9 @@ STDOUT_FILE=/mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/acceptance
 
 COMMAND=/mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/rose_engine test-ds
 CWD=/mnt/c/Users/13998/OneDrive/Desktop/123
-TIMESTAMP_START=2026-12-29 23:58:01 +0800
-TIMESTAMP_END=2026-12-29 23:58:01 +0800
+ENV_OVERRIDES=(none)
+TIMESTAMP_START=2026-12-30 10:16:05 +0800
+TIMESTAMP_END=2026-12-30 10:16:05 +0800
 EXIT_CODE=0
 STDOUT_BYTES=10690
 STDERR_BYTES=0
@@ -30,8 +32,9 @@ STDOUT_FILE=/mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/acceptance
 
 COMMAND=/mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/rose_engine test-ae --e-dist 2.0 --trace
 CWD=/mnt/c/Users/13998/OneDrive/Desktop/123
-TIMESTAMP_START=2026-12-29 23:58:01 +0800
-TIMESTAMP_END=2026-12-29 23:58:01 +0800
+ENV_OVERRIDES=(none)
+TIMESTAMP_START=2026-12-30 10:16:05 +0800
+TIMESTAMP_END=2026-12-30 10:16:05 +0800
 EXIT_CODE=0
 STDOUT_BYTES=25120
 STDERR_BYTES=0
@@ -45,8 +48,9 @@ STDOUT_FILE=/mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/acceptance
 
 COMMAND=/mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/rose_engine test-ae --e-dist 1.5
 CWD=/mnt/c/Users/13998/OneDrive/Desktop/123
-TIMESTAMP_START=2026-12-29 23:58:01 +0800
-TIMESTAMP_END=2026-12-29 23:58:01 +0800
+ENV_OVERRIDES=(none)
+TIMESTAMP_START=2026-12-30 10:16:05 +0800
+TIMESTAMP_END=2026-12-30 10:16:05 +0800
 EXIT_CODE=0
 STDOUT_BYTES=22603
 STDERR_BYTES=0

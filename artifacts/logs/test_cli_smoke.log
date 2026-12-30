@@ -1,23 +1,23 @@
 [CLI-SMOKE] prepare-data: exit=0 elapsed=0.23s ok=True conservation_asserted=True val_aug_count=0 test_aug_count=0 manifest_rows=140 first_test=(5, 0, Original_Rose_leaf_Disease_Dataset/Train/Black Spot/class_0_01.jpg)
 test_01_prepare_data (__main__.CliSmokeTest.test_01_prepare_data) ... ok
-[CLI-SMOKE] train-encoder: exit=0 elapsed=7.21s ok=True ckpt_exists=True head_strip_passed=True best_epoch=1 train_rows=125 val_rows=5 test_rows_excluded=10
+[CLI-SMOKE] train-encoder: exit=0 elapsed=7.36s ok=True ckpt_exists=True head_strip_passed=True best_epoch=1 train_rows=125 val_rows=5 test_rows_excluded=10
 test_02_train_encoder (__main__.CliSmokeTest.test_02_train_encoder) ... ok
-[CLI-SMOKE] extract-features: exit=0 elapsed=10.98s ok=True results=['deep-frozen', 'deep-trained', 'traditional'] trad_bytes=36744 deep_trained_bytes=144264 deep_frozen_bytes=430984
+[CLI-SMOKE] extract-features: exit=0 elapsed=10.56s ok=True results=['deep-frozen', 'deep-trained', 'traditional'] trad_bytes=36744 deep_trained_bytes=144264 deep_frozen_bytes=430984
 test_03_extract_features (__main__.CliSmokeTest.test_03_extract_features) ... ok
-[CLI-SMOKE] validate: exit=0 elapsed=0.15s ok=True best_k=1 best_beta=0 scaler_exists=True scaler_bytes=6204
+[CLI-SMOKE] validate: exit=0 elapsed=0.16s ok=True best_k=1 best_beta=0 scaler_exists=True scaler_bytes=6204
 test_04_validate (__main__.CliSmokeTest.test_04_validate) ... ok
-[CLI-SMOKE] exp1-features: exit=0 elapsed=1.31s ok=True tracks=['traditional', 'deep_frozen', 'deep_trained', 'deep_trained_orig_only'] fig_acc_exists=True fig_cm_exists=True
+[CLI-SMOKE] exp1-features: exit=0 elapsed=1.29s ok=True tracks=['traditional', 'deep_frozen', 'deep_trained', 'deep_trained_orig_only'] fig_acc_exists=True fig_cm_exists=True
 test_05_exp1_features (__main__.CliSmokeTest.test_05_exp1_features) ... ok
-[CLI-SMOKE] exp2-structures: exit=0 elapsed=1.79s ok=True verify_differences=0 verify_samples=10 bench_gate_passed=True bench_gate_differences=0
+[CLI-SMOKE] exp2-structures: exit=0 elapsed=1.72s ok=True verify_differences=0 verify_samples=10 bench_gate_passed=True bench_gate_differences=0
 test_06_exp2_structures (__main__.CliSmokeTest.test_06_exp2_structures) ... ok
-[CLI-SMOKE] predict-one: exit=0 elapsed=6.97s ok=True compare_equivalent=True compare_differences=0 leaf_size=2 neighbors=1 pred_label=0 trace_exists=True fig_exists=True pred_json_exists=True
+[CLI-SMOKE] predict-one: exit=0 elapsed=6.66s ok=True compare_equivalent=True compare_differences=0 leaf_size=2 neighbors=1 pred_label=0 trace_exists=True fig_exists=True pred_json_exists=True
 test_07_predict_one (__main__.CliSmokeTest.test_07_predict_one) ... ok
-[CLI-SMOKE] predict-batch: exit=0 elapsed=6.12s ok=True cm_verification_passed=True online_offline_passed=True total=10 correct=10 accuracy=1 pred_csv_exists=True cm_csv_exists=True graph_json_exists=True
+[CLI-SMOKE] predict-batch: exit=0 elapsed=5.73s ok=True cm_verification_passed=True online_offline_passed=True total=10 correct=10 accuracy=1 pred_csv_exists=True cm_csv_exists=True graph_json_exists=True
 test_08_predict_batch (__main__.CliSmokeTest.test_08_predict_batch) ... ok
-[CLI-SMOKE] export-evidence: exit=0 elapsed=10.02s ok=True head_strip_static_audit_passed=True figures_present=['fig1_system_flow', 'figS1_balltree_state', 'figS2_heap_state', 'figA1_ae_flow'] source_compliance_passed=True total_elapsed=44.77s
+[CLI-SMOKE] export-evidence: exit=0 elapsed=8.90s ok=True head_strip_static_audit_passed=True figures_present=['fig1_system_flow', 'figS1_balltree_state', 'figS2_heap_state', 'figA1_ae_flow'] source_compliance_passed=True total_elapsed=42.60s
 test_09_export_evidence (__main__.CliSmokeTest.test_09_export_evidence) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 44.905s
+Ran 9 tests in 42.776s
 
 OK

@@ -247,7 +247,7 @@ rose-detect 1.0.0
 | `rose-detect.cmd` | 命令行入口。等价于 `.venv\Scripts\python.exe -I bootstrap.py %*` |
 | `bootstrap.py` | 隔离引导：把 `app` 放到 `sys.path[0]`，删除 manifest 中的源仓库路径，强制 `ROSE_ENGINE` 指向本目录引擎，断言所有 `rose_detect*` 模块来自本成品 |
 | `app\rose_detect\` | Python 编排层完整副本（17 个 `.py`，含 `console.py`、`console_ui.py`） |
-| `engine\rose_engine.exe` | 独立编译的 C11 引擎，248,940 bytes，SHA-256 `84437b5997617723008c1066da429efde7c44750ce7a588e2e2d6dcd2a7cd662` |
+| `engine\rose_engine.exe` | 独立编译的 C11 引擎，251,258 bytes，SHA-256 `4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d` |
 | `dist_manifest.json` | 构建清单：版本 1.0.0、构建时间、源仓库、引擎/包文件 SHA-256、自检结果 |
 | `cache\torch\hub\checkpoints\convnext_tiny-983f1562.pth` | 离线 ConvNeXt-Tiny 预训练权重 |
 | `.venv\` | 独立虚拟环境（Python 3.12.14，继承本机已安装的 torch 2.11.0+cu128 等） |
@@ -264,7 +264,7 @@ rose-detect 1.0.0
 | --- | --- |
 | `rose-console.sh` | **给乙方推荐的图形界面入口**。等价于 `rose-detect.sh console "$@"`，启动离线可视化操控台（默认 `http://127.0.0.1:8765/`） |
 | `rose-detect.sh` | 命令行入口。等价于 `.venv/bin/python -I bootstrap.py "$@"` |
-| `engine/rose_engine` | 独立编译的 Linux ELF C11 引擎，168,832 bytes，SHA-256 `1729cafad56d483fa753d0ad9e104c7d3296dd04aa7906b54c64441a64593ed0` |
+| `engine/rose_engine` | 独立编译的 Linux ELF C11 引擎，169,024 bytes，SHA-256 `64526be3263d4ed66c40f3593ebebd8856bc42c6380f59d539dfe2ebc46a7bb1` |
 | `.venv/` | 独立虚拟环境（Python 3.13.7 + torch 2.16.0+cu132 + torchvision 0.29.2+cu132 等，约 6.0 GB） |
 | `run\pipeline_summary.json` | 最近一次全流程训练/测试摘要 |
 | `run/artifacts/acceptance/acceptance_report.json` | 11/11 PASS |
@@ -290,7 +290,7 @@ C:\Users\13998\OneDrive\Desktop\123\artifacts\report\dashboard.html
 - 单文件、纯内联 CSS/JS，33 张图片全部以 base64 内嵌（8 张 300 DPI 图 + 25 张演示缩略图），**零外链**（无 `http://` / `https://` 字面量、无 `<script src=`、无 `<link rel="stylesheet"`），断网可看；
 - 10 个章节：总览与核心指标、数据治理、编码器与特征、VAL 选参、实验一、实验二基准、单图预测与批量评测、C11 引擎与证据、验收与优化、文件索引；
 - “验收与优化”章节已包含：11 项验收、叶容量扫描 6 档、TTA/跨轨融合探针、`channels_last` 探针、优化前后 bench 对照、优化轮 Critic 报告、9.4 成品系统与隔离构建状态；
-- 当前最终构建（2026-12-30 03:24 左右，已包含课程设计优化轮、受限项补测、PR #1 与双端 Release 打包）：**11,514,879 bytes**，SHA-256 `e861908b9e0cd981c06f1f69fb2c0aebaa3d54414c036f3e418b02beb2d19f24`，与 `artifacts\logs\build_report.log` 一致。
+- 当前最终构建（2026-12-30 10:45 左右，已包含课程设计优化轮、受限项补测、PR #1/#2、双端 Release 打包与 tmpfile 修复）：**11,520,139 bytes**，SHA-256 `6b61b6e7178b3d06210413860d0fbc1d08397cecd89c989873dcb71b9cf6771e`，与 `artifacts\logs\build_report.log` 一致。
 - 如需重新生成报告：
 
 ```powershell

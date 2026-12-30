@@ -1,0 +1,23 @@
+=== TIMESTAMP 2026-12-30T10:52:05+08:00 final source (rose_tmpfile + R-15/R-16 fixes) ===
+CMAKE_CONFIGURE_EXIT=0
+-- Configuring done (5.2s)
+-- Generating done (0.6s)
+-- Build files have been written to: /mnt/c/Users/13998/AppData/Local/Temp/rose_cmake_tmpfile_final/build
+CMAKE_BUILD_EXIT=0
+[ 87%] Built target rosecore
+[ 93%] Building C object CMakeFiles/rose_engine.dir/c/cli/rose_engine_main.c.o
+[100%] Linking C executable rose_engine
+[100%] Built target rose_engine
+{"command":"version","ok":true,"version":"1.0.0","protocol":"ROSE_ENGINE_JSON_V1"}
+VERSION_EXIT=0
+TEST_DS_EXIT=0
+test-ds summary {'total': 34, 'passed': 34, 'failed': 0}
+{"command":"graph-analyze","ok":true,"status":0,"out":"/tmp/rose_graph_final.json","num_edges":1,"total_misclassified":1,"total_samples":490,"conservation_ok":true,"top_edges":[{"from":4,"to":3,"weight":1}],"mutual_pairs_count":0}
+GRAPH_ANALYZE_EXIT=0
+{"command":"graph-analyze","ok":false,"status":2,"status_name":"ROSE_ERR_IO","error":"cannot create temporary file for graph"}
+rose_engine graph-analyze: cannot create temporary file for graph (ROSE_ERR_IO)
+GRAPH_ANALYZE_TMPFAIL_EXIT=2
+{"command":"trace-one","ok":true,"status":0,"out":"/mnt/c/Users/13998/AppData/Local/Temp/rose_trace_final.json","pred_label":0,"pred_en":"Black Spot","pred_zh":"黑斑病","k_used":1,"tie_break_level":1,"steps_count":192}
+TRACE_ONE_EXIT=0
+=== leftover rosetmp files ===
+none

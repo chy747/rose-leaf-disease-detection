@@ -131,7 +131,7 @@
 
    多子代理交付结果：
    - `req-auditor`：生成 [docs/COURSE_REQUIREMENTS.md](COURSE_REQUIREMENTS.md)（需求追溯矩阵）与 `scripts/course_acceptance_check.py`（42 项自动验收）；最终 `[SUMMARY] total=42 passed=42 failed=0 overall=PASS`、exit 0。
-   - `course-report`：生成 [docs/COURSE_DESIGN_REPORT.md](COURSE_DESIGN_REPORT.md)（100,967 bytes）、[docs/COURSE_DESIGN_REPORT.docx](COURSE_DESIGN_REPORT.docx)（6,946,179 bytes，38 个表格、9 张内嵌图片）、`scripts/build_course_report_docx.py`；仅勾选方案三，已删除方案一/方案二专页与模板提示。
+   - `course-report`：生成 [docs/COURSE_DESIGN_REPORT.md](COURSE_DESIGN_REPORT.md)（当前 796 行 / 102,702 bytes）、[docs/COURSE_DESIGN_REPORT.docx](COURSE_DESIGN_REPORT.docx)（当前 6,947,660 bytes，196 段、38 个表格、9 张内嵌图片）、`scripts/build_course_report_docx.py`；仅勾选方案三，已删除方案一/方案二专页与模板提示。
    - `release-engineer`：补齐 `artifacts/release/`（Windows + Linux Release 引擎、`RELEASE_MANIFEST.json`、C11 原生测试、11/11 验收、单图预测）、`scripts/build_release.py` 与 [docs/ENGINEER_TECHNICAL_NOTES.md](ENGINEER_TECHNICAL_NOTES.md)；Release 引擎 `test-ds` 34/34，Release 验收 11/11 PASS。
    - `evidence-runner`：生成 `artifacts/analysis/`（参数变更 4 组、R02422 误分深挖、特征对比、模型细节、C11 汇总、图片索引）与 [docs/COURSE_EVIDENCE_APPENDIX.md](COURSE_EVIDENCE_APPENDIX.md)。
    - 修复：`rose_detect/report.py` 的额外图片发现逻辑跳过 `artifacts/analysis/`，避免辅助分析图被误当作技术仪表盘章节导致章节数变化；静态仪表盘保持 10 章节、33 图、零外链。
@@ -139,7 +139,7 @@
      - R-01/R-02：`docs/ENGINEER_TECHNICAL_NOTES.md` 中“test_report 当前 1 项失败”改为已修复并 8/8 通过；源码合规审计改为实际 36 个 `.py` 文件；
      - R-04/R-05：课程报告类间距改为 `1.446224942287484`；图 S1/S2 题注补“记录人〔请填写〕”，图 A1 题注补“作者〔请填写〕　日期〔请填写〕”；
      - R-06：`scripts/build_course_report_docx.py` 支持 `--out` 指向仓库外路径；
-     - R-07：DOCX 元数据改写为 `python-docx` 并移除模板默认 `Microsoft Macintosh Word` 与 `<Pages>1</Pages>`；新增 LibreOffice 26.2.7.3 渲染（38 页 PDF，exit 0，`docs/screenshots/course_report_page_*.png`），并如实注明未在 Microsoft Word 中核对分页；
+     - R-07：DOCX 元数据改写为 `python-docx` 并移除模板默认 `Microsoft Macintosh Word` 与 `<Pages>1</Pages>`；新增 LibreOffice 26.2.7.3 渲染（39 页 PDF，exit 0，`docs/screenshots/course_report_page_*.png`），并如实注明未在 Microsoft Word 中核对分页；
      - R-08：`scripts/course_acceptance_check.py` 的 `find_engine` 优先使用 `artifacts/release/bin/{win,linux}/rose_engine`，并在明细中记录引擎路径与 SHA-256；
      - R-03：全部文档中的行数/字节数已按最终文件同步。
    - 受限项补测（用户要求提交 PR 前全部尝试，详见 [docs/RESTRICTED_ITEMS_VERIFICATION.md](RESTRICTED_ITEMS_VERIFICATION.md)）：
@@ -150,8 +150,28 @@
      - 真实浏览器点击“结果对比/单图识别/生成报告”成功；Edge 160 `--print-to-pdf` 打印新报告 5,782,207 bytes、`%PDF-1.4`、8 页、exit 0；
      - GitHub 仓库页面用 Edge 160 headless 截图渲染成功（`docs/screenshots/github_repo_page.png`）；
      - 未重跑 `scripts/build_dist.py` / `scripts/run_dist_pipeline.py`（既有两套仓库外 dist 11/11 验收记录保留）；Microsoft Word 页面核对因本机无 Word 未验证（已用 LibreOffice 替代）。
-   - PR：通过 `gh pr create` 向 `chy747/rose-leaf-disease-detection` 的 `main` 发起 **PR #1**：<https://github.com/chy747/rose-leaf-disease-detection/pull/1>（head `feat/course-requirements-optimization`，base `main`，state OPEN）；`main` 仍为 `45d53da38796ca40fd236ec4d0d4304cfdbf1778`，未直接修改 main。
-   - 参考仓库审查：用户提示的 `C:\Users\13998\OneDrive\Desktop\Google shijian zhou`（`https://github.com/MSZ047/datastructure.git`，commit `c50c25a`）已完整只读检查；其 C11 大根堆/哈希、18 维传统特征、ResNet18 512 维特征、报告合稿和 CI 等模块与本仓库对比后未复制/合入（本仓库实现更完整且测试准确率更高），详见 [docs/REFERENCE_REPO_REVIEW.md](REFERENCE_REPO_REVIEW.md)。
+    - PR：通过 `gh pr create` 向 `chy747/rose-leaf-disease-detection` 的 `main` 发起 **PR #1**：<https://github.com/chy747/rose-leaf-disease-detection/pull/1>（head `feat/course-requirements-optimization`，base `main`）；该 PR 已合并，merge commit 为 `df6e64360b9ad6de17a839675434947611497074`。Windows 非管理员 `tmpfile` 修复作为后续提交 `da11a8a6c9bc6811aab39755bc9ac659f1e6ae09` 推送到同一分支，并发起 **PR #2**：<https://github.com/chy747/rose-leaf-disease-detection/pull/2>（base `main`，state OPEN）。
+    - 参考仓库审查：用户提示的 `C:\Users\13998\OneDrive\Desktop\Google shijian zhou`（`https://github.com/MSZ047/datastructure.git`，commit `c50c25a`）已完整只读检查；其 C11 大根堆/哈希、18 维传统特征、ResNet18 512 维特征、报告合稿和 CI 等模块与本仓库对比后未复制/合入（本仓库实现更完整且测试准确率更高），详见 [docs/REFERENCE_REPO_REVIEW.md](REFERENCE_REPO_REVIEW.md)。
+
+10. Windows 非管理员运行单图识别报 `ROSE_ERR_OUT_OF_MEMORY` / 系统自检失败（真实问题定位与修复）：
+
+    ```text
+    [PUA-DIAGNOSIS] 问题是 Windows 成品在普通非管理员用户下 `test-ds` 返回退出码 2、`trace-one` 误报 `ROSE_ERR_OUT_OF_MEMORY`；证据是 MinGW `tmpfile()` 实际创建 `\\?\C:\tq50`，受限令牌下旧引擎复现 `TEST_DS_EXIT=2` / `TRACE_ONE_EXIT=8`，而修复后为 `TEST_DS_EXIT=0` / `TRACE_ONE_EXIT=0`；下一步动作是把 `rose_tmpfile` 修复同步到 `build`、Release、两套 dist、打包压缩包与 GitHub Release，并重跑全部验收与测试。
+    ```
+
+    ```text
+    > [⬜ Jobs] A bug that only appears for the normal user is still a bug. We reproduced it under a limited token, fixed the root cause, and will re-ship every binary with the fix.
+    ```
+
+    修复与验证：
+    - **根因**：MinGW `tmpfile()` 在当前盘根目录创建文件（探针实测 `\\?\C:\tq50`），非管理员进程无法在 `C:\` 根目录创建文件，`tmpfile()` 返回 `NULL`。`rose_run_test_ds` 将其返回 `ROSE_ERR_IO`（数值 2），`cmd_trace_one` 将 `tmp == NULL` 与内存不足合并处理而误报 `ROSE_ERR_OUT_OF_MEMORY`（数值 8）。DSH 会话为提权进程（High Mandatory Level），所以此前测试未暴露；普通用户双击运行必现。
+    - **修复**：新增 `rose_tmpfile()`（`c/src/rose_platform.c`，声明于 `c/include/rose_util.h`）：Windows 使用 `GetTempPathA` 取得 `%TEMP%`，调用 `_open(..., _O_RDWR | _O_CREAT | _O_EXCL | _O_BINARY | _O_TEMPORARY, ...)` + `_fdopen`（关闭即自动删除）；POSIX 使用 `mkstemp` + `fdopen` + `unlink`。替换 `c/src/rose_tests.c` 与 `c/cli/rose_engine_main.c` 中全部 `tmpfile()` 调用；`trace-one` 临时文件失败单独报 `ROSE_ERR_IO`（`cannot create temporary file for trace`）；`graph-analyze` 临时文件创建/读取失败同样报 `ROSE_ERR_IO` 并返回非零，不再输出 `ok:true`；`rose_run_test_ds` 先检查 `out`，S1/S2 快照临时文件失败会记入失败测试并使 `test-ds` 返回非零。
+    - **错误路径实测**：强制 `TEMP`/`TMP` 为不存在目录时，`trace-one`、`graph-analyze`、`test-ds` 均退出码 2 并输出相应 `ROSE_ERR_IO` JSON；Linux ASan 构建以 `TMPDIR=/nonexistent_rose_tmpdir` 运行 `graph-analyze` 同样退出码 2。
+    - **受限令牌复现与复测**：`runas /trustlevel:0x20000` 下旧 dist 引擎输出 `TEST_DS_EXIT=2`、`{"command":"trace-one","ok":false,"status":8,"status_name":"ROSE_ERR_OUT_OF_MEMORY","error":"out of memory"}`、`TRACE_ONE_EXIT=8`；替换为修复引擎后同一命令输出 `TEST_DS_EXIT=0`、`TRACE_ONE_EXIT=0`，`test-ds` 输出 34/34。
+    - **操控台实测（修复后的 Windows dist 引擎）**：`selfcheck` state=success、exit 0、3/3 步成功；`predict_sample 6` → `0 黑斑病`、Top-1 22、dist 0.0102248606577281；上传 `Dry_Leaf (4).jpg` → `2 干叶`、Top-1 727、dist 1.46243078982617E-07；日志 `artifacts/logs/tmpfile_fix_console_verify.log`。
+    - **重建引擎 SHA-256**：仓库 `build/rose_engine.exe` 251,258 bytes / `8eebc066491bcbb1b26ca57075e55949a05e5958c47adabf37801e3e0fdda457`；Windows Release 与 Windows dist 引擎 251,258 bytes / `4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d`；Linux Release 与 WSL dist 引擎 169,024 bytes / `64526be3263d4ed66c40f3593ebebd8856bc42c6380f59d539dfe2ebc46a7bb1`。Release 引擎 11/11 PASS（2026-12-30 10:16:56），单图预测 R00005 → `0 黑斑病`、Top-1 22、dist `0.010224860657728131`、`PASS (0 diffs)`。
+    - **打包与 GitHub Release**：Windows zip 3,299,752 bytes / `db533e49a340ce55ae6f3dfe17473a23074ee3d511f1e3716d323cbb7ce434aa`；Linux tar.gz 3,293,325 bytes / `aab966f8515a65071bf9636a11c25059aaa31dd956b7bbb533b689f984489b14`；两个资产已更新到 GitHub Release `v1.0.0-course`，解压后 `sha256sum -c SHA256SUMS.txt` 与双端引擎 `version`/`test-ds` 全部 exit 0。
+    - **完整记录**：[docs/ISSUE_WIN_TMPFILE_FIX.md](ISSUE_WIN_TMPFILE_FIX.md)；日志 `artifacts/logs/tmpfile_fix_*.log`、`artifacts/logs/release_packages_verify.log`；课程报告 §7.1、§7.4 已同步。
 
 ## 3. 交付物与真实结果（非评分）
 
@@ -177,8 +197,8 @@
 | 操控台双平台实测 | Windows dist：`predict_sample 6` → `0 黑斑病`、`PASS (0 diffs)`、Top-1 22；自检 3 步 exit 0、test-ds 34。WSL dist：`predict_sample 6` → `0 黑斑病`、`PASS (0 diffs)`、Top-1 289；自检 3 步 exit 0、test-ds 34 | [docs/DUAL_PLATFORM_USER_MANUAL.md](DUAL_PLATFORM_USER_MANUAL.md)“零、零命令上手”、[docs/DIST_DELIVERY.md](DIST_DELIVERY.md) §5 |
 | 真实浏览器 GUI 实测 | Edge 160 headless + CDP 真实点击：概览/导入数据集/结果对比/样本识别/文件上传识别/批量测试/系统自检/生成报告/打印 PDF 全部通过；截图见 `docs/screenshots/`，日志见 `artifacts/logs/gui_browser_test.log` | [docs/screenshots/console_overview.png](../docs/screenshots/console_overview.png) |
 | 空 artifacts 一键完整训练（GUI 按钮） | `full_pipeline` `success` exit 0，10/10 步 exit 0，1371.708 s；训练 best epoch 8、VAL 0.995935；TEST 489/490；报告 6,331,194 bytes（临时产物） | [artifacts/logs/full_pipeline_gui_verify.json](../artifacts/logs/full_pipeline_gui_verify.json) |
-| GitHub 仓库（main 已上传）、PR #1 与 Release | <https://github.com/chy747/rose-leaf-disease-detection>；PR：<https://github.com/chy747/rose-leaf-disease-detection/pull/1>；Release：<https://github.com/chy747/rose-leaf-disease-detection/releases/tag/v1.0.0-course> | README + 全部源码/产物/文档；Git LFS 权重已上传；PR #1 为 OPEN（base `main`，head `feat/course-requirements-optimization`）；Release `v1.0.0-course` 含 Windows zip 与 Linux tar.gz 两个资产 |
-| 双端 Release 打包 | `artifacts/release/packages/rose-release-1.0.0-win-x64.zip`（3,298,311 bytes，SHA-256 `18c85a8e…`）与 `rose-release-1.0.0-linux-x64.tar.gz`（3,291,667 bytes，SHA-256 `5950fca5…`）；解压后 `sha256sum -c SHA256SUMS.txt`、双端 `version`/`test-ds` 全部 exit 0；GitHub Release 资产摘要已核对一致 | [artifacts/release/packages/PACKAGES.json](../artifacts/release/packages/PACKAGES.json)、[artifacts/logs/release_packages_verify.log](../artifacts/logs/release_packages_verify.log) |
+| GitHub 仓库（main 已上传）、PR #1/#2 与 Release | <https://github.com/chy747/rose-leaf-disease-detection>；PR #1：<https://github.com/chy747/rose-leaf-disease-detection/pull/1>（已合并）；PR #2：<https://github.com/chy747/rose-leaf-disease-detection/pull/2>；Release：<https://github.com/chy747/rose-leaf-disease-detection/releases/tag/v1.0.0-course> | README + 全部源码/产物/文档；Git LFS 权重已上传；PR #1 已合并（merge commit `df6e64360b9ad6de17a839675434947611497074`）；tmpfile 修复提交 `da11a8a6c9bc6811aab39755bc9ac659f1e6ae09` 已推送至 `feat/course-requirements-optimization` 并发起 PR #2；Release `v1.0.0-course` 含 Windows zip 与 Linux tar.gz 两个资产，目标提交已更新为修复提交 |
+| 双端 Release 打包 | `artifacts/release/packages/rose-release-1.0.0-win-x64.zip`（3,299,752 bytes，SHA-256 `db533e49…`）与 `rose-release-1.0.0-linux-x64.tar.gz`（3,293,325 bytes，SHA-256 `aab966f8…`）；解压后 `sha256sum -c SHA256SUMS.txt`、双端 `version`/`test-ds` 全部 exit 0；GitHub Release `v1.0.0-course` 资产摘要已核对一致 | [artifacts/release/packages/PACKAGES.json](../artifacts/release/packages/PACKAGES.json)、[artifacts/logs/release_packages_verify.log](../artifacts/logs/release_packages_verify.log) |
 | 证据索引自引用修复 | `files[]` 排除自身，`self_record` 说明；15 个文件哈希复核 0 不一致 | [artifacts/evidence/evidence_index.json](../artifacts/evidence/evidence_index.json) |
 | 多方向联网调研 | 4 个研究子代理（检索/C、度量学习、运行时/打包、可视化/测试）+ 1 个对比判断子代理；Brave Search 全部 HTTP 200；报告 docs/research/01…05（47 项候选 U01–U47） | [docs/research/05_COMPARISON_AND_DECISIONS.md](research/05_COMPARISON_AND_DECISIONS.md) |
 | 可选 AVX2 距离核 | 默认纯 C11 不启用；`-DROSE_ENABLE_AVX2_KERNEL=1` 时 Windows Linear 431.756→201.425 ms、BallTree 49.968→29.253 ms；WSL 453.020→164.445 ms、47.436→23.291 ms；确定性计数不变、0 差异 | [docs/OPTIMIZATION_REPORT.md](OPTIMIZATION_REPORT.md) §2.3、[artifacts/optimization/avx2_opt_in/avx2_opt_in_probe.json](../artifacts/optimization/avx2_opt_in/avx2_opt_in_probe.json) |
@@ -186,9 +206,9 @@
 | 隔离成品系统（WSL Linux） | `/home/chy/rose-detect-dist-linux`；Python 3.13.7 + torch 2.16.0+cu132；9/9 步骤 exit 0；best epoch 7、VAL 0.995935；TEST 489/490=0.997959；验收 11/11 PASS（06:22:37） | [docs/DIST_DELIVERY.md](DIST_DELIVERY.md)、[artifacts/dist/dist_status.json](../artifacts/dist/dist_status.json) |
 | 一键复现 | `pwsh scripts/reproduce_all.ps1 -DatasetRoot "<DATASET_ROOT>" -Device cuda -TrainMode full` | [scripts/reproduce_all.ps1](../scripts/reproduce_all.ps1) |
 | 课程需求追溯矩阵 | 覆盖任务书 23 项、`要求2.doc` 9 项、报告模板 10 项、历史请求 12 项、SPEC 10 项；自动验收 42/42 PASS、exit 0 | [docs/COURSE_REQUIREMENTS.md](COURSE_REQUIREMENTS.md)、[artifacts/course_acceptance/course_acceptance_report.json](../artifacts/course_acceptance/course_acceptance_report.json) |
-| 课程设计实验报告（方案三，独立完成） | Markdown 100,967 bytes；DOCX 6,946,179 bytes（191 段、38 个表格、9 张内嵌图）；含封面、1–7 章全部模板表格、图 S1/S2、图 A1、表 A2、图 A3、表 P1、图 P2 与教师附录；LibreOffice 渲染 38 页 exit 0 | [docs/COURSE_DESIGN_REPORT.md](COURSE_DESIGN_REPORT.md)、[docs/COURSE_DESIGN_REPORT.docx](COURSE_DESIGN_REPORT.docx) |
-| Release 包与工程师技术说明 | `artifacts/release/` 含 Windows/Linux Release 引擎、`RELEASE_MANIFEST.json`（`rose_detect.release_manifest.v1`）、11 项验收 11/11 PASS、单图预测 0 黑斑病；工程师技术说明 115,678 bytes | [docs/ENGINEER_TECHNICAL_NOTES.md](ENGINEER_TECHNICAL_NOTES.md)、[artifacts/release/RELEASE_MANIFEST.json](../artifacts/release/RELEASE_MANIFEST.json) |
-| 课程证据附录与参数变更 | 参数变更 4 组（K=1/K=3、β=0.0/0.5、BallTree/Linear，全部 exit 0）；R02422 全量 K=8585 复核；C11 `test-ds` 34/34 与 `test-ae` 原始 JSON；证据附录 69,698 bytes | [docs/COURSE_EVIDENCE_APPENDIX.md](COURSE_EVIDENCE_APPENDIX.md)、[artifacts/analysis/](../artifacts/analysis/) |
-| 受限项补测（提交 PR 前） | Windows/WSL CMake 构建通过；隔离 venv `pip install -r requirements.txt`（官方 PyPI）exit 0；WSL 验收 11/11；完整 5× 训练 + 10 步全流程 success exit 0（1651.984 s）；真实浏览器点击 + PDF 打印（5,782,207 bytes，8 页）；DOCX 经 LibreOffice 渲染 38 页；GitHub 页面 Edge 截图成功 | [docs/RESTRICTED_ITEMS_VERIFICATION.md](RESTRICTED_ITEMS_VERIFICATION.md)、[artifacts/restricted_checks/](../artifacts/restricted_checks/) |
+| 课程设计实验报告（方案三，独立完成） | Markdown 102,702 bytes；DOCX 6,947,660 bytes（196 段、38 个表格、9 张内嵌图）；含封面、1–7 章全部模板表格、图 S1/S2、图 A1、表 A2、图 A3、表 P1、图 P2 与教师附录；LibreOffice 渲染 39 页 exit 0 | [docs/COURSE_DESIGN_REPORT.md](COURSE_DESIGN_REPORT.md)、[docs/COURSE_DESIGN_REPORT.docx](COURSE_DESIGN_REPORT.docx) |
+| Release 包与工程师技术说明 | `artifacts/release/` 含 Windows/Linux Release 引擎（含 `rose_tmpfile` 修复）、`RELEASE_MANIFEST.json`（`rose_detect.release_manifest.v1`）、11 项验收 11/11 PASS、单图预测 0 黑斑病；工程师技术说明 116,122 bytes | [docs/ENGINEER_TECHNICAL_NOTES.md](ENGINEER_TECHNICAL_NOTES.md)、[artifacts/release/RELEASE_MANIFEST.json](../artifacts/release/RELEASE_MANIFEST.json) |
+| 课程证据附录与参数变更 | 参数变更 4 组（K=1/K=3、β=0.0/0.5、BallTree/Linear，全部 exit 0）；R02422 全量 K=8585 复核；C11 `test-ds` 34/34 与 `test-ae` 原始 JSON；证据附录 70,364 bytes | [docs/COURSE_EVIDENCE_APPENDIX.md](COURSE_EVIDENCE_APPENDIX.md)、[artifacts/analysis/](../artifacts/analysis/) |
+| 受限项补测（提交 PR 前） | Windows/WSL CMake 构建通过；隔离 venv `pip install -r requirements.txt`（官方 PyPI）exit 0；WSL 验收 11/11；完整 5× 训练 + 10 步全流程 success exit 0（1651.984 s）；真实浏览器点击 + PDF 打印（5,782,207 bytes，8 页）；DOCX 经 LibreOffice 渲染 39 页；GitHub 页面 Edge 截图成功；非管理员受限令牌下 `test-ds`/`trace-one` 修复后 exit 0 | [docs/RESTRICTED_ITEMS_VERIFICATION.md](RESTRICTED_ITEMS_VERIFICATION.md)、[docs/ISSUE_WIN_TMPFILE_FIX.md](ISSUE_WIN_TMPFILE_FIX.md)、[artifacts/restricted_checks/](../artifacts/restricted_checks/) |
 | 课程交付独立 Critic | 初审判 REJECT（R-01～R-08）；全部修复后由 Critic 复核，最终报告见 `docs/CRITIC_REPORT_COURSE.md` | [docs/CRITIC_REPORT_COURSE.md](CRITIC_REPORT_COURSE.md) |
 | 参考仓库审查（Google shijian zhou） | 已检查 `MSZ047/datastructure`（commit `c50c25a`）：C11 大根堆/哈希 + 18 维传统特征 + ResNet18 512 维 + 报告合稿/CI；未采纳任何代码，理由与对比见文档 | [docs/REFERENCE_REPO_REVIEW.md](REFERENCE_REPO_REVIEW.md) |

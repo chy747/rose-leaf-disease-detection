@@ -1,8 +1,8 @@
 COMMAND=C:\Users\13998\AppData\Local\Microsoft\WindowsApps\Microsoft.PowerShell_8wekyb3d8bbwe\pwsh.EXE -NoProfile -File C:\Users\13998\OneDrive\Desktop\123\scripts\build.ps1 -Out artifacts/release/bin/win/rose_engine.exe
 CWD=C:\Users\13998\OneDrive\Desktop\123
 ENV_OVERRIDES=(none)
-TIMESTAMP_START=2026-12-30 00:36:49 +0800
-TIMESTAMP_END=2026-12-30 00:36:52 +0800
+TIMESTAMP_START=2026-12-30 10:16:45 +0800
+TIMESTAMP_END=2026-12-30 10:16:48 +0800
 EXIT_CODE=0
 STDOUT_BYTES=1130
 STDERR_BYTES=0

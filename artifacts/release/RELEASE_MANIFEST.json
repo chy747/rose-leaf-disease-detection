@@ -1,7 +1,7 @@
 {
   "schema": "rose_detect.release_manifest.v1",
   "generator": "scripts/build_release.py",
-  "built_at": "2026-12-30T00:37:08+08:00",
+  "built_at": "2026-12-30T10:17:05+08:00",
   "repo_root": "C:\\Users\\13998\\OneDrive\\Desktop\\123",
   "platform": "win",
   "dataset_root": "C:\\Users\\13998\\OneDrive\\Desktop\\选题3-数据集\\ros",
@@ -9,8 +9,8 @@
     "win": {
       "path": "artifacts/release/bin/win/rose_engine.exe",
       "absolute_path": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\win\\rose_engine.exe",
-      "bytes": 248940,
-      "sha256": "699fb714d169774947c0e787b379b0c4396a1201e9c06cbc65f6b5497fc7f41e",
+      "bytes": 251258,
+      "sha256": "4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d",
       "version": "1.0.0",
       "protocol": "ROSE_ENGINE_JSON_V1",
       "test_ds_summary": {
@@ -56,8 +56,8 @@
     "linux": {
       "path": "artifacts/release/bin/linux/rose_engine",
       "absolute_path": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\bin\\linux\\rose_engine",
-      "bytes": 168832,
-      "sha256": "1729cafad56d483fa753d0ad9e104c7d3296dd04aa7906b54c64441a64593ed0",
+      "bytes": 169024,
+      "sha256": "64526be3263d4ed66c40f3593ebebd8856bc42c6380f59d539dfe2ebc46a7bb1",
       "version": "1.0.0",
       "protocol": "ROSE_ENGINE_JSON_V1",
       "test_ds_summary": {
@@ -106,7 +106,7 @@
     "passed_count": 11,
     "total": 11,
     "failed_count": 0,
-    "timestamp": "2026-12-30 00:37:00",
+    "timestamp": "2026-12-30 10:16:56",
     "report_path": "artifacts/release/acceptance/acceptance_report.json",
     "executed_this_run": true
   },
@@ -142,8 +142,8 @@
       "stdout_file": null,
       "stdout_bytes": 1130,
       "stderr_bytes": 0,
-      "timestamp_start": "2026-12-30 00:36:49 +0800",
-      "timestamp_end": "2026-12-30 00:36:52 +0800"
+      "timestamp_start": "2026-12-30 10:16:45 +0800",
+      "timestamp_end": "2026-12-30 10:16:48 +0800"
     },
     {
       "step": "engine_version",
@@ -158,8 +158,8 @@
       "stdout_file": "artifacts/release/acceptance/c11_version.json",
       "stdout_bytes": 83,
       "stderr_bytes": 0,
-      "timestamp_start": "2026-12-30 00:36:52 +0800",
-      "timestamp_end": "2026-12-30 00:36:52 +0800"
+      "timestamp_start": "2026-12-30 10:16:48 +0800",
+      "timestamp_end": "2026-12-30 10:16:48 +0800"
     },
     {
       "step": "engine_test_ds",
@@ -174,8 +174,8 @@
       "stdout_file": "artifacts/release/acceptance/c11_test_ds.json",
       "stdout_bytes": 10690,
       "stderr_bytes": 0,
-      "timestamp_start": "2026-12-30 00:36:52 +0800",
-      "timestamp_end": "2026-12-30 00:36:52 +0800"
+      "timestamp_start": "2026-12-30 10:16:48 +0800",
+      "timestamp_end": "2026-12-30 10:16:48 +0800"
     },
     {
       "step": "engine_test_ae",
@@ -193,8 +193,8 @@
       "stdout_file": "artifacts/release/acceptance/c11_test_ae.json",
       "stdout_bytes": 25120,
       "stderr_bytes": 0,
-      "timestamp_start": "2026-12-30 00:36:52 +0800",
-      "timestamp_end": "2026-12-30 00:36:52 +0800"
+      "timestamp_start": "2026-12-30 10:16:48 +0800",
+      "timestamp_end": "2026-12-30 10:16:48 +0800"
     },
     {
       "step": "engine_test_ae_edist1_5",
@@ -211,8 +211,8 @@
       "stdout_file": "artifacts/release/acceptance/c11_test_ae_edist1_5.json",
       "stdout_bytes": 22603,
       "stderr_bytes": 0,
-      "timestamp_start": "2026-12-30 00:36:52 +0800",
-      "timestamp_end": "2026-12-30 00:36:52 +0800"
+      "timestamp_start": "2026-12-30 10:16:48 +0800",
+      "timestamp_end": "2026-12-30 10:16:48 +0800"
     },
     {
       "step": "acceptance_check",
@@ -234,8 +234,8 @@
       "stdout_file": null,
       "stdout_bytes": 2331,
       "stderr_bytes": 0,
-      "timestamp_start": "2026-12-30 00:36:52 +0800",
-      "timestamp_end": "2026-12-30 00:37:00 +0800"
+      "timestamp_start": "2026-12-30 10:16:48 +0800",
+      "timestamp_end": "2026-12-30 10:16:57 +0800"
     },
     {
       "step": "predict_one",
@@ -278,8 +278,8 @@
       "stdout_file": null,
       "stdout_bytes": 11683,
       "stderr_bytes": 0,
-      "timestamp_start": "2026-12-30 00:37:00 +0800",
-      "timestamp_end": "2026-12-30 00:37:08 +0800"
+      "timestamp_start": "2026-12-30 10:16:57 +0800",
+      "timestamp_end": "2026-12-30 10:17:05 +0800"
     },
     {
       "step": "linux_engine_check",

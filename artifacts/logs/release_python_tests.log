@@ -1,7 +1,5 @@
 ========================================================================
 COMMAND=C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\python.exe -B tests/test_data_governance.py
-CWD=C:\Users\13998\OneDrive\Desktop\123
-TIMESTAMP_START=2026-12-30 10:20:17 +0800
 EXIT_CODE=0
 ----- OUTPUT -----
 test_accounting_counts_and_conservation (__main__.DataGovernanceTest.test_accounting_counts_and_conservation) ... ok
@@ -18,13 +16,11 @@ test_sample_ids_display_ids_and_splits (__main__.DataGovernanceTest.test_sample_
 test_two_runs_byte_identical (__main__.DataGovernanceTest.test_two_runs_byte_identical) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 1.690s
+Ran 12 tests in 1.879s
 
 OK
 ========================================================================
 COMMAND=C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\python.exe -B tests/test_traditional.py
-CWD=C:\Users\13998\OneDrive\Desktop\123
-TIMESTAMP_START=2026-12-30 10:20:19 +0800
 EXIT_CODE=0
 ----- OUTPUT -----
 test_bank_audit_failure_raises (__main__.TraditionalFeatureTests.test_bank_audit_failure_raises) ... ok
@@ -45,27 +41,23 @@ test_pathology_ratios (__main__.TraditionalFeatureTests.test_pathology_ratios) .
 test_white_and_black_lab (__main__.TraditionalFeatureTests.test_white_and_black_lab) ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests in 0.830s
+Ran 16 tests in 1.111s
 
 OK
 ========================================================================
 COMMAND=C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\python.exe -B tests/test_encoder.py
-CWD=C:\Users\13998\OneDrive\Desktop\123
-TIMESTAMP_START=2026-12-30 10:20:20 +0800
 EXIT_CODE=0
 ----- OUTPUT -----
-[PASS] test_metric_encoder_structure_and_output (0.85s)
-[PASS] test_zero_input_no_nan (0.43s)
-[PASS] test_arcface_and_supcon_losses (0.01s)
+[PASS] test_metric_encoder_structure_and_output (0.94s)
+[PASS] test_zero_input_no_nan (0.48s)
+[PASS] test_arcface_and_supcon_losses (0.02s)
 [PASS] test_online_augmentation_constraints (0.02s)
-[PASS] test_train_encoder_neck_only_export_and_inference (7.17s)
-[PASS] test_train_encoder_full_mode_cpu (4.53s)
-[PASS] test_extract_deep_features_feature_banks (6.01s)
-TOTAL: 7 passed, 0 failed in 19.02s
+[PASS] test_train_encoder_neck_only_export_and_inference (9.18s)
+[PASS] test_train_encoder_full_mode_cpu (5.64s)
+[PASS] test_extract_deep_features_feature_banks (6.64s)
+TOTAL: 7 passed, 0 failed in 22.92s
 ========================================================================
 COMMAND=C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\python.exe -B tests/test_plots.py
-CWD=C:\Users\13998\OneDrive\Desktop\123
-TIMESTAMP_START=2026-12-30 10:20:43 +0800
 EXIT_CODE=0
 ----- OUTPUT -----
   [font] selected = Microsoft YaHei
@@ -102,24 +94,22 @@ test_14_confusion_pair_rejects_bad_shape (__main__.PlotTests.test_14_confusion_p
 test_15_exp1_empty_tracks_raises (__main__.PlotTests.test_15_exp1_empty_tracks_raises) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 7.422s
+Ran 15 tests in 8.038s
 
 OK
 ========================================================================
 COMMAND=C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\python.exe -B tests/test_cli_smoke.py
-CWD=C:\Users\13998\OneDrive\Desktop\123
-TIMESTAMP_START=2026-12-30 10:20:51 +0800
 EXIT_CODE=0
 ----- OUTPUT -----
-[CLI-SMOKE] prepare-data: exit=0 elapsed=0.22s ok=True conservation_asserted=True val_aug_count=0 test_aug_count=0 manifest_rows=140 first_test=(5, 0, Original_Rose_leaf_Disease_Dataset/Train/Black Spot/class_0_01.jpg)
-[CLI-SMOKE] train-encoder: exit=0 elapsed=6.89s ok=True ckpt_exists=True head_strip_passed=True best_epoch=1 train_rows=125 val_rows=5 test_rows_excluded=10
-[CLI-SMOKE] extract-features: exit=0 elapsed=10.07s ok=True results=['deep-frozen', 'deep-trained', 'traditional'] trad_bytes=36744 deep_trained_bytes=144264 deep_frozen_bytes=430984
-[CLI-SMOKE] validate: exit=0 elapsed=0.18s ok=True best_k=1 best_beta=0 scaler_exists=True scaler_bytes=6204
-[CLI-SMOKE] exp1-features: exit=0 elapsed=1.31s ok=True tracks=['traditional', 'deep_frozen', 'deep_trained', 'deep_trained_orig_only'] fig_acc_exists=True fig_cm_exists=True
-[CLI-SMOKE] exp2-structures: exit=0 elapsed=1.71s ok=True verify_differences=0 verify_samples=10 bench_gate_passed=True bench_gate_differences=0
-[CLI-SMOKE] predict-one: exit=0 elapsed=6.45s ok=True compare_equivalent=True compare_differences=0 leaf_size=2 neighbors=1 pred_label=0 trace_exists=True fig_exists=True pred_json_exists=True
-[CLI-SMOKE] predict-batch: exit=0 elapsed=5.49s ok=True cm_verification_passed=True online_offline_passed=True total=10 correct=10 accuracy=1 pred_csv_exists=True cm_csv_exists=True graph_json_exists=True
-[CLI-SMOKE] export-evidence: exit=0 elapsed=8.60s ok=True head_strip_static_audit_passed=True figures_present=['fig1_system_flow', 'figS1_balltree_state', 'figS2_heap_state', 'figA1_ae_flow'] source_compliance_passed=True total_elapsed=40.93s
+[CLI-SMOKE] prepare-data: exit=0 elapsed=0.30s ok=True conservation_asserted=True val_aug_count=0 test_aug_count=0 manifest_rows=140 first_test=(5, 0, Original_Rose_leaf_Disease_Dataset/Train/Black Spot/class_0_01.jpg)
+[CLI-SMOKE] train-encoder: exit=0 elapsed=7.47s ok=True ckpt_exists=True head_strip_passed=True best_epoch=1 train_rows=125 val_rows=5 test_rows_excluded=10
+[CLI-SMOKE] extract-features: exit=0 elapsed=11.08s ok=True results=['deep-frozen', 'deep-trained', 'traditional'] trad_bytes=36744 deep_trained_bytes=144264 deep_frozen_bytes=430984
+[CLI-SMOKE] validate: exit=0 elapsed=0.21s ok=True best_k=1 best_beta=0 scaler_exists=True scaler_bytes=6204
+[CLI-SMOKE] exp1-features: exit=0 elapsed=1.41s ok=True tracks=['traditional', 'deep_frozen', 'deep_trained', 'deep_trained_orig_only'] fig_acc_exists=True fig_cm_exists=True
+[CLI-SMOKE] exp2-structures: exit=0 elapsed=1.84s ok=True verify_differences=0 verify_samples=10 bench_gate_passed=True bench_gate_differences=0
+[CLI-SMOKE] predict-one: exit=0 elapsed=6.93s ok=True compare_equivalent=True compare_differences=0 leaf_size=2 neighbors=1 pred_label=0 trace_exists=True fig_exists=True pred_json_exists=True
+[CLI-SMOKE] predict-batch: exit=0 elapsed=6.10s ok=True cm_verification_passed=True online_offline_passed=True total=10 correct=10 accuracy=1 pred_csv_exists=True cm_csv_exists=True graph_json_exists=True
+[CLI-SMOKE] export-evidence: exit=0 elapsed=9.44s ok=True head_strip_static_audit_passed=True figures_present=['fig1_system_flow', 'figS1_balltree_state', 'figS2_heap_state', 'figA1_ae_flow'] source_compliance_passed=True total_elapsed=44.78s
 test_01_prepare_data (__main__.CliSmokeTest.test_01_prepare_data) ... ok
 test_02_train_encoder (__main__.CliSmokeTest.test_02_train_encoder) ... ok
 test_03_extract_features (__main__.CliSmokeTest.test_03_extract_features) ... ok
@@ -131,13 +121,11 @@ test_08_predict_batch (__main__.CliSmokeTest.test_08_predict_batch) ... ok
 test_09_export_evidence (__main__.CliSmokeTest.test_09_export_evidence) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 41.110s
+Ran 9 tests in 45.111s
 
 OK
 ========================================================================
 COMMAND=C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\python.exe -B tests/test_report.py
-CWD=C:\Users\13998\OneDrive\Desktop\123
-TIMESTAMP_START=2026-12-30 10:21:32 +0800
 EXIT_CODE=0
 ----- OUTPUT -----
 test_real_artifacts_dashboard (__main__.ReportRealArtifactsTests.test_real_artifacts_dashboard) ... ok
@@ -150,17 +138,15 @@ test_synthetic_dashboard_structure_and_missing_tolerance (__main__.ReportSynthet
 test_synthetic_optional_reports_and_dist_status (__main__.ReportSyntheticTests.test_synthetic_optional_reports_and_dist_status) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 2.241s
+Ran 8 tests in 3.457s
 
 OK
 ========================================================================
 COMMAND=C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\python.exe -B tests/test_artifacts_integrity.py
-CWD=C:\Users\13998\OneDrive\Desktop\123
-TIMESTAMP_START=2026-12-30 10:21:34 +0800
 EXIT_CODE=0
 ----- OUTPUT -----
-[test_all_artifacts_json_parse] parsed 125 JSON files under artifacts/ in 0.0425s
-[test_artifacts_integrity] tests=7 failures=0 errors=0 skipped=0 elapsed=2.5029s
+[test_all_artifacts_json_parse] parsed 125 JSON files under artifacts/ in 0.0515s
+[test_artifacts_integrity] tests=7 failures=0 errors=0 skipped=0 elapsed=0.4790s
 test_all_artifacts_json_parse (__main__.ArtifactsIntegrityTests.test_all_artifacts_json_parse) ... ok
 test_cli_version_help_and_leaf_size (__main__.ArtifactsIntegrityTests.test_cli_version_help_and_leaf_size) ... ok
 test_dashboard_matches_build_log (__main__.ArtifactsIntegrityTests.test_dashboard_matches_build_log) ... ok
@@ -170,13 +156,11 @@ test_evidence_index_hashes (__main__.ArtifactsIntegrityTests.test_evidence_index
 test_optimization_numbers_consistent (__main__.ArtifactsIntegrityTests.test_optimization_numbers_consistent) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 2.499s
+Ran 7 tests in 0.475s
 
 OK
 ========================================================================
 COMMAND=C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\python.exe -B tests/test_console.py
-CWD=C:\Users\13998\OneDrive\Desktop\123
-TIMESTAMP_START=2026-12-30 10:21:37 +0800
 EXIT_CODE=0
 ----- OUTPUT -----
 test_http_dataset_import_synthetic (__main__.ConsoleHTTPTests.test_http_dataset_import_synthetic) ... ok
@@ -193,8 +177,27 @@ test_ui_html_static_assets_and_chinese_buttons (__main__.ConsoleStaticTests.test
 test_zip_extraction_safe_and_dataset_import (__main__.ConsoleStaticTests.test_zip_extraction_safe_and_dataset_import) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 13.680s
+Ran 12 tests in 14.026s
 
 OK
 ========================================================================
-TOTAL_FILES=8 TOTAL_ELAPSED_SEC=93.43 ALL_EXIT_ZERO=True
+COMMAND=C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\python.exe -B tests/test_preflight.py
+EXIT_CODE=0
+----- OUTPUT -----
+test_cache_reuses_report (__main__.PreflightCacheTests.test_cache_reuses_report) ... ok
+test_enforce_returns_report_only_when_blocked (__main__.PreflightCacheTests.test_enforce_returns_report_only_when_blocked) ... ok
+test_cli_blocked_returns_3 (__main__.PreflightCliTests.test_cli_blocked_returns_3) ... ok
+test_cli_preflight_json (__main__.PreflightCliTests.test_cli_preflight_json) ... ok
+test_cli_preflight_text_contains_header (__main__.PreflightCliTests.test_cli_preflight_text_contains_header) ... ok
+test_build_profile_requires_build_tools (__main__.PreflightReportTests.test_build_profile_requires_build_tools) ... ok
+test_missing_engine_gives_build_command (__main__.PreflightReportTests.test_missing_engine_gives_build_command) ... ok
+test_missing_required_package_blocks (__main__.PreflightReportTests.test_missing_required_package_blocks) ... ok
+test_runtime_ok_with_built_engine (__main__.PreflightReportTests.test_runtime_ok_with_built_engine) ... ok
+test_runtime_report_structure (__main__.PreflightReportTests.test_runtime_report_structure) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.411s
+
+OK
+========================================================================
+TOTAL_FILES=9 TOTAL_ELAPSED_SEC=105 ALL_EXIT_ZERO=True

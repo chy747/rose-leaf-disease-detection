@@ -23,18 +23,18 @@
 [PASS] B02_predict_batch — total=490, correct=489, accuracy=0.9979591836734694, row_totals=[67, 63, 142, 134, 84], 唯一误判 sample_id=2423 (R02422) true 4→pred 3
 [PASS] B03_online_offline_consistency — samples_checked=20, passed=true, 最大特征差=3.725290e-08 (<1e-5), 20/20 feature_ok/pred_match/topk_match
 [PASS] B04_path_leak_rename_test — source_sample_id=6, max_abs_feature_diff=0.0, same_pred_label=True, passed=True
-[PASS] C01_console_ui_html — build_html() 长度=38717 字符；7 个关键字全部存在；http://=0, https://=0, <script src=0
+[PASS] C01_console_ui_html — build_html() 长度=41525 字符；7 个关键字全部存在；http://=0, https://=0, <script src=0
 [PASS] C02_screenshots — 6 张截图全部存在且 PNG 魔数正确: 6/6
 [PASS] C03_console_report — 报告存在，6318658 字符；五类中文名全部存在；“叶容量 = 16”存在；http://=0, https://=0, <script src=0
-[PASS] T01_dashboard_log_match — dashboard bytes=11520139, sha256=6b61b6e7178b3d06210413860d0fbc1d08397cecd89c989873dcb71b9cf6771e，与 build_report.log 完全一致
+[PASS] T01_dashboard_log_match — dashboard bytes=11526155, sha256=22bbcb920b302dc40199ebc0c3113eafdceb816028c72377afab528a20c1ab09，与 build_report.log 完全一致
 [PASS] T02_dashboard_content — sections=10, base64 图=33, http://=0, https://=0, <script src=0
 [PASS] T03_spec_integrity — lines=754, bytes=82077, sha256=b648b0acd5524032a4ca346748c8b64ec0d0c381f799a28c4fd20b5b7cb31d37
 [PASS] M01_readme_build_use — README 含“如何编译、如何使用”与 scripts\build.ps1、scripts/build.sh、rose-console.cmd
 [PASS] M02_manual_zero_command — 含“零命令上手”
 [PASS] M03_optimization_console — 含“可视化操控台”
 [PASS] M04_course_report_files — COURSE_DESIGN_REPORT.md=102702 bytes, COURSE_DESIGN_REPORT.docx=6947660 bytes
-[PASS] M05_engineer_notes — 存在，116122 bytes
-[PASS] M06_markdown_links — 检查 19 个 Markdown 文件、506 个本地链接，全部存在
+[PASS] M05_engineer_notes — 存在，116501 bytes
+[PASS] M06_markdown_links — 检查 20 个 Markdown 文件、509 个本地链接，全部存在
 [PASS] R01_release_binaries — Windows PE32+ 魔数 MZ 正确；Linux ELF 魔数 7f454c46 正确；win=251258 bytes, linux=169024 bytes
 [PASS] R02_release_manifest — schema=rose_detect.release_manifest.v1, built_at=2026-12-30T10:17:05+08:00, engines=['win', 'linux']
 [PASS] RP01_report_scheme_three — 报告含方案三专页；不含方案一/方案二勾选页或专页；仅选本方案的组保留本页不超过 1 次

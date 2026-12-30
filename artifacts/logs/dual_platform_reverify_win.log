@@ -1,0 +1,10 @@
+=== TIMESTAMP 2026-12-30T16:23:13.2909889+08:00 Windows dist console verification ===
+READY=True PID=27224
+ENGINE=C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win\engine\rose_engine.exe OK=True VER=1.0.0 DATASET=True MODEL=True
+SELFCHECK state=success exit=0
+  STEP=检查 Python 包版本 status=success exit=0
+  STEP=检查 C11 引擎版本 status=success exit=0
+  STEP=运行 C11 引擎原生测试（test-ds） status=success exit=0
+PREDICT_SAMPLE_6 ok=True label=0 zh=黑斑病 top1=22 dist=0.0102248606577281 eq=PASS (0 diffs)
+PREDICT_IMAGE_DRY_LEAF_4 ok=True label=2 zh=干叶 top1=727 dist=1.46243078982617E-07 eq=PASS (0 diffs)
+SERVER_STOPPED=True

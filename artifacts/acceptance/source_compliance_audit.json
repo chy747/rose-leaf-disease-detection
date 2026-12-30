@@ -13,6 +13,7 @@
     "C:\\Users\\13998\\OneDrive\\Desktop\\123\\rose_detect\\features_io.py",
     "C:\\Users\\13998\\OneDrive\\Desktop\\123\\rose_detect\\plots.py",
     "C:\\Users\\13998\\OneDrive\\Desktop\\123\\rose_detect\\predict.py",
+    "C:\\Users\\13998\\OneDrive\\Desktop\\123\\rose_detect\\preflight.py",
     "C:\\Users\\13998\\OneDrive\\Desktop\\123\\rose_detect\\preprocessing.py",
     "C:\\Users\\13998\\OneDrive\\Desktop\\123\\rose_detect\\report.py",
     "C:\\Users\\13998\\OneDrive\\Desktop\\123\\rose_detect\\traditional.py",
@@ -35,6 +36,7 @@
     "C:\\Users\\13998\\OneDrive\\Desktop\\123\\tests\\test_data_governance.py",
     "C:\\Users\\13998\\OneDrive\\Desktop\\123\\tests\\test_encoder.py",
     "C:\\Users\\13998\\OneDrive\\Desktop\\123\\tests\\test_plots.py",
+    "C:\\Users\\13998\\OneDrive\\Desktop\\123\\tests\\test_preflight.py",
     "C:\\Users\\13998\\OneDrive\\Desktop\\123\\tests\\test_report.py",
     "C:\\Users\\13998\\OneDrive\\Desktop\\123\\tests\\test_traditional.py"
   ],

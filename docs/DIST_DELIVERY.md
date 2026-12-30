@@ -27,12 +27,12 @@
 | --- | --- | --- |
 | dist 根目录 | `C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win` | `/home/chy/rose-detect-dist-linux` |
 | 编译后 C11 引擎 | `engine\rose_engine.exe`（MinGW gcc 8.1.0，`-std=c11 -O2 -Wall -Wextra -Wpedantic -Wvla -Werror`，默认纯 C11 标量核） | `engine/rose_engine`（GCC 15.2.0，同一组严格 flags，默认纯 C11 标量核） |
-| Python 包副本 | `app\rose_detect\` + `app\rose_detect-1.0.0.dist-info\METADATA`（18 个文件：17 个 `.py` + `METADATA`） | `app/rose_detect/` + `app/rose_detect-1.0.0.dist-info/METADATA`（18 个文件：17 个 `.py` + `METADATA`） |
+| Python 包副本 | `app\rose_detect\` + `app\rose_detect-1.0.0.dist-info\METADATA`（19 个文件：18 个 `.py` + `METADATA`，含 `preflight.py`） | `app/rose_detect/` + `app/rose_detect-1.0.0.dist-info/METADATA`（19 个文件：18 个 `.py` + `METADATA`，含 `preflight.py`） |
 | 隔离启动器 | `rose-detect.cmd` → `"%~dp0.venv\Scripts\python.exe" -I "%~dp0bootstrap.py" %*`；`rose-console.cmd` → 同上追加 `console %*`（可视化操控台） | `rose-detect.sh` → `exec "$DIR/.venv/bin/python" -I "$DIR/bootstrap.py" "$@"`；`rose-console.sh` → 同上追加 `console "$@"`（可视化操控台） |
 | 隔离引导 | `bootstrap.py`：`sys.path.insert(0, app)`；读取 `dist_manifest.json` 删除 `source_repo` 路径；强制 `os.environ["ROSE_ENGINE"]` 为 dist 引擎；设置 `TORCH_HOME` / `MPLCONFIGDIR` 到 dist `cache/`；导入 `rose_detect` 与 `rose_detect.cli` 前后两次断言所有 `rose_detect*` 模块 `__file__` 位于 dist 内 | 同左 |
 | venv 兜底隔离 | `.venv\Lib\site-packages\sitecustomize.py`（由 `scripts/build_dist.py` 生成）：即使直接运行裸 `.venv\Scripts\python.exe -I`，也会在 site 初始化时把 dist `app` 置顶并移除宿主 editable finder；实测 `rose_detect.__file__` 位于 dist、`under_repo=False` | `.venv/lib/python3.13/site-packages/sitecustomize.py` 同左；实测 `rose_detect.__file__` 位于 dist |
 | 离线预训练权重缓存 | `cache\torch\hub\checkpoints\convnext_tiny-983f1562.pth`（114,419,221 bytes，SHA-256 `983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d`） | `cache/torch/hub/checkpoints/convnext_tiny-983f1562.pth`（同一官方权重副本） |
-| 构建清单 | `dist_manifest.json`（5,584 bytes）：平台、源仓库、引擎 SHA-256、18 个包文件 SHA-256、launcher/console_launcher、自检结果（含 `console --help`） | `dist_manifest.json`（5,364 bytes）：同字段 |
+| 构建清单 | `dist_manifest.json`（5,789 bytes）：平台、源仓库、引擎 SHA-256、19 个包文件 SHA-256、launcher/console_launcher、自检结果（含 `console --help`） | `dist_manifest.json`（5,569 bytes）：同字段 |
 | 运行时依赖 | dist 内 `.venv`（`--system-site-packages`，11.4 MB）继承本机全局 torch 2.11.0+cu128 / torchvision 0.26.0+cu128 / numpy 2.3.5 / matplotlib 3.11.2 等 | dist 内独立 `.venv`（约 6.0 GB）：torch 2.16.0+cu132、torchvision 0.29.2+cu132、matplotlib 3.11.2、numpy 2.6.0、Pillow 13.0.0、scipy 1.18.1、pandas 3.1.2、scikit-image 0.26.0 |
 
 隔离自检（两套 dist 均通过）：`engine version` 返回 `{"command":"version","ok":true,"version":"1.0.0","protocol":"ROSE_ENGINE_JSON_V1"}`，`engine test-ds` 返回 `{"total":34,"passed":34,"failed":0}`，`<launcher> --version` 返回 `rose-detect 1.0.0`。

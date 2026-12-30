@@ -106,6 +106,7 @@ pre.code{background:#f6f8f7;border:1px solid var(--line);border-radius:9px;paddi
     </div>
   </div>
   <div class="pills">
+    <span class="pill" id="pillEnv">环境：检查中…</span>
     <span class="pill" id="pillEngine">引擎：检查中…</span>
     <span class="pill" id="pillDataset">数据集：检查中…</span>
     <span class="pill" id="pillModel">模型：检查中…</span>
@@ -293,6 +294,14 @@ pre.code{background:#f6f8f7;border:1px solid var(--line);border-radius:9px;paddi
       <h3>最近一次任务日志</h3>
       <pre class="log" id="systemLog">（暂无）</pre>
     </div>
+    <div class="card">
+      <h2>7.1 运行环境预检（启动前门禁）</h2>
+      <p class="lead">系统在启动与执行业务命令前会自动检查 Python 依赖、C11 引擎与构建工具（gcc / cmake / make）。<b>缺失必需项时系统会阻止启动</b>；下面的安装命令可直接复制执行。</p>
+      <div class="row">
+        <button class="btn" onclick="runPreflight(true)">🧪 重新运行环境预检</button>
+      </div>
+      <div id="preflightArea"><p class="lead">正在读取预检结果…</p></div>
+    </div>
   </section>
 </main>
 
@@ -369,6 +378,13 @@ async function refreshStatus(){
     const st = await apiGet("/api/status");
     currentStatus = st;
     const eng = st.engine || {};
+    const pre = st.preflight || {};
+    const envPill = $("pillEnv");
+    if (pre.ok === true){ envPill.textContent = "环境：预检通过"; envPill.className = "pill ok"; }
+    else if (pre.ok === false){
+      const miss = (pre.missing_required || []).length;
+      envPill.textContent = "环境：缺 " + miss + " 项必需依赖"; envPill.className = "pill err";
+    } else { envPill.textContent = "环境：未检查"; envPill.className = "pill warn"; }
     const engPill = $("pillEngine");
     engPill.textContent = "引擎：" + (eng.ok ? "正常 v" + eng.version : "未就绪");
     engPill.className = "pill " + (eng.ok ? "ok" : "err");
@@ -709,7 +725,49 @@ function openTechnicalDoc(){
   window.open("/api/technical_doc", "_blank");
 }
 
-async function refreshAll(){ await refreshStatus(); await loadResults(); }
+function copyCmd(id){
+  const el = $(id);
+  if (!el) return;
+  const t = el.textContent || "";
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){ alert("已复制命令，可直接粘贴执行：\n" + t); }, function(){ alert("复制失败，请手动选择文本复制：\n" + t); });
+  } else { alert("请手动选择文本复制：\n" + t); }
+}
+function renderPreflight(p){
+  if (!p){ $("preflightArea").innerHTML = "<p class='lead'>暂无预检结果。</p>"; return; }
+  let h = "<p>档位 <b>" + esc(p.profile) + "</b>　平台 <b>" + esc(p.platform) + "</b>　生成时间 " + esc(p.generated_at) + "</p>";
+  if (p.ok){ h += "<p class='ok'>✅ 必需项全部就绪，可以正常使用系统。</p>"; }
+  else {
+    const miss = p.missing_required || [];
+    h += "<p class='bad'>❌ 缺失必需项：" + esc(miss.join("、")) + "。系统已阻止启动/继续使用，请先按下面的命令补齐。</p>";
+  }
+  h += "<table><tr><th>检查项</th><th>级别</th><th>状态</th><th>说明</th></tr>";
+  (p.checks || []).forEach(function(c){
+    const cls = c.status === "ok" ? "ok" : (c.status === "warn" ? "warn" : "bad");
+    h += "<tr><td>" + esc(c.name) + "</td><td>" + (c.required ? "必需" : "建议") + "</td><td class='" + cls + "'>" + esc(c.status) + "</td><td>" + esc(c.detail) + "</td></tr>";
+  });
+  h += "</table>";
+  const cmds = [];
+  (p.checks || []).forEach(function(c){ (c.commands || []).forEach(function(x){ if (cmds.indexOf(x) < 0) cmds.push(x); }); });
+  if (cmds.length){
+    h += "<h3>缺失项的安装命令（点击“复制”后粘贴执行）</h3>";
+    cmds.forEach(function(x, i){
+      h += "<pre class='code' id='pfcmd" + i + "'>" + esc(x) + "</pre><button class='btn secondary' onclick=\"copyCmd('pfcmd" + i + "')\">📋 复制命令</button>";
+    });
+  } else {
+    h += "<p class='muted'>所有检查项均已通过，无需安装。</p>";
+  }
+  $("preflightArea").innerHTML = h;
+}
+async function runPreflight(refresh){
+  try{
+    const d = await apiGet("/api/preflight" + (refresh ? "?refresh=1" : ""));
+    renderPreflight(d.preflight);
+  } catch(e){
+    $("preflightArea").innerHTML = "<p class='bad'>读取预检结果失败：" + esc(e.message) + "</p>";
+  }
+}
+async function refreshAll(){ await refreshStatus(); await loadResults(); await runPreflight(false); }
 
 window.addEventListener("DOMContentLoaded", function(){
   refreshAll();

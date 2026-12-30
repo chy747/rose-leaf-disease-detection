@@ -905,3 +905,94 @@ R-19 建议（可选）：`cmd_test_ds` 在 `rose_run_test_ds` 返回非 0 时�
 4. GitHub Release 状态为 2026-12-30 10:29–10:44 复核时的实时 API 快照。
 
 > ▎ [🔴 华为味] 复盘：R-12～R-17 六项已用命令和原始输出逐项闭环；但 `docs/RESTRICTED_ITEMS_VERIFICATION.md:117` 的旧 PDF 大小/哈希仍是当前文档里的硬伤。证据链不齐不交账，修正后复审放行。
+
+## 第六轮复核：R-18 关闭确认（2026-12-30）
+
+> ▎ [🔴 华为味] 以客户为中心，力出一孔：R-18 是本轮唯一阻断项，逐字节重新实测，命令和原始输出如下。
+
+- 复核角色：只读独立复核人（Critic）
+- 复核时间：2026-12-30 10:47–10:52（Asia/Shanghai）
+- 被审仓库：`C:\Users\13998\OneDrive\Desktop\123`（WSL：`/mnt/c/Users/13998/OneDrive/Desktop/123`）
+- 被审版本：HEAD `5a82d9700f567df53a6af274b0eb27c62cdb266e`（PR #2 head；`git log -1` 提交信息 `docs: fix LibreOffice PDF digest and record R-19 observation; add fifth critic round`）
+- 写入边界：本轮只向本文件追加本节；未修改任何源码、二进制、Release、dist、测试、脚本或其它文档；临时输出均写入 `%TEMP%`
+
+### 6.1 R-18 独立复核（RESTRICTED_ITEMS_VERIFICATION.md 与 PDF）
+
+命令与原始输出：
+
+```text
+$ wc -l -c docs/RESTRICTED_ITEMS_VERIFICATION.md
+    131 13508 docs/RESTRICTED_ITEMS_VERIFICATION.md
+$ sha256sum docs/RESTRICTED_ITEMS_VERIFICATION.md
+23077483f2b595fdb9df0acada9c034220be6cb180fb948adaa7bf8161da94f3  docs/RESTRICTED_ITEMS_VERIFICATION.md
+$ sed -n '116,118p' docs/RESTRICTED_ITEMS_VERIFICATION.md
+- `soffice -env:UserInstallation=file:///mnt/c/Users/13998/AppData/Local/Temp/rose_lo_profile --headless --convert-to pdf --outdir <OUT> docs/COURSE_DESIGN_REPORT.docx` → **SOFFICE_EXIT=0**；`pdfinfo` 显示 **Pages: 39**，Title 为《数据结构》课程设计报告：基于机器视觉的玫瑰花叶病虫害检测系统，Author 为 `〔请填写〕`，Producer 为 `LibreOffice 26.2.7.3 (X86_64)`。
+- 用 `pdftoppm` 抽查封面、结构表页、图 A1/表 A2 页：`docs/screenshots/course_report_page_01.png`、`course_report_page_10.png`、`course_report_page_17.png`；完整 PDF 副本 `artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf`（2,911,329 bytes，SHA-256 `d2cd0f97b9aba381672774419b234c692f9baead95e385c4378bb90d9dc58c67`）。
+- 如实说明：本机没有 Microsoft Word，未在 Word 中核对分页；DOCX 的 `docProps/app.xml` 已去除模板默认的 `Microsoft Macintosh Word` / `<Pages>1</Pages>`，元数据为 `python-docx`。
+$ stat -c '%s %y %n' artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf
+2911329 2026-12-30 09:43:18.760841800 +0800 artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf
+$ sha256sum artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf
+d2cd0f97b9aba381672774419b234c692f9baead95e385c4378bb90d9dc58c67  artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf
+$ pdfinfo artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf | grep -E 'Pages|File size|CreationDate|Producer'
+Producer:        LibreOffice 26.2.7.3 (X86_64)
+CreationDate:    Wed Dec 30 09:43:08 2026 HKT
+Pages:           39
+File size:       2911329 bytes
+```
+
+文档值与实测值对比：
+
+| 对象 | 文档声明 | 本机实测 | 结论 |
+| --- | --- | --- | --- |
+| `docs/RESTRICTED_ITEMS_VERIFICATION.md` | HEAD 描述为 131 行 / 13,508 bytes（`docs/COURSE_REQUIREMENTS.md:131` 快照同步） | 131 行 / 13,508 bytes / SHA-256 `23077483f2b595fdb9df0acada9c034220be6cb180fb948adaa7bf8161da94f3` | 一致 |
+| `artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf` | `2,911,329 bytes` / `d2cd0f97b9aba381672774419b234c692f9baead95e385c4378bb90d9dc58c67`（`RESTRICTED_ITEMS_VERIFICATION.md:117`） | `2,911,329 bytes` / `d2cd0f97b9aba381672774419b234c692f9baead95e385c4378bb90d9dc58c67`；`Pages: 39` | 一致，R-18 关闭 |
+| 旧 PDF 值残留检查 | 不应在当前文档出现 | `grep -rn "2,895,900\|7d33a146" README.md docs/*.md artifacts/release/README.md`（排除 Critic 报告）→ `NO_OLD_PDF_VALUES_IN_CURRENT_DOCS` | 已清除 |
+
+同时确认：
+- `docs/COURSE_REQUIREMENTS.md:131` 当前快照（`2026-12-30 10:50 Asia/Shanghai`）已记录 `docs/RESTRICTED_ITEMS_VERIFICATION.md` `131 行 / 13,508 bytes`，与磁盘一致；该文件实测 135 行 / 65,125 bytes / SHA-256 `86303eb4806be6aae64ac0c13f8352be912e2608aca554a7464909e9f20a5d83`。
+- `docs/RESTRICTED_ITEMS_VERIFICATION.md` §11 已记录 R-19 非阻断观察：“已知非阻断观察（R-19）：当临时目录完全不可用时，`rose_engine test-ds` 在 `rose_run_test_ds` 顶部返回 `ROSE_ERR_IO`（退出码 2），该早退路径不打印错误文本（stdout/stderr 均为空）；`trace-one` 与 `graph-analyze` 会输出明确的 `ROSE_ERR_IO` JSON。正常临时目录（包括 Windows 普通用户 `%TEMP%`）不受影响。”
+- 用 Python 对 `README.md`、`docs/*.md`（排除 `CRITIC_REPORT*`）、`artifacts/release/README.md` 重新扫描所有 `` `<path>`（...bytes...）`` 声明并与磁盘比较，排除非大小语义的误匹配后无任何不一致。
+
+**R-18 结论：CLOSED。**
+
+### 6.2 回归测试重跑
+
+| # | 命令 | exit | 原始关键输出 | 结论 |
+| ---: | --- | ---: | --- | --- |
+| 1 | `python -B tests\test_report.py` | 0 | 8 项全部 `... ok`；`Ran 8 tests in 2.334s`；`OK` | 通过（8/8） |
+| 2 | `python -B tests\test_artifacts_integrity.py` | 0 | `[test_all_artifacts_json_parse] parsed 125 JSON files under artifacts/ in 0.0432s`；`[test_artifacts_integrity] tests=7 failures=0 errors=0 skipped=0 elapsed=0.4076s`；`Ran 7 tests in 0.403s`；`OK` | 通过（7/7） |
+| 3 | `python -B scripts\course_acceptance_check.py --repo-root . --artifacts artifacts --out %TEMP%\critic6_final\critic_course6_final.json` | 0 | `[SUMMARY] total=42 passed=42 failed=0 overall=PASS`；`[OUTPUT] C:\Users\13998\AppData\Local\Temp\critic6_final\critic_course6_final.json`（20,187 bytes） | 通过（42/42） |
+
+课程验收原始输出尾部：
+
+```text
+[PASS] M06_markdown_links — 检查 19 个 Markdown 文件、506 个本地链接，全部存在
+[PASS] R01_release_binaries — Windows PE32+ 魔数 MZ 正确；Linux ELF 魔数 7f454c46 正确；win=251258 bytes, linux=169024 bytes
+[PASS] R02_release_manifest — schema=rose_detect.release_manifest.v1, built_at=2026-12-30T10:17:05+08:00, engines=['win', 'linux']
+[PASS] RP01_report_scheme_three — 报告含方案三专页；不含方案一/方案二勾选页或专页；仅选本方案的组保留本页不超过 1 次
+[PASS] RP02_report_sections — 模板要求的 15 个章节标题全部存在
+[PASS] RP03_report_no_template_prompts — 未残留模板提示（“〔概括五分类任务”、“建议完成实验后填写”均不存在）
+[SUMMARY] total=42 passed=42 failed=0 overall=PASS
+[OUTPUT] C:\Users\13998\AppData\Local\Temp\critic6_final\critic_course6_final.json
+```
+
+测试后检查仓库文件：`find . -path ./.git -prune -o -type f -newermt "2026-12-30 10:48:00" -print | sort` 在写入本节前为空，说明本轮测试未写入仓库文件（本轮唯一写入仍为 `docs/CRITIC_REPORT_COURSE.md`）。
+
+### 6.3 逐项状态与最终裁决
+
+| 编号 | 状态 | 证据 |
+| --- | --- | --- |
+| R-12 | CLOSED（第 5 轮） | GitHub Release `v1.0.0-course` 实时 API 与本地包/`github_release_view.json` 一致 |
+| R-13 | CLOSED（第 5 轮） | Release README / ENGINEER_TECHNICAL_NOTES 时间戳 `10:17:05` / `10:16:56` 与 manifest 一致 |
+| R-14 | CLOSED（第 5 轮） | 说明书 `47,347`、DELIVERY_RECORD `34,392`、dist manifest `5,584 / 5,364` 与实测一致 |
+| R-15 | CLOSED（第 5 轮） | 强制 `TEMP/TMP` / `TMPDIR` 无效时 `graph-analyze` exit 2、`ROSE_ERR_IO` JSON；正常 exit 0 |
+| R-16 | CLOSED（第 5 轮） | `--wrap=rose_tmpfile` 注入：exit 1、`ok:false`、`total=36 passed=34 failed=2`、失败项 `s1_snapshot_tmpfile` / `s2_snapshot_tmpfile` |
+| R-17 | CLOSED（第 5 轮） | `tmpfile_fix_rebuild_repo.log` 含 `COMMAND=...scripts\build.ps1`、`BUILD_EXIT=0`、`BUILD_SHA256=8eebc066…`、`BUILD_BYTES=251258` |
+| R-18 | **CLOSED（本轮）** | 文档 `2,911,329 bytes / d2cd0f97…` 与实测 PDF `2,911,329 bytes / d2cd0f97…`、`Pages: 39` 一致；旧值 `2,895,900` / `7d33a146` 在当前文档中 0 命中 |
+| R-19 | 已记录观察项（非阻断） | `RESTRICTED_ITEMS_VERIFICATION.md` §11 已如实记录；`test-ds` 强制失败 exit 2 且无 stdout/stderr，非虚假成功 |
+
+**最终裁决：APPROVE**
+
+- R-12～R-18 全部关闭，R-19 已按观察项如实记录。
+- 第 6 轮独立重跑：`test_report.py` 8/8 exit 0，`test_artifacts_integrity.py` 7/7 exit 0，`course_acceptance_check.py` 42/42 exit 0（输出到 `%TEMP%` 临时文件）。
+- 本文件第 1～5 轮中的旧引擎/旧包/旧 dashboard 哈希与旧字节数均为历史值，当前值以第 5 轮 §5.2/§5.4 与本轮 §6.1 的实测值为准。

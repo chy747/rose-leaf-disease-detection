@@ -60,7 +60,7 @@ sudo apt-get update && sudo apt-get install -y cmake build-essential gcc g++ mak
 
 ## 4. 实测证据（2026-12-30，Asia/Shanghai）
 
-### 4.1 仓库 CLI（Windows）
+### 4.1 仓库 CLI（Windows，安装 CMake 前的缺失场景复现）
 
 ```text
 > python -B -m rose_detect preflight
@@ -81,7 +81,7 @@ BUILD_PROFILE_EXIT=3
 
 日志：`artifacts/logs/preflight_verify_win.log`。
 
-### 4.2 Windows 成品系统（操控台门禁）
+### 4.2 Windows 成品系统（操控台门禁，安装 CMake 前）
 
 ```text
 [rose-console] 运行环境预检通过：6 项必需项就绪；建议补齐 1 项（见页面“7. 系统自检 → 运行环境预检”）
@@ -111,6 +111,47 @@ Ran 10 tests ... OK
 ```
 
 覆盖：报告结构、必需项缺失阻塞、`build` 档把 gcc/cmake/make 升为必需、引擎缺失给出构建命令、缓存复用、`enforce_preflight` 仅在阻塞时返回报告、CLI `preflight --json` / 文本输出、阻塞时退出码 3。
+
+### 4.5 Windows 本地环境补齐：安装 CMake 后实测（2026-12-30 18:18）
+
+先确认本机缺失：`Get-Command cmake` 无结果（`cmake` 不在 PATH）。按“缺失即补齐”执行（用户级安装，无需管理员）：
+
+```powershell
+winget install -e --id Kitware.CMake --scope user --accept-source-agreements --accept-package-agreements --disable-interactivity
+# exit 0；安装 CMake 4.5.2
+# cmake -> C:\Users\13998\AppData\Local\Microsoft\WinGet\Links\cmake.exe
+```
+
+安装后从当前源码用 CMake 完整配置、构建并运行（临时目录 `%TEMP%\rose_cmake_win_verify`，不污染仓库）：
+
+```text
+COMMAND=cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+-- Configuring done (1.2s)
+-- Generating done (0.1s)
+CMAKE_CONFIGURE_EXIT=0
+[100%] Built target rose_engine
+CMAKE_BUILD_EXIT=0
+VERSION_EXIT=0
+{"command":"version","ok":true,"version":"1.0.0","protocol":"ROSE_ENGINE_JSON_V1"}
+TEST_DS_EXIT=0
+TEST_DS_SUMMARY={"total":34,"passed":34,"failed":0}
+CMAKE_ENGINE_BYTES=251258
+```
+
+随后用带完整依赖的项目 Python 运行预检与成品自带 `.venv` 运行预检，均全部通过：
+
+```text
+python -B -m rose_detect preflight                    → FINAL_PREFLIGHT_RUNTIME_EXIT=0
+python -B -m rose_detect preflight --profile build    → FINAL_PREFLIGHT_BUILD_EXIT=0
+<dist>\.venv\Scripts\python.exe -I <dist>\bootstrap.py preflight
+                                                       → DIST_PREFLIGHT_RUNTIME_EXIT=0
+<dist>\.venv\Scripts\python.exe -I <dist>\bootstrap.py preflight --profile build
+                                                       → DIST_PREFLIGHT_BUILD_EXIT=0
+```
+
+另外用系统 Python 3.15.0（没有安装 numpy/pillow/torch/torchvision）执行 `python -B -m rose_detect preflight` 时，预检正确输出 `缺失的必需项（4）：pkg:numpy, pkg:PIL, pkg:torch, pkg:torchvision`、退出码 3，并给出官方 PyPI/CUDA 12.8 安装命令——即“缺失必需项时阻止继续使用并给出可复制安装命令”在真实缺失环境下已触发。
+
+日志：`artifacts/logs/preflight_windows_cmake_verify.log`、`artifacts/logs/preflight_verify_win.log`。
 
 ## 5. 与文档/验收的关系
 

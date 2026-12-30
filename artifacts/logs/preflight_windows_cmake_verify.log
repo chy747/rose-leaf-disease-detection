@@ -1,0 +1,289 @@
+=== TIMESTAMP 2026-12-30T18:18:34.5149309+08:00 Windows CMake build after winget install Kitware.CMake ===
+COMMAND=cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+-- The C compiler identification is GNU 8.1.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/mingw64/bin/gcc.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (1.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: C:/Users/13998/AppData/Local/Temp/rose_cmake_win_verify/build
+CMAKE_CONFIGURE_EXIT=0
+[  6%] Building C object CMakeFiles/rosecore.dir/c/src/rose_label_map.c.obj
+[ 12%] Building C object CMakeFiles/rosecore.dir/c/src/rose_confusion.c.obj
+[ 18%] Building C object CMakeFiles/rosecore.dir/c/src/rose_platform.c.obj
+[ 25%] Building C object CMakeFiles/rosecore.dir/c/src/rose_seqlist.c.obj
+[ 31%] Building C object CMakeFiles/rosecore.dir/c/src/rose_hash.c.obj
+[ 37%] Building C object CMakeFiles/rosecore.dir/c/src/rose_scaler.c.obj
+[ 43%] Building C object CMakeFiles/rosecore.dir/c/src/rose_heap.c.obj
+[ 50%] Building C object CMakeFiles/rosecore.dir/c/src/rose_balltree.c.obj
+[ 56%] Building C object CMakeFiles/rosecore.dir/c/src/rose_graph.c.obj
+[ 62%] Building C object CMakeFiles/rosecore.dir/c/src/rose_bank.c.obj
+[ 68%] Building C object CMakeFiles/rosecore.dir/c/src/rose_engine.c.obj
+[ 75%] Building C object CMakeFiles/rosecore.dir/c/src/rose_tests.c.obj
+[ 81%] Building C object CMakeFiles/rosecore.dir/c/src/rose_ae.c.obj
+[ 87%] Linking C static library librosecore.a
+[ 87%] Built target rosecore
+[ 93%] Building C object CMakeFiles/rose_engine.dir/c/cli/rose_engine_main.c.obj
+[100%] Linking C executable rose_engine.exe
+[100%] Built target rose_engine
+CMAKE_BUILD_EXIT=0
+VERSION_EXIT=0
+{"command":"version","ok":true,"version":"1.0.0","protocol":"ROSE_ENGINE_JSON_V1"}
+TEST_DS_EXIT=0
+TEST_DS_SUMMARY={"total":34,"passed":34,"failed":0}
+TEST_DS_PASSED=34 TEST_DS_TOTAL=34 TEST_DS_FAILED=0
+CMAKE_ENGINE_SHA256=e5e4000f68cfefbe4fddef36dc721e61819cdb6476719c96df9107231d71614a
+CMAKE_ENGINE_BYTES=251258
+=== repo preflight runtime after cmake install ===
+========================================================================
+玫瑰花叶病虫害检测系统 · 运行环境预检
+时间 2026-12-30 18:18:41　平台 windows　档位 runtime
+Python 3.15.0　C:\Users\13998\AppData\Local\Python\pythoncore-3.15-64\python.exe
+========================================================================
+[OK]       Python 解释器版本（必需）
+           当前 Python 3.15.0（要求 >= 3.10）
+[MISSING]  Python 包 numpy（必需）
+           数值计算与特征库读写；导入名 numpy：缺失
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+           安装命令: python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128
+[MISSING]  Python 包 pillow（必需）
+           图像解码与 JPEG 数据 URL；导入名 PIL：缺失
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+           安装命令: python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128
+[MISSING]  Python 包 torch（必需）
+           ConvNeXt-Tiny 深度特征编码器；导入名 torch：缺失
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+           安装命令: python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128
+[MISSING]  Python 包 torchvision（必需）
+           预训练权重加载与图像变换；导入名 torchvision：缺失
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+           安装命令: python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128
+[WARN]     Python 包 matplotlib（建议）
+           300 DPI 可视化与结果图表；导入名 matplotlib：缺失（图表/统计功能会降级）
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+[WARN]     Python 包 scipy（建议）
+           统计检验与距离核辅助；导入名 scipy：缺失（图表/统计功能会降级）
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+[WARN]     Python 包 pandas（建议）
+           实验结果表格导出；导入名 pandas：缺失（图表/统计功能会降级）
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+[WARN]     Python 包 scikit-image（建议）
+           传统病理特征（颜色/纹理）；导入名 skimage：缺失（图表/统计功能会降级）
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+[OK]       C11 引擎 rose_engine（必需）
+           已就绪：C:\Users\13998\OneDrive\Desktop\123\build\rose_engine.exe（version 1.0.0）
+[OK]       C11 编译器（gcc / clang / cl）（建议）
+           从源码编译 C11 引擎；已找到 gcc -> C:\mingw64\bin\gcc.EXE
+[OK]       CMake（>= 3.16）（建议）
+           用 CMakeLists.txt 生成构建文件；已找到 cmake -> C:\Users\13998\AppData\Local\Microsoft\WinGet\Links\cmake.EXE
+[OK]       构建驱动（make / mingw32-make / ninja）（建议）
+           CMake 或 Makefile 的构建驱动；已找到 mingw32-make -> C:\mingw64\bin\mingw32-make.EXE
+[OK]       数据集目录（建议）
+           已检测到数据集目录：C:\Users\13998\OneDrive\Desktop\选题3-数据集（也可在操控台“1. 导入数据集”中指定）
+------------------------------------------------------------------------
+缺失的必需项（4）：pkg:numpy, pkg:PIL, pkg:torch, pkg:torchvision
+请先补齐以上必需项，再重新启动系统；安装命令可直接复制上面的行执行。
+建议补齐项（4）：pkg:matplotlib, pkg:scipy, pkg:pandas, pkg:skimage（不影响基本运行；从源码编译或部分图表功能需补齐）
+------------------------------------------------------------------------
+一次性安装命令（按顺序执行）：
+  python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+  python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128
+========================================================================
+PREFLIGHT_RUNTIME_EXIT=3
+PREFLIGHT_BUILD_EXIT=3
+一次性安装命令（按顺序执行）：
+  python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+  python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128
+========================================================================
+=== TIMESTAMP 2026-12-30T18:19:07.4976944+08:00 preflight with session Python and installed cmake ===
+cmake=C:\Users\13998\AppData\Local\Microsoft\WinGet\Links\cmake.exe
+cmake version 4.5.2
+========================================================================
+玫瑰花叶病虫害检测系统 · 运行环境预检
+时间 2026-12-30 18:19:07　平台 windows　档位 runtime
+Python 3.15.0　C:\Users\13998\AppData\Local\Python\pythoncore-3.15-64\python.exe
+========================================================================
+[OK]       Python 解释器版本（必需）
+           当前 Python 3.15.0（要求 >= 3.10）
+[MISSING]  Python 包 numpy（必需）
+           数值计算与特征库读写；导入名 numpy：缺失
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+           安装命令: python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128
+[MISSING]  Python 包 pillow（必需）
+           图像解码与 JPEG 数据 URL；导入名 PIL：缺失
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+           安装命令: python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128
+[MISSING]  Python 包 torch（必需）
+           ConvNeXt-Tiny 深度特征编码器；导入名 torch：缺失
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+           安装命令: python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128
+[MISSING]  Python 包 torchvision（必需）
+           预训练权重加载与图像变换；导入名 torchvision：缺失
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+           安装命令: python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128
+[WARN]     Python 包 matplotlib（建议）
+           300 DPI 可视化与结果图表；导入名 matplotlib：缺失（图表/统计功能会降级）
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+[WARN]     Python 包 scipy（建议）
+           统计检验与距离核辅助；导入名 scipy：缺失（图表/统计功能会降级）
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+[WARN]     Python 包 pandas（建议）
+           实验结果表格导出；导入名 pandas：缺失（图表/统计功能会降级）
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+[WARN]     Python 包 scikit-image（建议）
+           传统病理特征（颜色/纹理）；导入名 skimage：缺失（图表/统计功能会降级）
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+[OK]       C11 引擎 rose_engine（必需）
+           已就绪：C:\Users\13998\OneDrive\Desktop\123\build\rose_engine.exe（version 1.0.0）
+[OK]       C11 编译器（gcc / clang / cl）（建议）
+           从源码编译 C11 引擎；已找到 gcc -> C:\mingw64\bin\gcc.EXE
+[OK]       CMake（>= 3.16）（建议）
+           用 CMakeLists.txt 生成构建文件；已找到 cmake -> C:\Users\13998\AppData\Local\Microsoft\WinGet\Links\cmake.EXE
+[OK]       构建驱动（make / mingw32-make / ninja）（建议）
+           CMake 或 Makefile 的构建驱动；已找到 mingw32-make -> C:\mingw64\bin\mingw32-make.EXE
+[OK]       数据集目录（建议）
+           已检测到数据集目录：C:\Users\13998\OneDrive\Desktop\选题3-数据集（也可在操控台“1. 导入数据集”中指定）
+------------------------------------------------------------------------
+缺失的必需项（4）：pkg:numpy, pkg:PIL, pkg:torch, pkg:torchvision
+请先补齐以上必需项，再重新启动系统；安装命令可直接复制上面的行执行。
+建议补齐项（4）：pkg:matplotlib, pkg:scipy, pkg:pandas, pkg:skimage（不影响基本运行；从源码编译或部分图表功能需补齐）
+------------------------------------------------------------------------
+一次性安装命令（按顺序执行）：
+  python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+  python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128
+========================================================================
+FINAL_PREFLIGHT_RUNTIME_EXIT=3
+========================================================================
+玫瑰花叶病虫害检测系统 · 运行环境预检
+时间 2026-12-30 18:19:08　平台 windows　档位 build
+Python 3.15.0　C:\Users\13998\AppData\Local\Python\pythoncore-3.15-64\python.exe
+========================================================================
+[OK]       Python 解释器版本（必需）
+           当前 Python 3.15.0（要求 >= 3.10）
+[MISSING]  Python 包 numpy（必需）
+           数值计算与特征库读写；导入名 numpy：缺失
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+           安装命令: python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128
+[MISSING]  Python 包 pillow（必需）
+           图像解码与 JPEG 数据 URL；导入名 PIL：缺失
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+           安装命令: python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128
+[MISSING]  Python 包 torch（必需）
+           ConvNeXt-Tiny 深度特征编码器；导入名 torch：缺失
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+           安装命令: python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128
+[MISSING]  Python 包 torchvision（必需）
+           预训练权重加载与图像变换；导入名 torchvision：缺失
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+           安装命令: python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128
+[WARN]     Python 包 matplotlib（建议）
+           300 DPI 可视化与结果图表；导入名 matplotlib：缺失（图表/统计功能会降级）
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+[WARN]     Python 包 scipy（建议）
+           统计检验与距离核辅助；导入名 scipy：缺失（图表/统计功能会降级）
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+[WARN]     Python 包 pandas（建议）
+           实验结果表格导出；导入名 pandas：缺失（图表/统计功能会降级）
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+[WARN]     Python 包 scikit-image（建议）
+           传统病理特征（颜色/纹理）；导入名 skimage：缺失（图表/统计功能会降级）
+           安装命令: python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+[OK]       C11 引擎 rose_engine（必需）
+           已就绪：C:\Users\13998\OneDrive\Desktop\123\build\rose_engine.exe（version 1.0.0）
+[OK]       C11 编译器（gcc / clang / cl）（必需）
+           从源码编译 C11 引擎；已找到 gcc -> C:\mingw64\bin\gcc.EXE
+[OK]       CMake（>= 3.16）（必需）
+           用 CMakeLists.txt 生成构建文件；已找到 cmake -> C:\Users\13998\AppData\Local\Microsoft\WinGet\Links\cmake.EXE
+[OK]       构建驱动（make / mingw32-make / ninja）（必需）
+           CMake 或 Makefile 的构建驱动；已找到 mingw32-make -> C:\mingw64\bin\mingw32-make.EXE
+[OK]       数据集目录（建议）
+           已检测到数据集目录：C:\Users\13998\OneDrive\Desktop\选题3-数据集（也可在操控台“1. 导入数据集”中指定）
+------------------------------------------------------------------------
+缺失的必需项（4）：pkg:numpy, pkg:PIL, pkg:torch, pkg:torchvision
+请先补齐以上必需项，再重新启动系统；安装命令可直接复制上面的行执行。
+建议补齐项（4）：pkg:matplotlib, pkg:scipy, pkg:pandas, pkg:skimage（不影响基本运行；从源码编译或部分图表功能需补齐）
+------------------------------------------------------------------------
+一次性安装命令（按顺序执行）：
+  python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+  python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128
+========================================================================
+FINAL_PREFLIGHT_BUILD_EXIT=3
+=== TIMESTAMP 2026-12-30T18:19:38.1499468+08:00 preflight with project Python and installed cmake ===
+python=C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\python.exe
+cmake=C:\Users\13998\AppData\Local\Microsoft\WinGet\Links\cmake.exe
+========================================================================
+玫瑰花叶病虫害检测系统 · 运行环境预检
+时间 2026-12-30 18:19:38　平台 windows　档位 runtime
+Python 3.12.14　C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\python.exe
+========================================================================
+[OK]       Python 解释器版本（必需）
+           当前 Python 3.12.14（要求 >= 3.10）
+[OK]       Python 包 numpy（必需）
+           数值计算与特征库读写；导入名 numpy：已安装
+[OK]       Python 包 pillow（必需）
+           图像解码与 JPEG 数据 URL；导入名 PIL：已安装
+[OK]       Python 包 torch（必需）
+           ConvNeXt-Tiny 深度特征编码器；导入名 torch：已安装
+[OK]       Python 包 torchvision（必需）
+           预训练权重加载与图像变换；导入名 torchvision：已安装
+[OK]       Python 包 matplotlib（建议）
+           300 DPI 可视化与结果图表；导入名 matplotlib：已安装
+[OK]       Python 包 scipy（建议）
+           统计检验与距离核辅助；导入名 scipy：已安装
+[OK]       Python 包 pandas（建议）
+           实验结果表格导出；导入名 pandas：已安装
+[OK]       Python 包 scikit-image（建议）
+           传统病理特征（颜色/纹理）；导入名 skimage：已安装
+[OK]       C11 引擎 rose_engine（必需）
+           已就绪：C:\Users\13998\OneDrive\Desktop\123\build\rose_engine.exe（version 1.0.0）
+[OK]       C11 编译器（gcc / clang / cl）（建议）
+           从源码编译 C11 引擎；已找到 gcc -> C:\mingw64\bin\gcc.EXE
+[OK]       CMake（>= 3.16）（建议）
+           用 CMakeLists.txt 生成构建文件；已找到 cmake -> C:\Users\13998\AppData\Local\Microsoft\WinGet\Links\cmake.EXE
+[OK]       构建驱动（make / mingw32-make / ninja）（建议）
+           CMake 或 Makefile 的构建驱动；已找到 mingw32-make -> C:\mingw64\bin\mingw32-make.EXE
+[OK]       数据集目录（建议）
+           已检测到数据集目录：C:\Users\13998\OneDrive\Desktop\选题3-数据集（也可在操控台“1. 导入数据集”中指定）
+------------------------------------------------------------------------
+必需项全部就绪，可以继续使用系统。
+========================================================================
+FINAL_PREFLIGHT_RUNTIME_EXIT=0
+========================================================================
+玫瑰花叶病虫害检测系统 · 运行环境预检
+时间 2026-12-30 18:19:38　平台 windows　档位 build
+Python 3.12.14　C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\python.exe
+========================================================================
+[OK]       Python 解释器版本（必需）
+           当前 Python 3.12.14（要求 >= 3.10）
+[OK]       Python 包 numpy（必需）
+           数值计算与特征库读写；导入名 numpy：已安装
+[OK]       Python 包 pillow（必需）
+           图像解码与 JPEG 数据 URL；导入名 PIL：已安装
+[OK]       Python 包 torch（必需）
+           ConvNeXt-Tiny 深度特征编码器；导入名 torch：已安装
+[OK]       Python 包 torchvision（必需）
+           预训练权重加载与图像变换；导入名 torchvision：已安装
+[OK]       Python 包 matplotlib（建议）
+           300 DPI 可视化与结果图表；导入名 matplotlib：已安装
+[OK]       Python 包 scipy（建议）
+           统计检验与距离核辅助；导入名 scipy：已安装
+[OK]       Python 包 pandas（建议）
+           实验结果表格导出；导入名 pandas：已安装
+[OK]       Python 包 scikit-image（建议）
+           传统病理特征（颜色/纹理）；导入名 skimage：已安装
+[OK]       C11 引擎 rose_engine（必需）
+           已就绪：C:\Users\13998\OneDrive\Desktop\123\build\rose_engine.exe（version 1.0.0）
+[OK]       C11 编译器（gcc / clang / cl）（必需）
+           从源码编译 C11 引擎；已找到 gcc -> C:\mingw64\bin\gcc.EXE
+[OK]       CMake（>= 3.16）（必需）
+           用 CMakeLists.txt 生成构建文件；已找到 cmake -> C:\Users\13998\AppData\Local\Microsoft\WinGet\Links\cmake.EXE
+[OK]       构建驱动（make / mingw32-make / ninja）（必需）
+           CMake 或 Makefile 的构建驱动；已找到 mingw32-make -> C:\mingw64\bin\mingw32-make.EXE
+[OK]       数据集目录（建议）
+           已检测到数据集目录：C:\Users\13998\OneDrive\Desktop\选题3-数据集（也可在操控台“1. 导入数据集”中指定）
+------------------------------------------------------------------------
+必需项全部就绪，可以继续使用系统。
+========================================================================
+FINAL_PREFLIGHT_BUILD_EXIT=0

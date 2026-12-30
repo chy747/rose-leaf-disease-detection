@@ -508,3 +508,400 @@ NO_POSIX_ROSE_TMP_LEFTOVERS
 4. **GitHub Release 状态为复核时刻快照**：本轮通过 GitHub API 实时读取到的两个资产仍是旧包（R-12）；若 Lead 在上报后重新上传，请以新的 API 读取结果为准。
 
 > ▎ [🔴 华为味] 复盘：修复本体经独立复现过关，但交付通道和当前文档未闭环——军令状里的“全部通道”没有交齐。先补齐 GitHub Release 资产与过期数值，再谈放行。
+
+## 第五轮复核：R-12～R-17 修复复核（2026-12-30）
+
+> ▎ [🔴 华为味] 以客户为中心，力出一孔：本轮为最新 HEAD 上的只读独立复核，所有结论以本机真实命令、退出码和原始输出为准；先交证据，再下结论。
+
+- 复核角色：只读独立复核人（Critic）
+- 复核时间：2026-12-30 10:29–10:44（Asia/Shanghai）
+- 被审仓库：`C:\Users\13998\OneDrive\Desktop\123`（WSL：`/mnt/c/Users/13998/OneDrive/Desktop/123`）
+- 被审版本：HEAD `f2f7526b6140be9aae8f50a9faf5b07c4e14467a`（分支 `feat/course-requirements-optimization`）；PR #2 `https://github.com/chy747/rose-leaf-disease-detection/pull/2`（API 实测 `state=open`）；`main` 实测为 `df6e64360b9ad6de17a839675434947611497074`
+- 写入边界：本轮只向本文件追加本节；未修改任何源码、二进制、Release、dist、测试、脚本或其它文档；临时输出均写入 `%TEMP%` 或 `/tmp`
+- 旧值声明：**本文件第 1～3 轮以及第 4 轮中的所有旧引擎/旧包/旧 dashboard 哈希与旧字节数均为当时的历史值**；第 5 轮当前值见 §5.4 与 §5.2。第 4 轮的 `250,234 / 21335c37…` 等值在本轮 R-15/R-16 重新编译后也已成为历史值
+
+### 5.1 最终裁决
+
+**最终裁决：REJECT**
+
+- **R-12～R-17 全部经独立复核关闭**：GitHub Release 新资产、R-13/R-14 文档时间戳/字节数、R-15 `graph-analyze` 错误路径、R-16 `rose_run_test_ds` 路径、R-17 构建日志均已有真实证据。
+- **阻断项 R-18（严重级别：低）**：当前交付文档 `docs/RESTRICTED_ITEMS_VERIFICATION.md:117` 仍写旧 PDF `2,895,900 bytes` / SHA-256 `7d33a146…`，实际 `artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf` 为 `2,911,329 bytes` / SHA-256 `d2cd0f97…`，且同一节第 116 行已写 `Pages: 39`。这是一处未标注为历史的过期当前值，需修正后再放行。
+- **观察项 R-19（严重级别：信息/低）**：强制临时目录不可用时 `test-ds` 退出码 2 但 stdout/stderr 为空（`cmd_test_ds` 直接返回 `rose_run_test_ds(stdout)`，早期 `ROSE_ERR_IO` 路径没有 `print_error`）；不是虚假成功，但诊断信息弱于 `graph-analyze` / `trace-one`。
+
+### 5.2 当前关键实测值（本轮最终状态）
+
+| 项目 | 实测字节数 | 实测 SHA-256 | 文档/声明值 | 结论 |
+| --- | ---: | --- | --- | --- |
+| `build/rose_engine.exe` | 251,258 | `8eebc066491bcbb1b26ca57075e55949a05e5958c47adabf37801e3e0fdda457` | 同左 | 通过 |
+| `artifacts/release/bin/win/rose_engine.exe` | 251,258 | `4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d` | 同左 | 通过 |
+| 仓库外 Windows dist `engine\rose_engine.exe` | 251,258 | `4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d` | 同左 | 通过 |
+| `artifacts/release/bin/linux/rose_engine` | 169,024 | `64526be3263d4ed66c40f3593ebebd8856bc42c6380f59d539dfe2ebc46a7bb1` | 同左 | 通过 |
+| 仓库外 WSL dist `engine/rose_engine` | 169,024 | `64526be3263d4ed66c40f3593ebebd8856bc42c6380f59d539dfe2ebc46a7bb1` | 同左 | 通过 |
+| `artifacts/release/packages/rose-release-1.0.0-win-x64.zip` | 3,299,752 | `db533e49a340ce55ae6f3dfe17473a23074ee3d511f1e3716d323cbb7ce434aa` | 同左 | 通过 |
+| `artifacts/release/packages/rose-release-1.0.0-linux-x64.tar.gz` | 3,293,325 | `aab966f8515a65071bf9636a11c25059aaa31dd956b7bbb533b689f984489b14` | 同左 | 通过 |
+| `artifacts/report/dashboard.html` | 11,520,139 | `6b61b6e7178b3d06210413860d0fbc1d08397cecd89c989873dcb71b9cf6771e` | 同左 | 通过 |
+| `docs/COURSE_DESIGN_REPORT.md` | 102,702（796 行） | `74338cf05991355d62300ebb11ae4efcfa5f315ae27d943881a5625395f32567` | 796 行 / 102,702 bytes | 通过 |
+| `docs/COURSE_DESIGN_REPORT.docx` | 6,947,660 | `3594c3c7b11f84efc7a601fe566a0947dc6f97e1bf44fa672120f24c55fb38f5` | 同左 | 通过（196 顶层段落、38 表、9 图） |
+| `docs/ENGINEER_TECHNICAL_NOTES.md` | 116,122（1,033 行） | `b079e0f8748079f43771d7787dc238e69ecdafc709fcc4a83dc6f1cae49a3467` | 1,033 行 / 116,122 bytes | 通过 |
+| `docs/COURSE_EVIDENCE_APPENDIX.md` | 70,364（703 行） | `306a014581bd79f24509c968f4190bbc02ebc44a12bba194cf7f6a7dfbe26065` | 703 行 / 70,364 bytes | 通过 |
+| `docs/DELIVERY_RECORD.md` | 34,392（214 行） | `83295ba8e32e3f6f5d8c8028dbbcbb45c2288410d7156140f9aa3f97c2b5e08a` | 214 行 / 34,392 bytes | 通过 |
+| `docs/COURSE_REQUIREMENTS.md` | 65,125（135 行） | `8c9d80bd7a6d816960cda6786001b0c5339dae71bdfd653652c0865c740a5c2d` | — | 通过 |
+| `docs/DUAL_PLATFORM_USER_MANUAL.md` | 47,347（728 行） | `67a2346601086bed5bd8c699c917a9ca29ccaefbf1fc2511c7f8d9677ac60574` | 728 行 / 47,347 bytes | 通过 |
+| `docs/DIST_DELIVERY.md` | 23,650（242 行） | `e10266e3ee7dbe5216871f2e552a17d154520bfebfe68983bf2927454b29837c` | — | 通过 |
+| `docs/ISSUE_WIN_TMPFILE_FIX.md` | 8,225（68 行） | `a637e1c7993acc9a2d50ccd411021f85889d84ef3c74d9dac0eb183695213693` | 68 行 / 8,225 bytes | 通过 |
+| `docs/RESTRICTED_ITEMS_VERIFICATION.md` | 13,129（130 行） | `45fe8ba6bf8c5684c2b395dbfa191ad462128ab8487bce58f817e82f88aed1b8` | 130 行 / 13,129 bytes | 通过 |
+| `README.md` | 64,845（806 行） | `7fed97f2e766d61978942ed5d431681c0123d2a795cceeef98f0865c1b5e5997` | 806 行 / 64,845 bytes | 通过 |
+| `docs/SPEC.md` | 82,077（754 行） | `b648b0acd5524032a4ca346748c8b64ec0d0c381f799a28c4fd20b5b7cb31d37` | 同左 | 通过 |
+| `artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf` | 2,911,329 | `d2cd0f97b9aba381672774419b234c692f9baead95e385c4378bb90d9dc58c67` | 文档写 2,895,900 / `7d33a146…` | **不一致，R-18** |
+
+### 5.3 复核项 1：静态检查与强制失败实验
+
+#### 5.3.1 无裸 `tmpfile()` 残留
+
+命令：
+
+```bash
+grep -rnE '(^|[^_a-zA-Z0-9])tmpfile\s*\(' c
+```
+
+退出码：0（仅命中注释）
+
+原始输出：
+
+```text
+c/include/rose_util.h:23: *                  never uses the drive root, unlike MinGW tmpfile() which
+```
+
+结论：`c/` 下无裸 `tmpfile()` 函数调用；仅 `c/include/rose_util.h:23` 的说明注释包含 `tmpfile()` 字样。
+
+`grep -rn 'rose_tmpfile' c` 原始输出：
+
+```text
+c/cli/rose_engine_main.c:2033:    tmp = rose_tmpfile();
+c/cli/rose_engine_main.c:2355:        FILE *tf = rose_tmpfile();
+c/include/rose_util.h:28:FILE *rose_tmpfile(void);
+c/src/rose_platform.c:46:FILE *rose_tmpfile(void) {
+c/src/rose_tests.c:329:            FILE *tf = rose_tmpfile();
+c/src/rose_tests.c:1121:        tf = rose_tmpfile();
+c/src/rose_tests.c:1420:    tests_buf = rose_tmpfile();
+c/src/rose_tests.c:1452:            tf = rose_tmpfile();
+c/src/rose_tests.c:1465:            tf = rose_tmpfile();
+c/src/rose_tests.c:1490:            tf = rose_tmpfile();
+c/src/rose_tests.c:1501:            tf = rose_tmpfile();
+```
+
+#### 5.3.2 R-15 代码路径（`cmd_graph_analyze`）
+
+`c/cli/rose_engine_main.c:2353-2369` 当前实现：
+
+```c
+FILE *tf = rose_tmpfile();
+char *dump;
+if (tf == NULL) {
+    fclose(fo);
+    cg_free(&g);
+    return print_error("graph-analyze", ROSE_ERR_IO, "cannot create temporary file for graph");
+}
+(void)cg_dump_json(&g, tf, total);
+dump = read_tmpfile_string(tf);
+fclose(tf);
+if (dump == NULL) {
+    fclose(fo);
+    cg_free(&g);
+    return print_error("graph-analyze", ROSE_ERR_IO, "cannot read temporary graph output");
+}
+```
+
+结论：`rose_tmpfile() == NULL` 与 `read_tmpfile_string() == NULL` 均关闭 `fo`、释放 `cg` 并返回 `ROSE_ERR_IO`，不再打印 `ok:true`。代码检查通过；`rose_tmpfile() == NULL` 路径已实测，`read_tmpfile_string() == NULL` 路径为代码检查（未强制 malloc 失败）。
+
+#### 5.3.3 R-16 代码路径（`rose_run_test_ds`）
+
+`c/src/rose_tests.c:1417-1423` 当前实现：
+
+```c
+if (out == NULL) {
+    return ROSE_ERR_IO;
+}
+tests_buf = rose_tmpfile();
+if (tests_buf == NULL) {
+    return ROSE_ERR_IO;
+}
+```
+
+快照失败记录：`c/src/rose_tests.c:1514-1521`：
+
+```c
+if (s1_failed) {
+    t_record(&ctx, "MetricBallTree", "s1_snapshot_tmpfile", 0,
+             "cannot create or read temporary file for S1 snapshot");
+}
+if (s2_failed) {
+    t_record(&ctx, "TopKMaxHeap", "s2_snapshot_tmpfile", 0,
+             "cannot create or read temporary file for S2 snapshot");
+}
+```
+
+结论：`out == NULL` 在创建临时文件前检查，不再泄漏 `FILE*`；S1/S2 快照失败会记录为失败测试，使 `ok:false` 且返回非零。
+
+#### 5.3.4 强制失败实测（Windows 与 WSL）
+
+| 平台/命令 | exit | 原始关键输出 | 结论 |
+| --- | ---: | --- | --- |
+| Windows 正常 `artifacts\release\bin\win\rose_engine.exe test-ds` | 0 | `WIN_TEST_DS_OK=True TOTAL=34 PASSED=34 FAILED=0` | 通过 |
+| Windows 正常 `build\rose_engine.exe test-ds` | 0 | `BUILD_TEST_DS_OK=True TOTAL=34 PASSED=34 FAILED=0` | 通过 |
+| WSL 正常 `./artifacts/release/bin/linux/rose_engine test-ds` | 0 | `LINUX_TEST_DS_OK=True TOTAL=34 PASSED=34 FAILED=0` | 通过 |
+| Windows 正常 `graph-analyze` | 0 | `{"command":"graph-analyze","ok":true,"status":0,...,"num_edges":1,"total_misclassified":1,"total_samples":51,"conservation_ok":true,...}`，输出 1,487 bytes | 通过 |
+| WSL 正常 `graph-analyze` | 0 | 同结构 JSON，输出 1,487 bytes | 通过 |
+| Windows `TEMP=TMP=C:\nonexistent_rose_tmpdir_xyz`：`graph-analyze` | 2 | stdout `{"command":"graph-analyze","ok":false,"status":2,"status_name":"ROSE_ERR_IO","error":"cannot create temporary file for graph"}`；stderr `rose_engine graph-analyze: cannot create temporary file for graph (ROSE_ERR_IO)`；输出文件 0 bytes | 通过 |
+| Windows 同上：`trace-one` | 2 | stdout `{"command":"trace-one","ok":false,"status":2,"status_name":"ROSE_ERR_IO","error":"cannot create temporary file for trace"}`；stderr `rose_engine trace-one: cannot create temporary file for trace (ROSE_ERR_IO)` | 通过 |
+| Windows 同上：`test-ds` | 2 | `STDOUT_BYTES=0 STDERR_BYTES=0`（无输出，退出码 2） | 非零退出；见 R-19 |
+| WSL `TMPDIR=/nonexistent_rose_tmpdir`：`graph-analyze` | 2 | stdout `{"command":"graph-analyze","ok":false,"status":2,"status_name":"ROSE_ERR_IO","error":"cannot create temporary file for graph"}`；stderr `rose_engine graph-analyze: cannot create temporary file for graph (ROSE_ERR_IO)`；输出文件 0 bytes | 通过 |
+| WSL 同上：`trace-one` | 2 | stdout `{"command":"trace-one","ok":false,"status":2,"status_name":"ROSE_ERR_IO","error":"cannot create temporary file for trace"}`；stderr `rose_engine trace-one: cannot create temporary file for trace (ROSE_ERR_IO)` | 通过 |
+| WSL 同上：`test-ds` | 2 | `STDOUT_BYTES=0 STDERR_BYTES=0`（无输出，退出码 2） | 非零退出；见 R-19 |
+
+`test-ds` 正常/失败的原始输出片段：
+
+```text
+WIN_TEST_DS_EXIT=0
+WIN_TEST_DS_OK=True TOTAL=34 PASSED=34 FAILED=0
+BUILD_TEST_DS_EXIT=0
+BUILD_TEST_DS_OK=True TOTAL=34 PASSED=34 FAILED=0
+LINUX_TEST_DS_EXIT=0
+LINUX_TEST_DS_OK=True TOTAL=34 PASSED=34 FAILED=0
+WIN_TEST_DS_FAIL_EXIT=2
+STDOUT_BYTES=0 STDERR_BYTES=0
+LINUX_TEST_DS_FAIL_EXIT=2
+STDOUT_BYTES=0 STDERR_BYTES=0
+```
+
+临时文件残留检查：
+
+```text
+NO_WIN_ROSETMP_LEFTOVERS
+NO_POSIX_ROSE_TMP_LEFTOVERS
+```
+
+#### 5.3.5 R-16 快照失败路径的独立注入实验
+
+为直接验证 S1/S2 快照失败分支，在 `%TEMP%` 中用 `-Wl,--wrap=rose_tmpfile` 注入包装函数：前 3 次调用（`rose_run_test_ds` 的 `tests_buf`、`run_cm_tests` 的临时文件、`run_graph_tests` 的临时文件）调用真实 `__real_rose_tmpfile()`，第 4 次起返回 `NULL`（对应 S1/S2 快照）。
+
+命令：
+
+```bash
+gcc -std=c11 -O2 -Wall -Wextra -I c/include -o "$D/wrap_test_ds" "$D/wrap_main.c" c/src/*.c -Wl,--wrap=rose_tmpfile -lm
+"$D/wrap_test_ds" > "$D/out.json" 2> "$D/out.err"
+```
+
+原始输出：
+
+```text
+WRAP_BUILD_EXIT=0
+WRAP_RUN_EXIT=1
+STDERR:
+WRAP_OK= False
+WRAP_SUMMARY= {'total': 36, 'passed': 34, 'failed': 2}
+WRAP_FAILED_TESTS= [('MetricBallTree', 's1_snapshot_tmpfile', 'cannot create or read temporary file for S1 snapshot'), ('TopKMaxHeap', 's2_snapshot_tmpfile', 'cannot create or read temporary file for S2 snapshot')]
+S1= {} S2= {}
+```
+
+结论：快照失败被准确记录为两个失败测试，`ok:false`，退出码 1；R-16 的 S1/S2 分支实测有效。
+
+### 5.4 复核项 2：全部哈希/字节数与文档一致性
+
+#### 5.4.1 哈希与字节数实测命令
+
+```bash
+sha256sum build/rose_engine.exe artifacts/release/bin/win/rose_engine.exe \
+  artifacts/release/bin/linux/rose_engine \
+  artifacts/release/packages/rose-release-1.0.0-win-x64.zip \
+  artifacts/release/packages/rose-release-1.0.0-linux-x64.tar.gz \
+  artifacts/release/RELEASE_MANIFEST.json artifacts/report/dashboard.html \
+  docs/COURSE_DESIGN_REPORT.md docs/COURSE_DESIGN_REPORT.docx \
+  docs/ENGINEER_TECHNICAL_NOTES.md docs/COURSE_EVIDENCE_APPENDIX.md \
+  docs/DELIVERY_RECORD.md docs/COURSE_REQUIREMENTS.md \
+  docs/DUAL_PLATFORM_USER_MANUAL.md docs/DIST_DELIVERY.md \
+  docs/ISSUE_WIN_TMPFILE_FIX.md docs/RESTRICTED_ITEMS_VERIFICATION.md docs/SPEC.md
+stat -c '%s %n' <same files>
+wc -l -c <docs>
+```
+
+原始输出中与任务点名文件对应的值已逐项列于 §5.2；所有 4 类引擎/包/仪表盘/文档哈希均与 Lead 给出的最终值和 `RELEASE_MANIFEST.json` 一致：
+
+```text
+8eebc066491bcbb1b26ca57075e55949a05e5958c47adabf37801e3e0fdda457  build/rose_engine.exe
+4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d  artifacts/release/bin/win/rose_engine.exe
+64526be3263d4ed66c40f3593ebebd8856bc42c6380f59d539dfe2ebc46a7bb1  artifacts/release/bin/linux/rose_engine
+db533e49a340ce55ae6f3dfe17473a23074ee3d511f1e3716d323cbb7ce434aa  artifacts/release/packages/rose-release-1.0.0-win-x64.zip
+aab966f8515a65071bf9636a11c25059aaa31dd956b7bbb533b689f984489b14  artifacts/release/packages/rose-release-1.0.0-linux-x64.tar.gz
+6b61b6e7178b3d06210413860d0fbc1d08397cecd89c989873dcb71b9cf6771e  artifacts/report/dashboard.html
+b648b0acd5524032a4ca346748c8b64ec0d0c381f799a28c4fd20b5b7cb31d37  docs/SPEC.md
+```
+
+#### 5.4.2 Release / dist / packages 清单核对
+
+| 产物 | 当前实际值 | 结论 |
+| --- | --- | --- |
+| `artifacts/release/RELEASE_MANIFEST.json` | `built_at=2026-12-30T10:17:05+08:00`；win `251258 / 4460ed49…`；linux `169024 / 64526be3…`；`release_acceptance={passed:True, passed_count:11, total:11, failed_count:0, timestamp:'2026-12-30 10:16:56', report_path:'artifacts/release/acceptance/acceptance_report.json', executed_this_run:True}`；`failures=[]` | 通过 |
+| `artifacts/release/packages/PACKAGES.json` | `generated_at=2026-12-30T10:17:41+0800`；win zip `3299752 / db533e49…`；linux tar.gz `3293325 / aab966f8…`；contents 含 `SHA256SUMS.txt` | 通过 |
+| `artifacts/dist/dist_status.json` | `generated_at=2026-12-30T02:17:23Z`；Windows `251258 / 4460ed49…`；WSL `169024 / 64526be3…`；`summary` 五项 `both_*` 全部 `true`；两套 dist 的 `built_at` 仍为 2026-12-29T08:56:16Z/22Z，但引擎 `updated_at=2026-12-30T09:34:12+08:00` | 通过 |
+| `artifacts/release/README.md` | 第 7 行 `built_at=2026-12-30T10:17:05+08:00`；第 126 行验收 `2026-12-30 10:16:56`；第 133-134 行引擎 `251,258 / 4460ed49…`、`169,024 / 64526be3…` | 通过 |
+| `docs/ENGINEER_TECHNICAL_NOTES.md` | 第 29/478/725 行验收时间 `2026-12-30 10:16:56`；引擎哈希 `4460ed49…` / `64526be3…`；第 130-133 行与 `build/rose_engine.exe` `8eebc066…` 一致 | 通过 |
+| `docs/COURSE_REQUIREMENTS.md` | 第 72/101 行说明书 `728 行 / 47,347 bytes`；第 103/131 行 `DELIVERY_RECORD.md` `214 行 / 34,392 bytes`；第 131 行快照其余值均与本轮实测一致；PR #1 `MERGED`（main `df6e6436…`，API 验证）、PR #2 OPEN（API 验证） | 通过 |
+| `docs/DIST_DELIVERY.md` | 第 35 行 dist manifest `5,584 bytes` / `5,364 bytes`，与实际一致（`stat` 实测 5,584 / 5,364） | 通过 |
+| `docs/DUAL_PLATFORM_USER_MANUAL.md` | 第 250/267 行引擎 `251,258 / 4460ed49…`、`169,024 / 64526be3…`；第 293 行 dashboard `11,520,139 bytes` / `6b61b6e7178b3d06210413860d0fbc1d08397cecd89c989873dcb71b9cf6771e`，与 `artifacts/logs/build_report.log`（`"bytes": 11520139, "sha256": "6b61b6e7178b3d06210413860d0fbc1d08397cecd89c989873dcb71b9cf6771e"`）一致 | 通过 |
+
+#### 5.4.3 压缩包独立解压与校验
+
+命令：
+
+```bash
+unzip -q artifacts/release/packages/rose-release-1.0.0-win-x64.zip -d "$D/win"
+tar -xzf artifacts/release/packages/rose-release-1.0.0-linux-x64.tar.gz -C "$D/linux"
+(cd "$D/win" && sha256sum -c SHA256SUMS.txt)
+(cd "$D/linux" && sha256sum -c SHA256SUMS.txt)
+```
+
+原始输出：
+
+```text
+UNZIP_EXIT=0
+TAR_EXIT=0
+4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d  /tmp/tmp.rjMKVny9QC/win/bin/win/rose_engine.exe
+64526be3263d4ed66c40f3593ebebd8856bc42c6380f59d539dfe2ebc46a7bb1  /tmp/tmp.rjMKVny9QC/linux/bin/linux/rose_engine
+251258 /tmp/tmp.rjMKVny9QC/win/bin/win/rose_engine.exe
+169024 /tmp/tmp.rjMKVny9QC/linux/bin/linux/rose_engine
+WIN_SHA_CHECK_EXIT=0
+LINUX_SHA_CHECK_EXIT=0
+64526be3263d4ed66c40f3593ebebd8856bc42c6380f59d539dfe2ebc46a7bb1  bin/linux/rose_engine
+4460ed49f1a1e6a3237e24affae531d37c9ecdd7d8ecb0b4221fc10a1269c07d  bin/win/rose_engine.exe
+{"command":"version","ok":true,"version":"1.0.0","protocol":"ROSE_ENGINE_JSON_V1"}
+PACKED_LINUX_VERSION_EXIT=0
+PACKED_LINUX_TDS_EXIT=0
+PACKED_LINUX_TDS True {'total': 34, 'passed': 34, 'failed': 0}
+```
+
+Windows 侧解压并运行：
+
+```text
+{"command":"version","ok":true,"version":"1.0.0","protocol":"ROSE_ENGINE_JSON_V1"}
+PACKED_WIN_VERSION_EXIT=0
+PACKED_WIN_TDS_EXIT=0
+PACKED_WIN_TDS_OK=True TOTAL=34 PASSED=34 FAILED=0
+NO_WIN_ROSETMP_LEFTOVERS
+```
+
+#### 5.4.4 过期当前值扫描与 R-18
+
+用 Python 扫描 `README.md`、`docs/*.md`（排除 `CRITIC_REPORT*`）、`artifacts/release/README.md` 中所有 `` `<path>`（...bytes...）`` 声明，并与磁盘实际字节数/行数比较。唯一真实不一致：
+
+```text
+docs/RESTRICTED_ITEMS_VERIFICATION.md:117: artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf | inner=2,895,900 bytes，SHA-256 `7d33a1463e141eb0203fbd4f809224621db639a427505c82f28eee590c963277` | actual size=2911329
+```
+
+实测该 PDF：
+
+```text
+$ pdfinfo artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf
+Pages:           39
+File size:       2911329 bytes
+$ sha256sum artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf
+d2cd0f97b9aba381672774419b234c692f9baead95e385c4378bb90d9dc58c67  artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf
+$ stat -c '%s %y %n' artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf
+2911329 2026-12-30 09:43:18.760841800 +0800 artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf
+```
+
+结论：`docs/RESTRICTED_ITEMS_VERIFICATION.md:117` 的 `2,895,900 bytes` / `7d33a146…` 是上一版 38 页 PDF 的旧值；同一节第 116 行已正确写 `Pages: 39`，但大小/哈希未同步（R-18）。
+
+其余此前发现过的当前值均已修正并核对一致：
+
+- `47,344`、`33,900`、`34,166`、`5,579`、`5,359`、`250,234`、`21335c37…`、`9b97bc48…`、`da5b6e29…`、`e7a6546c…`、`7177bf94…`、`725ddac1…`、`09:32:54`、`09:32:45`、`00:37` 在非 Critic 当前文档中均为 0 命中（历史 Critic 报告与 `docs/DIST_DELIVERY.md` 已注明的历史日志除外）。
+
+### 5.5 复核项 3：GitHub Release 实时核对
+
+实时请求：
+
+```text
+GET https://api.github.com/repos/chy747/rose-leaf-disease-detection/releases/tags/v1.0.0-course
+→ release id=503323661, tag_name=v1.0.0-course
+→ target_commitish=da11a8a6c9bc6811aab39755bc9ac659f1e6ae09
+→ published_at=2026-12-30T02:27:48Z
+
+GET https://api.github.com/repos/chy747/rose-leaf-disease-detection/releases/503323661/assets
+→ linux: name=rose-release-1.0.0-linux-x64.tar.gz, size=3293325, digest=sha256:aab966f8515a65071bf9636a11c25059aaa31dd956b7bbb533b689f984489b14, state=uploaded, updated_at=2026-12-30T02:27:47Z
+→ win:   name=rose-release-1.0.0-win-x64.zip, size=3299752, digest=sha256:db533e49a340ce55ae6f3dfe17473a23074ee3d511f1e3716d323cbb7ce434aa, state=uploaded, updated_at=2026-12-30T02:27:43Z
+```
+
+对比结果：
+
+| 对比项 | GitHub API 实时值 | 本地包实际值 | `github_release_view.json` | 结论 |
+| --- | --- | --- | --- | --- |
+| targetCommitish | `da11a8a6c9bc6811aab39755bc9ac659f1e6ae09` | 本地 HEAD 之后含该提交（`git rev-parse da11a8a` 同值） | `da11a8a6c9bc6811aab39755bc9ac659f1e6ae09` | 通过 |
+| win zip | `3299752 / db533e49…` | `3299752 / db533e49…` | `3299752 / db533e49…` | 通过 |
+| linux tar.gz | `3293325 / aab966f8…` | `3293325 / aab966f8…` | `3293325 / aab966f8…` | 通过 |
+| 发布时间 | `2026-12-30T02:27:48Z` | — | `publishedAt=2026-12-30T02:27:48Z` | 通过 |
+
+说明：Release 的 `targetCommitish` 指向修复提交 `da11a8a`，而不是后续仅改文档的 HEAD `f2f7526`；Release 正文已说明“本 Release 对应修复提交 `da11a8a…`”，与资产内容一致，不属于不一致。
+
+另实测 GitHub API：
+
+- `GET https://api.github.com/repos/chy747/rose-leaf-disease-detection/pulls/2`：`number=2, state=open, head.ref=feat/course-requirements-optimization`
+- `GET https://api.github.com/repos/chy747/rose-leaf-disease-detection/git/ref/heads/main`：`{"sha":"df6e64360b9ad6de17a839675434947611497074","type":"commit"}`，与 `docs/COURSE_REQUIREMENTS.md:105,106,128,133` 的 PR #1 MERGED / PR #2 OPEN 记录一致。
+
+### 5.6 复核项 4：测试重跑
+
+| # | 命令 | exit | 原始关键输出 | 结论 |
+| ---: | --- | ---: | --- | --- |
+| 1 | `python -B tests\test_report.py` | 0 | 8 项全部 `... ok`；`Ran 8 tests in 2.293s`；`OK` | 通过（8/8） |
+| 2 | `python -B tests\test_artifacts_integrity.py` | 0 | `[test_all_artifacts_json_parse] parsed 125 JSON files under artifacts/ in 0.0414s`；`[test_artifacts_integrity] tests=7 failures=0 errors=0 skipped=0 elapsed=0.3680s`；`Ran 7 tests in 0.364s`；`OK` | 通过（7/7） |
+| 3 | `python -B scripts\course_acceptance_check.py --repo-root . --artifacts artifacts --out %TEMP%\critic5_final\critic_course5_final.json` | 0 | `[SUMMARY] total=42 passed=42 failed=0 overall=PASS`；`[OUTPUT] C:\Users\13998\AppData\Local\Temp\critic5_final\critic_course5_final.json`（20,187 bytes） | 通过（42/42） |
+| 4 | 读 `artifacts/logs/release_python_tests.log` | — | `TOTAL_FILES=8 TOTAL_ELAPSED_SEC=93.43 ALL_EXIT_ZERO=True`（8 个文件各 `EXIT_CODE=0`） | 既有日志核对通过 |
+| 5 | 读 `artifacts/logs/course_acceptance_check.log` | — | `[SUMMARY] total=42 passed=42 failed=0 overall=PASS` | 与独立运行一致 |
+| 6 | 读 `artifacts/logs/acceptance_check.log` | — | `{"passed": true, "total": 11, "passed_count": 11, "failed_count": 0}` | 通过 |
+| 7 | 读 `artifacts/logs/course_acceptance_source_compliance.log` | — | `compliance True 36 [] []` | 通过 |
+
+课程验收原始输出摘录（本轮独立运行）：
+
+```text
+[PASS] R02_release_manifest — schema=rose_detect.release_manifest.v1, built_at=2026-12-30T10:17:05+08:00, engines=['win', 'linux']
+[PASS] RP01_report_scheme_three — 报告含方案三专页；不含方案一/方案二勾选页或专页；仅选本方案的组保留本页不超过 1 次
+[PASS] RP02_report_sections — 模板要求的 15 个章节标题全部存在
+[PASS] RP03_report_no_template_prompts — 未残留模板提示（“〔概括五分类任务”、“建议完成实验后填写”均不存在）
+[SUMMARY] total=42 passed=42 failed=0 overall=PASS
+[OUTPUT] C:\Users\13998\AppData\Local\Temp\critic5_final\critic_course5_final.json
+```
+
+### 5.7 R-12～R-19 逐项结论
+
+| 编号 | 第 4 轮问题摘要 | 本轮独立复核证据 | 本轮结论 |
+| --- | --- | --- | --- |
+| R-12 | GitHub Release 资产仍为修复前旧包 | API 实时值：targetCommitish `da11a8a…`；win `3,299,752 / db533e49…`；linux `3,293,325 / aab966f8…`；与本地包及 `github_release_view.json` 全部一致（§5.5） | **CLOSED** |
+| R-13 | Release 时间戳残留 00:37 | `artifacts/release/README.md:7,126` 及 `docs/ENGINEER_TECHNICAL_NOTES.md:29,478,725` 均为 `10:17:05` / `10:16:56`，与 manifest 一致（§5.4.2） | **CLOSED** |
+| R-14 | 当前文档字节数过期（manual / delivery / dist manifest） | 说明书 `728 / 47,347`、DELIVERY_RECORD `214 / 34,392`、dist manifest `5,584 / 5,364` 均与实际一致（§5.4.2） | **CLOSED** |
+| R-15 | `graph-analyze` 临时文件失败仍 `ok:true` | 源码 `c/cli/rose_engine_main.c:2355-2368`；Windows/Linux 强制失败均 exit 2、`ROSE_ERR_IO`、JSON `ok:false`，正常 exit 0（§5.3.2、§5.3.4） | **CLOSED** |
+| R-16 | `rose_run_test_ds` `out == NULL` 泄漏；快照失败静默降级 | 源码 `c/src/rose_tests.c:1417-1423, 1514-1521`；`--wrap=rose_tmpfile` 注入实验 exit 1、`ok:false`、`total=36 passed=34 failed=2`、失败测试为 `s1_snapshot_tmpfile` / `s2_snapshot_tmpfile`（§5.3.3、§5.3.5） | **CLOSED** |
+| R-17 | ISSUE 文档引用 `build.ps1` 与日志不符 | `artifacts/logs/tmpfile_fix_rebuild_repo.log` 第 2 行 `COMMAND=powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build.ps1`、第 5 行 `BUILD_EXIT=0`、第 14 行 `BUILD_SHA256=8eebc066…`、第 15 行 `BUILD_BYTES=251258`；`docs/ISSUE_WIN_TMPFILE_FIX.md:49` 引用一致 | **CLOSED** |
+| **R-18** | （本轮新发现）`RESTRICTED_ITEMS_VERIFICATION.md:117` 的 PDF 字节数/SHA-256 过期 | 文档写 `2,895,900 bytes` / `7d33a146…`；实际 `2,911,329 bytes` / `d2cd0f97…`（`pdfinfo` 39 页，mtime 2026-12-30 09:43:18 +0800）。同节第 116 行已写 `Pages: 39`。 | **OPEN（阻断放行）** |
+| **R-19** | （本轮观察）`test-ds` 强制临时目录失败时无任何 stdout/stderr | Windows `TEMP/TMP` 无效与 WSL `TMPDIR` 无效均：exit 2、`STDOUT_BYTES=0 STDERR_BYTES=0`。`c/cli/rose_engine_main.c:250-254` `cmd_test_ds` 直接 `return rose_run_test_ds(stdout)`，`c/src/rose_tests.c:1417-1423` 返回 `ROSE_ERR_IO` 前未打印。 | **观察项（非阻断）** |
+
+R-18 建议：把 `docs/RESTRICTED_ITEMS_VERIFICATION.md:117` 的 `2,895,900 bytes` 改为 `2,911,329 bytes`，`7d33a1463e141eb0203fbd4f809224621db639a427505c82f28eee590c963277` 改为 `d2cd0f97b9aba381672774419b234c692f9baead95e385c4378bb90d9dc58c67`（或重新渲染并记录新值）。
+
+R-19 建议（可选）：`cmd_test_ds` 在 `rose_run_test_ds` 返回非 0 时调用 `print_error("test-ds", st, "cannot create temporary file for test-ds")`，与 `graph-analyze` / `trace-one` 的诊断输出保持一致。
+
+### 5.8 旧值说明（历史值，不作为当前值）
+
+**本文件前三轮以及第四轮中的以下旧值均为历史值（修复前或第 4 轮重建前），不是当前交付物：**
+
+- 第 1～3 轮旧引擎：Windows `248,940 bytes / 699fb714d169774947c0e787b379b0c4396a1201e9c06cbc65f6b5497fc7f41e`；Linux `168,832 bytes / 1729cafad56d483fa753d0ad9e104c7d3296dd04aa7906b54c64441a64593ed0`
+- 第 1～3 轮旧包：Windows `3,298,311 bytes / 18c85a8ed3701fb3cb1d6aaef9d238fc49d3d0358b84ea346d768fcd5aaa95e7`；Linux `3,291,667 bytes / 5950fca5f5c7a6b79aee007ba74180ed136302a0817d389b36027670d07d872a`
+- 第 1～3 轮旧 dashboard：`11,512,897 bytes / 0039f0973978338b92efa76f49a53f352091ba54b40efdf3760aa217f68f68a9`（更早 `11,514,879 bytes / e861908b9e0cd981c06f1f69fb2c0aebaa3d54414c036f3e418b02beb2d19f24`）
+- 第 4 轮当前值（本轮因 R-15/R-16 重新编译而成为历史）：Windows 引擎 `250,234 / 21335c37…`、Linux 引擎 `169,024 / 9b97bc48…`、仓库 build `250,234 / aa9c8071…`、win zip `3,299,173 / da5b6e29…`、linux tar.gz `3,292,548 / e7a6546c…`、dashboard `11,519,086 / 7177bf94…`、Release `built_at=09:32:54` / acceptance `09:32:45`、manual `47,344 bytes`、DELIVERY_RECORD `33,359 bytes`、dist manifest `5,579 / 5,359 bytes`
+- 第 4 轮 GitHub Release 旧资产：`3,298,311 / 18c85a8e…`、`3,291,667 / 5950fca5…`
+
+### 5.9 未重跑 / 限制说明
+
+1. 未重跑 Windows 操控台 HTTP 自检与上传图片识别；只读核对 `artifacts/logs/tmpfile_fix_console_verify.log`（`SELFCHECK_STATE=success EXIT=0`、`PREDICT_SAMPLE_6_OK=True RESULT=0 黑斑病 TOP1=22`、`PREDICT_IMAGE_DRY_LEAF_4_OK=True RESULT=2 干叶 TOP1=727`）以及 dist 引擎哈希。
+2. 未重跑 GPU 训练 / 完整 9 步 dist pipeline；既有证据见 `artifacts/dist/dist_status.json` 与 `docs/DIST_DELIVERY.md`。
+3. 未重跑全量 8 文件 86 项 Python 测试；本轮重跑任务指定的 `test_report.py`、`test_artifacts_integrity.py` 与 `course_acceptance_check.py`，其余全量结果来自 `artifacts/logs/release_python_tests.log`（`TOTAL_FILES=8 TOTAL_ELAPSED_SEC=93.43 ALL_EXIT_ZERO=True`）。
+4. GitHub Release 状态为 2026-12-30 10:29–10:44 复核时的实时 API 快照。
+
+> ▎ [🔴 华为味] 复盘：R-12～R-17 六项已用命令和原始输出逐项闭环；但 `docs/RESTRICTED_ITEMS_VERIFICATION.md:117` 的旧 PDF 大小/哈希仍是当前文档里的硬伤。证据链不齐不交账，修正后复审放行。

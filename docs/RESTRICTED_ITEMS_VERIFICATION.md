@@ -114,7 +114,7 @@ ROSE_ENGINE=/mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/
 
 - 本机原本无 Word / LibreOffice / pandoc；通过 `sudo apt-get -y --no-install-recommends install libreoffice-writer` 安装 LibreOffice 26.2.7.3（exit 0）。
 - `soffice -env:UserInstallation=file:///mnt/c/Users/13998/AppData/Local/Temp/rose_lo_profile --headless --convert-to pdf --outdir <OUT> docs/COURSE_DESIGN_REPORT.docx` → **SOFFICE_EXIT=0**；`pdfinfo` 显示 **Pages: 39**，Title 为《数据结构》课程设计报告：基于机器视觉的玫瑰花叶病虫害检测系统，Author 为 `〔请填写〕`，Producer 为 `LibreOffice 26.2.7.3 (X86_64)`。
-- 用 `pdftoppm` 抽查封面、结构表页、图 A1/表 A2 页：`docs/screenshots/course_report_page_01.png`、`course_report_page_10.png`、`course_report_page_17.png`；完整 PDF 副本 `artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf`（2,895,900 bytes，SHA-256 `7d33a1463e141eb0203fbd4f809224621db639a427505c82f28eee590c963277`）。
+- 用 `pdftoppm` 抽查封面、结构表页、图 A1/表 A2 页：`docs/screenshots/course_report_page_01.png`、`course_report_page_10.png`、`course_report_page_17.png`；完整 PDF 副本 `artifacts/restricted_checks/COURSE_DESIGN_REPORT_libreoffice.pdf`（2,911,329 bytes，SHA-256 `d2cd0f97b9aba381672774419b234c692f9baead95e385c4378bb90d9dc58c67`）。
 - 如实说明：本机没有 Microsoft Word，未在 Word 中核对分页；DOCX 的 `docProps/app.xml` 已去除模板默认的 `Microsoft Macintosh Word` / `<Pages>1</Pages>`，元数据为 `python-docx`。
 
 ## 10. GitHub 仓库网页视觉渲染
@@ -128,3 +128,4 @@ ROSE_ENGINE=/mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/
 - `scripts/build_dist.py` 与 `scripts/run_dist_pipeline.py`：本轮未重跑（两套仓库外成品系统之前已构建并验收 11/11，记录在 `docs/DIST_DELIVERY.md`、`artifacts/dist/dist_status.json`）。
 - 现场答辩与教师填写附录：属于课程现场环节，不适用自动验证。
 - Microsoft Word 中的分页核对：本机无 Word，已用 LibreOffice 26.2.7.3 渲染 39 页替代验证。
+- 已知非阻断观察（R-19）：当临时目录完全不可用时，`rose_engine test-ds` 在 `rose_run_test_ds` 顶部返回 `ROSE_ERR_IO`（退出码 2），该早退路径不打印错误文本（stdout/stderr 均为空）；`trace-one` 与 `graph-analyze` 会输出明确的 `ROSE_ERR_IO` JSON。正常临时目录（包括 Windows 普通用户 `%TEMP%`）不受影响。

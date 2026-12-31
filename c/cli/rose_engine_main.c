@@ -15,6 +15,7 @@
 
 #include "rose_bank.h"
 #include "rose_balltree.h"
+#include "rose_cm_csv.h"
 #include "rose_engine.h"
 #include "rose_graph.h"
 #include "rose_hash.h"
@@ -74,40 +75,70 @@ static int has_flag(int argc, char **argv, const char *name) {
 }
 
 static int parse_u32(const char *s, uint32_t *out) {
-    char *end = NULL;
-    unsigned long v;
+    const char *p;
+    unsigned long long v = 0;
     if (s == NULL || *s == '\0') {
         return 0;
     }
-    errno = 0;
-    v = strtoul(s, &end, 10);
-    if (errno != 0 || end == s || *end != '\0' || v > 0xfffffffful) {
-        return 0;
+    /* Strict decimal: digits only, no leading whitespace or '+', no overflow. */
+    for (p = s; *p != '\0'; ++p) {
+        if (*p < '0' || *p > '9') {
+            return 0;
+        }
+        v = v * 10ull + (unsigned long long)(*p - '0');
+        if (v > 0xffffffffull) {
+            return 0;
+        }
     }
     *out = (uint32_t)v;
     return 1;
 }
 
 static int parse_int(const char *s, int *out) {
-    char *end = NULL;
-    long v;
+    const char *p = s;
+    long long v = 0;
+    int neg = 0;
     if (s == NULL || *s == '\0') {
         return 0;
     }
-    errno = 0;
-    v = strtol(s, &end, 10);
-    if (errno != 0 || end == s || *end != '\0') {
+    if (*p == '-') {
+        neg = 1;
+        ++p;
+    }
+    if (*p == '\0') {
         return 0;
     }
-    *out = (int)v;
+    for (; *p != '\0'; ++p) {
+        if (*p < '0' || *p > '9') {
+            return 0;
+        }
+        v = v * 10 + (long long)(*p - '0');
+        if (v > 2147483648ll) {
+            return 0;
+        }
+    }
+    if (!neg && v > 2147483647ll) {
+        return 0;
+    }
+    *out = (int)(neg ? -v : v);
     return 1;
 }
 
 static int parse_double_str(const char *s, double *out) {
     char *end = NULL;
     double v;
+    const char *p;
     if (s == NULL || *s == '\0') {
         return 0;
+    }
+    /* Reject whitespace, hex floats (0x...) and a leading '+'. */
+    if (*s == '+') {
+        return 0;
+    }
+    for (p = s; *p != '\0'; ++p) {
+        if (*p == ' ' || *p == '\t' || *p == '\n' || *p == '\r' || *p == 'x' || *p == 'X') {
+            return 0;
+        }
     }
     errno = 0;
     v = strtod(s, &end);
@@ -341,41 +372,57 @@ static int cmd_fit_scaler(int argc, char **argv) {
 /* select-k                                                                   */
 /* ------------------------------------------------------------------------- */
 static int split_csv_u32(const char *s, uint32_t *out, int max_n) {
-    char buf[512];
-    char *tok;
+    const char *p = s;
     int n = 0;
-    if (s == NULL || strlen(s) >= sizeof(buf)) {
-        return 0;
+    if (s == NULL || *s == '\0') {
+        return -1;
     }
-    strcpy(buf, s);
-    tok = strtok(buf, ",");
-    while (tok != NULL && n < max_n) {
+    for (;;) {
+        const char *comma = strchr(p, ',');
+        size_t len = comma != NULL ? (size_t)(comma - p) : strlen(p);
+        char tok[32];
         uint32_t v;
+        if (len == 0 || len >= sizeof(tok) || n >= max_n) {
+            return -1; /* empty token, token too long or more than max_n items */
+        }
+        memcpy(tok, p, len);
+        tok[len] = '\0';
         if (!parse_u32(tok, &v)) {
-            return 0;
+            return -1;
         }
         out[n++] = v;
-        tok = strtok(NULL, ",");
+        if (comma == NULL) {
+            break;
+        }
+        p = comma + 1;
     }
     return n;
 }
 
 static int split_csv_double(const char *s, double *out, int max_n) {
-    char buf[512];
-    char *tok;
+    const char *p = s;
     int n = 0;
-    if (s == NULL || strlen(s) >= sizeof(buf)) {
-        return 0;
+    if (s == NULL || *s == '\0') {
+        return -1;
     }
-    strcpy(buf, s);
-    tok = strtok(buf, ",");
-    while (tok != NULL && n < max_n) {
+    for (;;) {
+        const char *comma = strchr(p, ',');
+        size_t len = comma != NULL ? (size_t)(comma - p) : strlen(p);
+        char tok[64];
         double v;
+        if (len == 0 || len >= sizeof(tok) || n >= max_n) {
+            return -1;
+        }
+        memcpy(tok, p, len);
+        tok[len] = '\0';
         if (!parse_double_str(tok, &v)) {
-            return 0;
+            return -1;
         }
         out[n++] = v;
-        tok = strtok(NULL, ",");
+        if (comma == NULL) {
+            break;
+        }
+        p = comma + 1;
     }
     return n;
 }
@@ -655,20 +702,28 @@ static int cmd_verify_equiv(int argc, char **argv) {
         return print_error("verify-equiv", ROSE_ERR_INVALID_ARG, "invalid --split");
     }
     {
-        char buf[256];
-        char *tok;
-        if (strlen(modes_str) >= sizeof(buf)) {
-            return print_error("verify-equiv", ROSE_ERR_INVALID_ARG, "too many modes");
+        const char *p = modes_str;
+        if (modes_str == NULL || *modes_str == '\0') {
+            return print_error("verify-equiv", ROSE_ERR_INVALID_ARG, "invalid --modes list");
         }
-        strcpy(buf, modes_str);
-        tok = strtok(buf, ",");
-        while (tok != NULL && nmodes < 4) {
+        for (;;) {
+            const char *comma = strchr(p, ',');
+            size_t len = comma != NULL ? (size_t)(comma - p) : strlen(p);
+            char tok[32];
             RoseRetrievalMode m;
+            if (len == 0 || len >= sizeof(tok) || nmodes >= 4) {
+                return print_error("verify-equiv", ROSE_ERR_INVALID_ARG, "invalid --modes list");
+            }
+            memcpy(tok, p, len);
+            tok[len] = '\0';
             if (!parse_mode(tok, &m)) {
                 return print_error("verify-equiv", ROSE_ERR_INVALID_ARG, "invalid --modes entry");
             }
             modes[nmodes++] = m;
-            tok = strtok(NULL, ",");
+            if (comma == NULL) {
+                break;
+            }
+            p = comma + 1;
         }
     }
     if (nmodes < 2) {
@@ -696,10 +751,45 @@ static int cmd_verify_equiv(int argc, char **argv) {
         return print_error("verify-equiv", ROSE_ERR_EMPTY_INDEX, "no samples for requested split");
     }
     preds = (ModePrediction **)calloc((size_t)nmodes, sizeof(ModePrediction *));
+    if (preds == NULL) {
+        free(query_rows);
+        rose_engine_free(eng);
+        return print_error("verify-equiv", ROSE_ERR_OUT_OF_MEMORY, "out of memory");
+    }
     for (mi = 0; mi < (uint32_t)nmodes; ++mi) {
         preds[mi] = (ModePrediction *)calloc(nq, sizeof(ModePrediction));
+        if (preds[mi] == NULL) {
+            for (uint32_t mj = 0; mj <= mi; ++mj) {
+                if (preds[mj] == NULL) {
+                    continue;
+                }
+                for (i = 0; i < nq; ++i) {
+                    free(preds[mj][i].neighbors);
+                }
+                free(preds[mj]);
+            }
+            free(preds);
+            free(query_rows);
+            rose_engine_free(eng);
+            return print_error("verify-equiv", ROSE_ERR_OUT_OF_MEMORY, "out of memory");
+        }
         for (i = 0; i < nq; ++i) {
             preds[mi][i].neighbors = (HeapItem *)calloc(k, sizeof(HeapItem));
+            if (preds[mi][i].neighbors == NULL) {
+                for (uint32_t mj = 0; mj <= mi; ++mj) {
+                    if (preds[mj] == NULL) {
+                        continue;
+                    }
+                    for (uint32_t qj = 0; qj < nq; ++qj) {
+                        free(preds[mj][qj].neighbors);
+                    }
+                    free(preds[mj]);
+                }
+                free(preds);
+                free(query_rows);
+                rose_engine_free(eng);
+                return print_error("verify-equiv", ROSE_ERR_OUT_OF_MEMORY, "out of memory");
+            }
         }
     }
     for (mi = 0; mi < (uint32_t)nmodes; ++mi) {
@@ -2401,6 +2491,107 @@ static int cmd_graph_analyze(int argc, char **argv) {
 }
 
 /* ------------------------------------------------------------------------- */
+/* cm-from-csv                                                                 */
+/* ------------------------------------------------------------------------- */
+static int cmd_cm_from_csv(int argc, char **argv) {
+    const char *pred_csv = get_arg(argc, argv, "--pred-csv", NULL);
+    const char *cm_out = get_arg(argc, argv, "--cm-out", NULL);
+    const char *mis_out = get_arg(argc, argv, "--mis-out", NULL);
+    const char *filter_str = get_arg(argc, argv, "--filter-pair", NULL);
+    int cm[ROSE_NUM_CLASSES][ROSE_NUM_CLASSES];
+    uint32_t valid = 0, bad = 0;
+    uint32_t *sids = NULL;
+    int8_t *trues = NULL;
+    int8_t *preds = NULL;
+    int st, n_mis = 0, fu = -1, fv = -1, matched = 0;
+    if (pred_csv == NULL || cm_out == NULL) {
+        return print_error("cm-from-csv", ROSE_ERR_INVALID_ARG,
+                            "required: --pred-csv <CSV> --cm-out <CSV>");
+    }
+    if (filter_str != NULL) {
+        char fbuf[64];
+        char *comma;
+        if (strlen(filter_str) >= sizeof(fbuf)) {
+            return print_error("cm-from-csv", ROSE_ERR_INVALID_ARG, "invalid --filter-pair");
+        }
+        strcpy(fbuf, filter_str);
+        comma = strchr(fbuf, ',');
+        if (comma == NULL) {
+            return print_error("cm-from-csv", ROSE_ERR_INVALID_ARG, "invalid --filter-pair (use u,v)");
+        }
+        *comma = '\0';
+        if (!parse_int(fbuf, &fu) || !parse_int(comma + 1, &fv) || fu < 0 || fu >= (int)ROSE_NUM_CLASSES ||
+            fv < 0 || fv >= (int)ROSE_NUM_CLASSES) {
+            return print_error("cm-from-csv", ROSE_ERR_INVALID_ARG, "invalid --filter-pair range");
+        }
+    }
+    st = cm_from_pred_csv(pred_csv, cm, &valid, &bad, &sids, &trues, &preds);
+    if (st != ROSE_OK) {
+        return print_error("cm-from-csv", st, "failed to read predictions CSV");
+    }
+    st = cm_export_csv(cm, cm_out);
+    if (st != ROSE_OK) {
+        free(sids);
+        free(trues);
+        free(preds);
+        return print_error("cm-from-csv", st, "cannot write --cm-out");
+    }
+    if (mis_out != NULL) {
+        n_mis = cm_write_misclassified_csv(mis_out, sids, trues, preds, valid);
+        if (n_mis < 0) {
+            free(sids);
+            free(trues);
+            free(preds);
+            return print_error("cm-from-csv", n_mis, "cannot write --mis-out");
+        }
+    }
+    if (fu >= 0) {
+        for (uint32_t i = 0; i < valid; ++i) {
+            if ((int)trues[i] == fu && (int)preds[i] == fv) {
+                matched += 1;
+            }
+        }
+    }
+    printf("{\"command\":\"cm-from-csv\",\"ok\":%s,\"status\":%d,\"pred_csv\":",
+           bad == 0 ? "true" : "false", bad == 0 ? 0 : ROSE_ERR_BAD_FORMAT);
+    rose_json_write_string(stdout, pred_csv);
+    printf(",\"cm_csv\":");
+    rose_json_write_string(stdout, cm_out);
+    printf(",\"mis_csv\":");
+    if (mis_out != NULL) {
+        rose_json_write_string(stdout, mis_out);
+    } else {
+        fputs("null", stdout);
+    }
+    printf(",\"valid_rows\":%u,\"bad_rows\":%u,\"total\":%d,\"correct\":%d,\"accuracy\":%.17g,\"misclassified\":%d",
+           valid, bad, cm_total(cm), cm_correct(cm), cm_accuracy(cm), cm_total(cm) - cm_correct(cm));
+    if (fu >= 0) {
+        printf(",\"filter_pair\":{\"true_label\":%d,\"pred_label\":%d,\"matched\":%d,\"sample_ids\":[",
+               fu, fv, matched);
+        {
+            int first = 1;
+            for (uint32_t i = 0; i < valid; ++i) {
+                if ((int)trues[i] == fu && (int)preds[i] == fv) {
+                    if (!first) {
+                        fputs(",", stdout);
+                    }
+                    first = 0;
+                    printf("%u", sids[i]);
+                }
+            }
+        }
+        fputs("]}", stdout);
+    } else {
+        fputs(",\"filter_pair\":null", stdout);
+    }
+    fputs("}\n", stdout);
+    free(sids);
+    free(trues);
+    free(preds);
+    return bad == 0 ? 0 : ROSE_ERR_BAD_FORMAT;
+}
+
+/* ------------------------------------------------------------------------- */
 /* Usage                                                                       */
 /* ------------------------------------------------------------------------- */
 static void print_usage(void) {
@@ -2417,6 +2608,7 @@ static void print_usage(void) {
     printf("  trace-one --bank <BANK> --sample-id <ID> --k <K> --beta <B> --mode <MODE> --out <TRACE_JSON> [--scaler <SCALER>] [--leaf-size 16]\n");
     printf("  dump-vec --bank <BANK> --sample-id <ID> --lookup <hash|scan>\n");
     printf("  graph-analyze --cm-csv <CM_CSV> --out <GRAPH_JSON>\n");
+    printf("  cm-from-csv --pred-csv <PRED_CSV> --cm-out <CM_CSV> [--mis-out <MIS_CSV>] [--filter-pair u,v]\n");
     printf("  version | help\n");
 }
 
@@ -2471,6 +2663,9 @@ int main(int argc, char **argv) {
     }
     if (strcmp(argv[1], "graph-analyze") == 0) {
         return cmd_graph_analyze(argc, argv);
+    }
+    if (strcmp(argv[1], "cm-from-csv") == 0) {
+        return cmd_cm_from_csv(argc, argv);
     }
     {
         char msg[256];

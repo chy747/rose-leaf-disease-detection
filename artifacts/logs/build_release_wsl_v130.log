@@ -1,0 +1,54 @@
+{
+  "schema": "rose_detect.release_manifest.v1",
+  "platform": "linux",
+  "repo_root": "/mnt/c/Users/13998/OneDrive/Desktop/123",
+  "engine": "/mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/rose_engine",
+  "compiled": true,
+  "engine_checks": {
+    "version": {
+      "passed": true,
+      "exit_code": 0,
+      "stdout_file": "artifacts/release/acceptance/linux_version.json"
+    },
+    "test_ds": {
+      "passed": true,
+      "exit_code": 0,
+      "stdout_file": "artifacts/release/acceptance/linux_test_ds.json"
+    },
+    "test_ae": {
+      "passed": true,
+      "exit_code": 0,
+      "stdout_file": "artifacts/release/acceptance/linux_test_ae.json"
+    },
+    "test_ae_edist1_5": {
+      "passed": true,
+      "exit_code": 0,
+      "stdout_file": "artifacts/release/acceptance/linux_test_ae_edist1_5.json"
+    }
+  },
+  "release_acceptance": {
+    "passed": true,
+    "passed_count": 11,
+    "total": 11,
+    "failed_count": 0,
+    "timestamp": "2027-01-01 04:14:58",
+    "report_path": "artifacts/release/acceptance/acceptance_report.json",
+    "executed_this_run": true
+  },
+  "predict_one": {
+    "pred_label": 0,
+    "pred_zh": "黑斑病",
+    "compare_modes_equivalence": "PASS (0 diffs)",
+    "top1_sample_id": 22,
+    "top1_dist": 0.010224860661579295,
+    "out_json": "artifacts/release/predict_one/pred_one.json",
+    "trace_json": "artifacts/release/predict_one/trace_one.json",
+    "figure": "artifacts/release/predict_one/fig3_single_prediction.png",
+    "image": "/mnt/c/Users/13998/OneDrive/Desktop/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (14).jpg",
+    "compare_modes_equivalent": true,
+    "compare_modes_differences": 0,
+    "executed_this_run": true
+  },
+  "manifest": "artifacts/release/RELEASE_MANIFEST.json",
+  "failures": []
+}

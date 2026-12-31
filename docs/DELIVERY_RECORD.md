@@ -243,3 +243,12 @@
 | v1.2.0 对比改进（PR #5 / Release v1.2.0-course） | 对标 `MSZ047/datastructure`（`6afe21c`）：新增零依赖 Windows 免编译演示包（6 个 bat 全部 EXIT_CODE=0）、`docs/DEFENSE_QA_GUIDE.md`、`docs/PPT_OUTLINE.md`、`docs/MAINLINE.md`、`docs/COMPARISON_REPORT.md`；课程设计报告新增 7.6 节并重建 DOCX（200 段/41 表/9 图，SHA `b865cd32…`）；dashboard 重建（11,526,155 B，SHA `698a8acb…`）；42/42 课程验收 PASS | `docs/COMPARISON_REPORT.md`、`artifacts/logs/` |
 | v1.2.0 测试与包校验 | `pytest`：134 passed, 68 subtests；`rose-release-1.2.0-win-x64.zip`（3,200,114 B，SHA `6f52a6d0…`）、`rose-release-1.2.0-linux-x64.tar.gz`（3,194,313 B，SHA `36a0fd11…`）、`rose-demo-win64-1.2.0.zip`（8,870,194 B，SHA `70c63372…`）；解包 SHA256SUMS 全 OK，双端 `test-ds` 34/34 | `artifacts/release/packages/PACKAGES.json` |
 | 仓库源码同步 | PR #4 与 PR #5 合并入 `main`（合并后 main 上可核对全部改动） | GitHub 仓库 |
+
+## 5. v1.3.0 代码级对比与改进记录
+
+| 项 | 结果 | 证据 |
+| --- | --- | --- |
+| 代码级对比报告 | 逐模块对比算法/数据结构/框架/错误处理，带 `文件:行号` 证据 | `docs/CODE_LEVEL_COMPARISON.md` |
+| 代码级修复 | CLI 严格解析（数字/CSV 列表/`--modes`）；特征库/哈希/桶数溢出守卫；`verify-equiv` 分配判空；新增 `cm-from-csv` 子命令与 `rose_cm_csv` 模块；CMake CTest 4 目标；`.github/workflows/ci.yml`；`c/tests/test_rose_cm_csv.c` | `c/cli/rose_engine_main.c`、`c/src/rose_cm_csv.c`、`CMakeLists.txt`、`.github/workflows/ci.yml` |
+| 测试与构建 | WSL CMake Release/ASan `ctest` 均 4/4；Windows `build.ps1` 成功、`test-ds` 34/34；`pytest` 140 passed, 68 subtests；`cm-from-csv` 真实输出 490/489/99.7959% | `tests/test_code_level_fixes.py`、`artifacts/logs/` |
+| 发布 | PR #6 合并入 `main`；Release `v1.3.0-course`（win zip / linux tar.gz / demo zip） | GitHub 仓库 |

@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, "feat/**", "fix/**" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  c11-ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure & build (Release)
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
+      - name: Run CTest (Release)
+        run: ctest --test-dir build --output-on-failure
+      - name: Smoke test
+        run: ./build/rose_engine version
+      - name: Configure & build (ASan + UBSan)
+        run: cmake -S . -B build-asan -DCMAKE_BUILD_TYPE=Debug -DROSE_SANITIZE=ON && cmake --build build-asan -j
+      - name: Run CTest (ASan + UBSan)
+        run: ctest --test-dir build-asan --output-on-failure

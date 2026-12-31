@@ -6,7 +6,7 @@
 
 | 组成 | 路径 | 说明 |
 | --- | --- | --- |
-| C11 引擎 | `c/src/*.c` + `c/cli/rose_engine_main.c` → `rose_engine(.exe)` | 14 个子命令全部真实实现 |
+| C11 引擎 | `c/src/*.c` + `c/cli/rose_engine_main.c` → `rose_engine(.exe)` | 15 个子命令全部真实实现 |
 | Python 编排 | `rose_detect/` | 数据治理、特征提取、训练、评测、报告、控制台 |
 | 离线控制台 | `rose_detect/console.py` + `console_ui.py` | 纯标准库 HTTP 服务 + 离线中文单页 |
 | 数据与特征资产 | `artifacts/` | 清单、特征库、scaler、模型权重、验收与报告产物 |
@@ -16,7 +16,7 @@
 
 ## 2. 引擎子命令（全部真实实现）
 
-`test-ds`、`test-ae`、`fit-scaler`、`select-k`、`verify-equiv`、`predict-one`、`predict-batch`、`bench`、`trace-one`、`dump-vec`、`graph-analyze`、`version`、`help`。
+`test-ds`、`test-ae`、`fit-scaler`、`select-k`、`verify-equiv`、`predict-one`、`predict-batch`、`bench`、`trace-one`、`dump-vec`、`graph-analyze`、`cm-from-csv`、`version`、`help`。
 
 ## 3. 权威目录与辅助目录
 
@@ -27,7 +27,8 @@
 ## 4. 交付校验（发布前必跑）
 
 ```powershell
-python -m pytest tests -q -p no:cacheprovider        # 全量回归（134 项）
+python -m pytest tests -q -p no:cacheprovider        # 全量回归（140 项）
+cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure   # C11 CTest（4 项）
 python -B scripts\build_release.py                  # 引擎 + 11 项验收
 python -B scripts\build_dist.py --dist-dir <DIST> --runtime-python <DIST>\.venv\Scripts\python.exe --pretrained-cache <CACHE>
 python -B scripts\build_demo_package.py             # 免编译演示包
@@ -37,6 +38,6 @@ python -B scripts\build_course_report_docx.py       # 课程设计报告 docx
 
 ## 5. 版本与发布约定
 
-- 版本号：`rose_detect/__init__.py` 的 `__version__`（当前 1.2.0）。
+- 版本号：`rose_detect/__init__.py` 的 `__version__`（当前 1.3.0）。
 - Release tag：`vX.Y.Z-course`；资产为 `rose-release-X.Y.Z-win-x64.zip`、`rose-release-X.Y.Z-linux-x64.tar.gz` 与 `rose-demo-win64-X.Y.Z.zip`。
 - 每个 Release 的 `RELEASE_MANIFEST.json`、`acceptance/` 与 `SHA256SUMS.txt` 随包提供，下载后可离线核对。

@@ -131,6 +131,10 @@ def build_bats(query_rel: str) -> Dict[str, bytes]:
             f'"%~dp0rose_engine.exe" predict-batch --bank "{bank}" --split test --k 1 --beta 0.0 --mode balltree --scaler "{scaler}" --out-pred "%~dp0out_pred.csv" --out-cm "%~dp0out_cm.csv"',
             f'"%~dp0rose_engine.exe" graph-analyze --cm-csv "%~dp0out_cm.csv" --out "%~dp0out_graph.json"',
         ]),
+        "07_cm_from_csv.bat": _bat([
+            f'"%~dp0rose_engine.exe" predict-batch --bank "{bank}" --split test --k 1 --beta 0.0 --mode balltree --scaler "{scaler}" --out-pred "%~dp0out_pred.csv" --out-cm "%~dp0out_cm.csv"',
+            f'"%~dp0rose_engine.exe" cm-from-csv --pred-csv "%~dp0out_pred.csv" --cm-out "%~dp0out_cm_from_csv.csv" --mis-out "%~dp0out_mis.csv" --filter-pair 4,3',
+        ]),
     }
 
 
@@ -162,6 +166,7 @@ def _readme_text(version: str, rows: List[int], bank: Dict[str, Any]) -> str:
         "04_predict_one.bat     单查询向量预测 + 三模式等价核验（compare-modes），输出 pred_label 与 neighbors",
         "05_verify_equiv.bat    linear/balltree/fullsort 三模式全测试集等价门禁：equivalent=true",
         "06_graph_analyze.bat   由混淆矩阵构建 ConfusionGraph 并输出 out_graph.json",
+        "07_cm_from_csv.bat     由逐图预测 CSV 重建混淆矩阵（cm-from-csv）：out_cm_from_csv.csv / out_mis.csv，筛对 (4,3) 命中 sample 2423",
         "",
         "【查询向量说明】",
         *q_lines,

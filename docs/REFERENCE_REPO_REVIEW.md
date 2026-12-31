@@ -51,3 +51,13 @@ grep -nE "def test_|class Test" tests/test_integration.py
 1. 已完整检查该目录（含 README、README_CHY、CONTRACTS_CHY、C11 核心头文件、Python 堆/哈希/特征/报告/绘图、集成测试和 CI）。
 2. 该仓库是另一组同学/另一个 agent 的独立课程设计实现，二进制协议（`RFEAT001`）、划分清单、特征维度和测试体系与本仓库不同；其所有模块在本仓库都有功能等价或更强的对应实现，**未复制或合入其代码**。
 3. 唯一可借鉴的工程化点是 `.github/workflows/ci.yml` 的双平台 C11 CMake 冒烟；本机已实际验证对应的 Windows/WSL CMake 构建命令（见 `docs/RESTRICTED_ITEMS_VERIFICATION.md` 第 1、2 节），未添加 GitHub Actions 工作流以免引入未在 GitHub 托管环境中验证的配置。
+
+---
+
+## 5. 2027-01-01 复对比（commit `6afe21c`）
+
+在 v1.2.0 迭代中对该仓库最新 `main`（`6afe21c49994c917303d2ddad166f62272373559`）与其 Release（`v0.2-data`、`rose_demo_win64.zip`）重新做了完整对比，详见 [COMPARISON_REPORT.md](COMPARISON_REPORT.md)。本轮结论与采纳项：
+
+- 本仓库引擎 14 个子命令已覆盖对方全部（并多 `fit-scaler` / `trace-one`），不复制对方代码。
+- 采纳的交付物改进：零依赖 Windows 免编译演示包（`scripts/build_demo_package.py`）、`docs/DEFENSE_QA_GUIDE.md`、`docs/PPT_OUTLINE.md`、`docs/MAINLINE.md`。
+- 未采纳：对方 Line A/Line B 双线说明、PPTX 自动生成、48 项自测拆分（理由见对比报告 §4）。

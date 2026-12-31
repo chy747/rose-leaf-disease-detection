@@ -1,0 +1,10 @@
+[build_dist] repo=C:\Users\13998\OneDrive\Desktop\123
+[build_dist] dist=C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win
+[build_dist] runtime_python=C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win\.venv\Scripts\python.exe
+[build_dist] compiled C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win\engine\rose_engine.exe (exit 0)
+[build_dist] copied package: 21 files
+[build_dist] sitecustomize: C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win\.venv\Lib\site-packages\sitecustomize.py
+[build_dist] copied pretrained weights: C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win\cache\torch\hub\checkpoints\convnext_tiny-983f1562.pth
+[build_dist] self-check passed: True
+[build_dist] wrote C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win\dist_manifest.json (7478 bytes)
+{"ok": true, "dist_dir": "C:\\Users\\13998\\OneDrive\\Desktop\\rose-detect-dist-win", "engine": "C:\\Users\\13998\\OneDrive\\Desktop\\rose-detect-dist-win\\engine\\rose_engine.exe", "engine_sha256": "61b45c4a4e2a0573b86bfc1167d9ea3ced7f9c63f3338ce69a66a59fdb013904", "package_files": 21, "launcher": "C:\\Users\\13998\\OneDrive\\Desktop\\rose-detect-dist-win\\rose-detect.cmd", "console_launcher": "C:\\Users\\13998\\OneDrive\\Desktop\\rose-detect-dist-win\\rose-console.cmd", "self_checks_passed": true, "manifest": "C:\\Users\\13998\\OneDrive\\Desktop\\rose-detect-dist-win\\dist_manifest.json"}

@@ -281,7 +281,7 @@ C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win\rose-console.cmd
 │   ├── preflight.py               # 运行环境预检（缺依赖时阻止启动并打印可复制的安装命令）
 │   ├── cli.py / __main__.py       # 9 个业务子命令 + console + preflight 统一入口
 ├── tests/                         # Python 单元/集成测试（data_governance 12 / traditional 16 / encoder 7 /
-│                                    #   plots 15 / cli_smoke 9 / report 8 / artifacts_integrity 7 / console 12 / preflight 10 / review_fixes 36 = 132 项）
+│                                    #   plots 15 / cli_smoke 9 / report 8 / artifacts_integrity 7 / console 12 / preflight 10 / review_fixes 36 / demo_package 2 = 134 项）
 ├── scripts/
 │   ├── build.ps1 / build.sh       # Windows MinGW / Linux-WSL 构建
 │   ├── eval_improvements.py       # 叶容量扫描 + TTA/跨轨融合探针
@@ -292,10 +292,13 @@ C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win\rose-console.cmd
 │   ├── build_dist_status.py       # 汇总 Windows/WSL dist 状态到 artifacts/dist/dist_status.json
 │   ├── build_report.py            # 生成 artifacts/report/dashboard.html
 │   ├── acceptance_check.py        # SPEC 11.2 自动验收矩阵
+│   ├── build_demo_package.py      # 零依赖 Windows 免编译演示包（引擎 + 特征库 + bat + 校验和）
+│   ├── build_course_report_docx.py  # 课程设计报告 Markdown -> DOCX
 │   └── reproduce_all.ps1          # 一键全流程复现
 ├── docs/                           # SPEC.md（甲方原始规格书，未改动）/ CRITIC_REPORT.md /
 │                                    #   OPTIMIZATION_REPORT.md / CRITIC_REPORT_OPTIMIZATION.md /
-│                                    #   DIST_DELIVERY.md / DELIVERY_RECORD.md / research/01…05
+│                                    #   DIST_DELIVERY.md / DELIVERY_RECORD.md / research/01…05 /
+│                                    #   DEFENSE_QA_GUIDE.md / PPT_OUTLINE.md / MAINLINE.md / COMPARISON_REPORT.md
 ├── build/rose_engine.exe          # Windows 已编译原生引擎
 └── artifacts/                     # 全部真实产物（见下文索引）
     ├── work_data/                 # manifest / excluded_audit / accounting / variant_diff / demo_samples(25)
@@ -765,11 +768,12 @@ python tests\test_artifacts_integrity.py  # Ran 7 tests ... OK (EXIT_CODE=0)
 python tests\test_console.py           # Ran 12 tests ... OK (EXIT_CODE=0)
 python tests\test_preflight.py         # Ran 10 tests ... OK (EXIT_CODE=0)
 python tests\test_review_fixes.py      # Ran 36 tests ... OK (EXIT_CODE=0)
+python tests\test_demo_package.py      # Ran 2 tests ... OK (EXIT_CODE=0)
 .\build\rose_engine.exe test-ds        # 34 passed, 0 failed
 .\build\rose_engine.exe test-ae --e-dist 2.0 --trace
 ```
 
-共 **132** 项 Python 测试（12 + 16 + 7 + 15 + 9 + 8 + 7 + 12 + 10 + 36；实测 `python -m pytest tests -q`：132 passed, 68 subtests passed）。完整测试日志：[artifacts/logs/python_tests.log](artifacts/logs/python_tests.log)、`artifacts/logs/test_cli_smoke.log`、`artifacts/logs/test_report.log`、`artifacts/logs/test_artifacts_integrity.log`、`artifacts/logs/test_console.log`。
+共 **134** 项 Python 测试（12 + 16 + 7 + 15 + 9 + 8 + 7 + 12 + 10 + 36 + 2；实测 `python -m pytest tests -q`：134 passed, 68 subtests passed）。完整测试日志：[artifacts/logs/python_tests.log](artifacts/logs/python_tests.log)、`artifacts/logs/test_cli_smoke.log`、`artifacts/logs/test_report.log`、`artifacts/logs/test_artifacts_integrity.log`、`artifacts/logs/test_console.log`。
 
 ### 11.2 自动验收矩阵（SPEC 11.2，11/11 PASS）
 
@@ -890,4 +894,21 @@ python tests\test_review_fixes.py      # Ran 36 tests ... OK (EXIT_CODE=0)
 | P3-2 | 前端 500 错误脱敏（屏蔽本机家目录路径、截断 800 字） | `console.py _sanitize_error_text` |
 | P3-3 | 非回环绑定启动时打印无鉴权警告；`_guard` 对非环回 bind 仅放行 localhost/IP 字面量 | `console.py console_main / _guard`、`cli.py` |
 | P3-4 | 前端插值统一 `esc()`、CSP 与 X-Frame-Options/Referrer-Policy 头 | `console_ui.py`、`console.py` |
+
+---
+
+## 16. v1.2.0 对比改进摘要（对标 MSZ047/datastructure）
+
+对比对象与证据详见 [docs/COMPARISON_REPORT.md](docs/COMPARISON_REPORT.md)。结论：本项目在引擎能力（14 子命令覆盖对方全部）、工程化（离线控制台 + 环境预检三档 + 双端 dist）与测试验收上已强于对方；差距集中在交付物形态，本轮补齐：
+
+| 改进 | 交付物 | 验证 |
+| --- | --- | --- |
+| Windows 免编译演示包（零依赖，对标 `rose_demo_win64.zip`） | `scripts/build_demo_package.py` → `artifacts/release/packages/rose-demo-win64-<ver>.zip`：`rose_engine.exe` + 256 维特征库 + scaler + 3 个 TEST 查询向量（`ROSEQRY1`）+ `01_test_ds.bat`~`06_graph_analyze.bat` + `使用说明_看这里.txt` + `SHA256SUMS.txt` | 解压后 6 个 bat 全部 `EXIT_CODE=0`（test-ds 34/34、predict-batch 489/490、predict-one 黑斑病、verify-equiv 0 differences、graph-analyze 守恒 ok）；`tests/test_demo_package.py` 2 项通过 |
+| 答辩必背与现场改参指南 | `docs/DEFENSE_QA_GUIDE.md`（16 题 + 现场命令 + 40 分钟流程 + 数据绑定） | 数字绑定 `artifacts/` 真实产物 |
+| 答辩 PPT 大纲 | `docs/PPT_OUTLINE.md`（10 页 + 演示清单 + 数据绑定 + 备份检查表） | 同上 |
+| 正式交付主线说明 | `docs/MAINLINE.md`（权威/辅助目录、子命令、发布校验、版本约定） | 与目录结构一致 |
+| 对比报告 | `docs/COMPARISON_REPORT.md`（源码 + release 资产逐项对比、改进落地、未采纳理由） | 证据可复核 |
+| 实验报告更新 | `docs/COURSE_DESIGN_REPORT.md` 新增 7.6 节；重新生成 `COURSE_DESIGN_REPORT.docx`；重建 `artifacts/report/dashboard.html` | `build_course_report_docx.py` / `build_report.py` 执行成功 |
+
+发布：PR #5 + Release `v1.2.0-course`（含 `rose-release-1.2.0-win-x64.zip`、`rose-release-1.2.0-linux-x64.tar.gz` 与 `rose-demo-win64-1.2.0.zip`）。
 

@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "version": "1.2.0",
+  "path": "C:\\Users\\13998\\OneDrive\\Desktop\\123\\artifacts\\release\\packages\\rose-demo-win64-1.2.0.zip",
+  "bytes": 8870194,
+  "sha256": "70c633723cab2c529edd084ea6a0264ccf417e7891f70d73ed003e3f7be9c570",
+  "entries": [
+    "01_test_ds.bat",
+    "02_test_ae.bat",
+    "03_predict_batch.bat",
+    "04_predict_one.bat",
+    "05_verify_equiv.bat",
+    "06_graph_analyze.bat",
+    "SHA256SUMS.txt",
+    "VERSION_INFO.txt",
+    "artifacts/features_deep_trained256.bin",
+    "artifacts/validate/scaler.bin",
+    "queries/q_00006.bin",
+    "queries/q_00007.bin",
+    "queries/q_00011.bin",
+    "queries/queries_index.csv",
+    "rose_engine.exe",
+    "使用说明_看这里.txt"
+  ],
+  "query_files": [
+    "queries/q_00006.bin",
+    "queries/q_00007.bin",
+    "queries/q_00011.bin"
+  ]
+}

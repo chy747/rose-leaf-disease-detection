@@ -1,15 +1,15 @@
 COMMAND=bash /mnt/c/Users/13998/OneDrive/Desktop/123/scripts/build.sh /mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/rose_engine
 CWD=/mnt/c/Users/13998/OneDrive/Desktop/123
 ENV_OVERRIDES=(none)
-TIMESTAMP_START=2027-01-01 00:22:23 +0800
-TIMESTAMP_END=2027-01-01 00:22:27 +0800
+TIMESTAMP_START=2027-01-01 02:53:24 +0800
+TIMESTAMP_END=2027-01-01 02:53:30 +0800
 EXIT_CODE=0
 STDOUT_BYTES=2866
 STDERR_BYTES=0
 ----- STDOUT -----
 ========================================================================
 玫瑰花叶病虫害检测系统 · 运行环境预检
-时间 2027-01-01 00:22:23　平台 linux　档位 build
+时间 2027-01-01 02:53:24　平台 linux　档位 build
 Python 3.13.7　/home/chy/pwnenv/bin/python3
 ========================================================================
 [OK]       Python 解释器版本（必需）

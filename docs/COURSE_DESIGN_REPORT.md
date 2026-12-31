@@ -787,6 +787,36 @@ EXIT_CODE=0
 | 观察球树不变量 | 插入 sample 7 后结点数 7→9、叶 4 变为内部结点 | 分区完备、双边环形包围、叶容量约束（除 r_max≤1e-12 退化情形）均保持 | `c/src/rose_balltree.c::bt_verify_invariants`；`artifacts/evidence/c11_test_ds.json` |
 | 检查数据账目 | 任意类别均满足“实收−排除＝训练＋验证＋测试” | 总数 2,458−5＝2,453；仅训练集增强 6,868；VAL/TEST 增强数为 0 | `artifacts/work_data/accounting.json`；`rose_detect/data_governance.py` |
 
+### 7.6　v1.1.0 修复与 v1.2.0 对比改进
+
+#### 表 R1　v1.1.0：用户反馈与评审清单修复（PR #4，Release v1.1.0-course）
+
+| 项 | 问题 | 修复与验证 |
+| --- | --- | --- |
+| 用户反馈 1 | 强制使用 GPU 没效果，CPU 也几乎没占用 | 设备偏好持久化（导入数据集合并写入）；一键训练/提取/单图/批量/quick_evaluate 全链路透传 `--device`；`resolve_device("cuda")` 不可用直接报错；训练日志打印实际设备与显存；训练前显存预检。验证：dist 控制台发起 predict_one 命令含 `--device cuda`、退出码 0。 |
+| 用户反馈 2 | 一键完整训练卡在 [步骤 1/10] 数据预处理十小时无动静 | 根因：旧版 `prepare_data` 全程零输出且 OneDrive 同步目录极慢。修复：7 阶段 stderr 进度（每 250 张扫描/500 同源扫描一行）+ JobManager 60 秒静默心跳。 |
+| 用户反馈 3 | 使用前自检环境，缺失给出安装命令并阻止使用 | `preflight` 三档（runtime/build/browse），缺必需项退出码 3 + 可复制安装命令；`build.ps1`/`build.sh`/`build_dist.py` 接入 build 档门禁。 |
+| 评审清单 | P0-1~P0-3、P1-1~P1-4、P2-1~P2-5、P3-1~P3-4 共 16 项 | 权重 LFS/SHA 校验、变体目录拒入、requirements 拆分、Host/Origin/Sec-Fetch 校验、上传/解压实际字节配额、拒识阈值、准确率来源标注、报告降采样与保留、错误脱敏、非回环警告、前端转义与 CSP；新增 `tests/test_review_fixes.py` 36 项。 |
+| 验证 | — | `python -m pytest tests -q`：132 passed, 68 subtests passed；双端 `build_release.py` acceptance 11/11 PASS；双端 dist 重建 self-check passed。 |
+
+#### 表 R2　v1.2.0：对标 MSZ047/datastructure 的交付物补齐（PR #5，Release v1.2.0-course）
+
+| 改进 | 交付物 | 验证 |
+| --- | --- | --- |
+| Windows 免编译演示包 | `scripts/build_demo_package.py` → `rose-demo-win64-<ver>.zip`：`rose_engine.exe` + 256 维特征库 + scaler + 3 个 TEST 查询向量（`ROSEQRY1`）+ `01_test_ds.bat`~`06_graph_analyze.bat` + 使用说明 + `SHA256SUMS.txt` | 解压后 6 个 bat 全部 `EXIT_CODE=0`（test-ds 34/34、predict-batch 489/490、predict-one 黑斑病、verify-equiv 0 differences、graph-analyze 守恒 ok）；`tests/test_demo_package.py` 2 项通过 |
+| 答辩必背与现场改参指南 | `docs/DEFENSE_QA_GUIDE.md` | 16 题 + 现场命令 + 40 分钟流程 + 数据绑定 |
+| 答辩 PPT 大纲 | `docs/PPT_OUTLINE.md` | 10 页蓝图 + 演示清单 + 数据绑定 + 备份检查表 |
+| 正式交付主线说明 | `docs/MAINLINE.md` | 权威/辅助目录、子命令、发布校验、版本约定 |
+| 对比报告 | `docs/COMPARISON_REPORT.md` | 对方源码提交 `6afe21c4…`、release 资产 `v0.2-data.zip`/`rose_demo_win64.zip` 逐项对比与未采纳理由 |
+| 实验报告更新 | 本节 + 重新生成 `docs/COURSE_DESIGN_REPORT.docx` + 重建 `artifacts/report/dashboard.html` | `build_course_report_docx.py` / `build_report.py` 执行成功 |
+
+#### 表 R3　版本与发布记录
+
+| 版本 | PR | Release | 资产 |
+| --- | --- | --- | --- |
+| v1.1.0 | #4 | `v1.1.0-course` | `rose-release-1.1.0-win-x64.zip`、`rose-release-1.1.0-linux-x64.tar.gz` |
+| v1.2.0 | #5 | `v1.2.0-course` | `rose-release-1.2.0-win-x64.zip`、`rose-release-1.2.0-linux-x64.tar.gz`、`rose-demo-win64-1.2.0.zip` |
+
 ## 附录　过程学习抽查单（教师填写）
 
 （由指导教师填写）

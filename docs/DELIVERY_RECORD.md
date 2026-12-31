@@ -234,3 +234,12 @@
 | 受限项补测（提交 PR 前） | Windows/WSL CMake 构建通过；隔离 venv `pip install -r requirements.txt`（官方 PyPI）exit 0；WSL 验收 11/11；完整 5× 训练 + 10 步全流程 success exit 0（1651.984 s）；真实浏览器点击 + PDF 打印（5,782,207 bytes，8 页）；DOCX 经 LibreOffice 渲染 39 页；GitHub 页面 Edge 截图成功；非管理员受限令牌下 `test-ds`/`trace-one` 修复后 exit 0 | [docs/RESTRICTED_ITEMS_VERIFICATION.md](RESTRICTED_ITEMS_VERIFICATION.md)、[docs/ISSUE_WIN_TMPFILE_FIX.md](ISSUE_WIN_TMPFILE_FIX.md)、[artifacts/restricted_checks/](../artifacts/restricted_checks/) |
 | 课程交付独立 Critic | 初审判 REJECT（R-01～R-08）；全部修复后由 Critic 复核，最终报告见 `docs/CRITIC_REPORT_COURSE.md` | [docs/CRITIC_REPORT_COURSE.md](CRITIC_REPORT_COURSE.md) |
 | 参考仓库审查（Google shijian zhou） | 已检查 `MSZ047/datastructure`（commit `c50c25a`）：C11 大根堆/哈希 + 18 维传统特征 + ResNet18 512 维 + 报告合稿/CI；未采纳任何代码，理由与对比见文档 | [docs/REFERENCE_REPO_REVIEW.md](REFERENCE_REPO_REVIEW.md) |
+
+## 4. v1.1.0 / v1.2.0 迭代交付记录
+
+| 项 | 结果 | 证据 |
+| --- | --- | --- |
+| v1.1.0 修复（PR #4 / Release v1.1.0-course） | 用户反馈三项 + 评审清单 P0–P3 全部修复；`python -m pytest tests -q`：132 passed, 68 subtests；双端 Release 构建 acceptance 11/11 PASS；双端 dist 重建 self-check passed；控制台实测 v1.1.0、device cuda、predict_one `--device cuda` 退出码 0 | `README.md` §15、PR #4 |
+| v1.2.0 对比改进（PR #5 / Release v1.2.0-course） | 对标 `MSZ047/datastructure`（`6afe21c`）：新增零依赖 Windows 免编译演示包（6 个 bat 全部 EXIT_CODE=0）、`docs/DEFENSE_QA_GUIDE.md`、`docs/PPT_OUTLINE.md`、`docs/MAINLINE.md`、`docs/COMPARISON_REPORT.md`；课程设计报告新增 7.6 节并重建 DOCX（200 段/41 表/9 图，SHA `b865cd32…`）；dashboard 重建（11,526,155 B，SHA `698a8acb…`）；42/42 课程验收 PASS | `docs/COMPARISON_REPORT.md`、`artifacts/logs/` |
+| v1.2.0 测试与包校验 | `pytest`：134 passed, 68 subtests；`rose-release-1.2.0-win-x64.zip`（3,200,114 B，SHA `6f52a6d0…`）、`rose-release-1.2.0-linux-x64.tar.gz`（3,194,313 B，SHA `36a0fd11…`）、`rose-demo-win64-1.2.0.zip`（8,870,194 B，SHA `70c63372…`）；解包 SHA256SUMS 全 OK，双端 `test-ds` 34/34 | `artifacts/release/packages/PACKAGES.json` |
+| 仓库源码同步 | PR #4 与 PR #5 合并入 `main`（合并后 main 上可核对全部改动） | GitHub 仓库 |

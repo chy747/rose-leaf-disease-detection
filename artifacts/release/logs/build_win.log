@@ -1,15 +1,15 @@
 COMMAND=C:\Users\13998\AppData\Local\Microsoft\WindowsApps\Microsoft.PowerShell_8wekyb3d8bbwe\pwsh.EXE -NoProfile -File C:\Users\13998\OneDrive\Desktop\123\scripts\build.ps1 -Out artifacts/release/bin/win/rose_engine.exe
 CWD=C:\Users\13998\OneDrive\Desktop\123
 ENV_OVERRIDES=(none)
-TIMESTAMP_START=2026-12-31 23:44:42 +0800
-TIMESTAMP_END=2026-12-31 23:44:45 +0800
+TIMESTAMP_START=2027-01-01 02:52:46 +0800
+TIMESTAMP_END=2027-01-01 02:52:49 +0800
 EXIT_CODE=0
 STDOUT_BYTES=3625
 STDERR_BYTES=0
 ----- STDOUT -----
 ========================================================================
 玫瑰花叶病虫害检测系统 · 运行环境预检
-时间 2026-12-31 23:44:43　平台 windows　档位 build
+时间 2027-01-01 02:52:47　平台 windows　档位 build
 Python 3.12.14　C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\python.exe
 ========================================================================
 [OK]       Python 解释器版本（必需）

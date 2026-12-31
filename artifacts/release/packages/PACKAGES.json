@@ -1,8 +1,8 @@
 {
   "schema": "rose_detect.release_packages.v1",
-  "generated_at": "2027-01-01T01:00:58+08:00",
-  "version": "1.1.0",
-  "engine_fix": "v1.1.0: review-issue fixes (P0-P3) + user feedback (GPU device chain, preprocessing progress/heartbeat, preflight gates)",
+  "generated_at": "2027-01-01T02:58:45+08:00",
+  "version": "1.2.0",
+  "engine_fix": "v1.2.0: comparison-driven deliverables (zero-dependency Windows demo package, DEFENSE_QA_GUIDE, PPT_OUTLINE, MAINLINE, comparison report, updated experiment report); includes all v1.1.0 review fixes",
   "contents": [
     "README.md",
     "RELEASE_MANIFEST.json",
@@ -31,21 +31,29 @@
   ],
   "packages": [
     {
-      "name": "rose-release-1.1.0-win-x64.zip",
-      "bytes": 3200092,
-      "sha256": "2f970c1f5af9992dd76dbf6c28173a9de1c0195c24e6484528ffb942292d8c82",
-      "path": "artifacts/release/packages/rose-release-1.1.0-win-x64.zip",
+      "name": "rose-release-1.2.0-win-x64.zip",
       "platform": "windows-x64",
-      "format": "zip"
+      "format": "zip",
+      "bytes": 3200114,
+      "sha256": "6f52a6d0403da3d4d9a85d29814307b36f34657863f7590cc45b6d6992fc3f13",
+      "path": "artifacts/release/packages/rose-release-1.2.0-win-x64.zip"
     },
     {
-      "name": "rose-release-1.1.0-linux-x64.tar.gz",
-      "bytes": 3194235,
-      "sha256": "003bdb70456c23511b31cdf550c618a8ae0869d45978ab26fca28a224e18de50",
-      "path": "artifacts/release/packages/rose-release-1.1.0-linux-x64.tar.gz",
+      "name": "rose-release-1.2.0-linux-x64.tar.gz",
       "platform": "linux-x64",
-      "format": "tar.gz"
+      "format": "tar.gz",
+      "bytes": 3194313,
+      "sha256": "36a0fd113dffe398f4db769f6340fcf8e42847cdbc7be4c8cd94bb0bacd07ea9",
+      "path": "artifacts/release/packages/rose-release-1.2.0-linux-x64.tar.gz"
+    },
+    {
+      "name": "rose-demo-win64-1.2.0.zip",
+      "platform": "windows-x64",
+      "format": "zip",
+      "bytes": 8870194,
+      "sha256": "70c633723cab2c529edd084ea6a0264ccf417e7891f70d73ed003e3f7be9c570",
+      "path": "artifacts/release/packages/rose-demo-win64-1.2.0.zip"
     }
   ],
-  "notes": "Archives mirror artifacts/release/ (excluding packages/) plus SHA256SUMS.txt. Both archives contain the compiled Windows PE32+ and Linux ELF rose_engine binaries, RELEASE_MANIFEST.json, acceptance JSONs, build logs and predict_one evidence."
+  "notes": "release archives mirror artifacts/release/ (excluding packages/) plus SHA256SUMS.txt; rose-demo-win64 is a zero-dependency Windows demo package (engine + feature bank + scaler + ROSEQRY1 queries + bat scripts)."
 }

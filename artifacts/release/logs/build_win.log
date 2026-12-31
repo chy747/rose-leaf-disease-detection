@@ -1,12 +1,48 @@
 COMMAND=C:\Users\13998\AppData\Local\Microsoft\WindowsApps\Microsoft.PowerShell_8wekyb3d8bbwe\pwsh.EXE -NoProfile -File C:\Users\13998\OneDrive\Desktop\123\scripts\build.ps1 -Out artifacts/release/bin/win/rose_engine.exe
 CWD=C:\Users\13998\OneDrive\Desktop\123
 ENV_OVERRIDES=(none)
-TIMESTAMP_START=2026-12-30 10:16:45 +0800
-TIMESTAMP_END=2026-12-30 10:16:48 +0800
+TIMESTAMP_START=2026-12-31 23:44:42 +0800
+TIMESTAMP_END=2026-12-31 23:44:45 +0800
 EXIT_CODE=0
-STDOUT_BYTES=1130
+STDOUT_BYTES=3625
 STDERR_BYTES=0
 ----- STDOUT -----
+========================================================================
+玫瑰花叶病虫害检测系统 · 运行环境预检
+时间 2026-12-31 23:44:43　平台 windows　档位 build
+Python 3.12.14　C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\python.exe
+========================================================================
+[OK]       Python 解释器版本（必需）
+           当前 Python 3.12.14（要求 >= 3.10）
+[OK]       Python 包 numpy（建议）
+           数值计算与特征库读写；导入名 numpy：已安装
+[OK]       Python 包 pillow（建议）
+           图像解码与 JPEG 数据 URL；导入名 PIL：已安装
+[OK]       Python 包 torch（建议）
+           ConvNeXt-Tiny 深度特征编码器；导入名 torch：已安装
+[OK]       Python 包 torchvision（建议）
+           预训练权重加载与图像变换；导入名 torchvision：已安装
+[OK]       Python 包 matplotlib（建议）
+           300 DPI 可视化与结果图表；导入名 matplotlib：已安装
+[OK]       Python 包 scipy（建议）
+           统计检验与距离核辅助；导入名 scipy：已安装
+[OK]       Python 包 pandas（建议）
+           实验结果表格导出；导入名 pandas：已安装
+[OK]       Python 包 scikit-image（建议）
+           传统病理特征（颜色/纹理）；导入名 skimage：已安装
+[OK]       C11 引擎 rose_engine（建议）
+           已就绪：C:\Users\13998\OneDrive\Desktop\123\build\rose_engine.exe（version 1.0.0）
+[OK]       C11 编译器（gcc / clang / cl）（必需）
+           从源码编译 C11 引擎；已找到 gcc -> C:\mingw64\bin\gcc.EXE
+[OK]       CMake（>= 3.16）（必需）
+           用 CMakeLists.txt 生成构建文件；已找到 cmake -> C:\Users\13998\AppData\Local\Microsoft\WinGet\Links\cmake.EXE
+[OK]       构建驱动（make / mingw32-make / ninja）（必需）
+           CMake 或 Makefile 的构建驱动；已找到 mingw32-make -> C:\mingw64\bin\mingw32-make.EXE
+[OK]       数据集目录（建议）
+           已检测到数据集目录：C:\Users\13998\OneDrive\Desktop\选题3-数据集（也可在操控台“1. 导入数据集”中指定）
+------------------------------------------------------------------------
+必需项全部就绪，可以继续使用系统。
+========================================================================
 gcc -std=c11 -O2 -Wall -Wextra -Wpedantic -Wvla -Werror -D__USE_MINGW_ANSI_STDIO=1 -finput-charset=UTF-8 -fexec-charset=UTF-8 -IC:\Users\13998\OneDrive\Desktop\123\c\include -o C:\Users\13998\OneDrive\Desktop\123\artifacts\release\bin\win\rose_engine.exe C:\Users\13998\OneDrive\Desktop\123\c\src\rose_ae.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_balltree.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_bank.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_confusion.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_engine.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_graph.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_hash.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_heap.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_label_map.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_platform.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_scaler.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_seqlist.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_tests.c C:\Users\13998\OneDrive\Desktop\123\c\cli\rose_engine_main.c
 Built: C:\Users\13998\OneDrive\Desktop\123\artifacts\release\bin\win\rose_engine.exe
 

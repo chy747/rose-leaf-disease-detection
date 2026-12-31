@@ -1,0 +1,9 @@
+# 玫瑰花叶病虫害检测系统 · Python 依赖（CPU 版，任何机器可装）
+# 安装（先装本文件，再装公共依赖）：
+#   python -m pip install -r requirements-cpu.txt
+#   python -m pip install -r requirements-common.txt
+# 说明：CPU 版 torch 在官方 PyPI 上即可获取（不带 +cuXXX 本地版本号），
+#       适合没有 NVIDIA GPU 或只需跑推理/查看结果的机器。
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0
+torchvision==0.29.2

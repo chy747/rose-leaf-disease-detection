@@ -286,10 +286,14 @@ def run_preflight(
     """Run all checks and return a JSON-serialisable report.
 
     ``profile``:
-      - ``runtime``: 使用已编译引擎运行系统（默认）；构建工具只作为建议项。
-      - ``build``:  从源码编译引擎；gcc / make / cmake 变为必需项。
+      - ``browse``:  仅查看结果/生成报告/浏览历史（只要求 Python >= 3.10；操控台
+                     以该档启动，缺 torch 等重依赖时不再整站拒绝）。
+      - ``runtime``: 识别/训练全功能；numpy/pillow/torch/torchvision + 引擎为必需。
+                     业务子命令（predict/train 等）以该档做门禁。
+      - ``build``:   从源码编译 C11 引擎；把 gcc / make / cmake 变为必需项
+                     （引擎尚未编出、Python 包与数据集均不作为该档必需项）。
     """
-    if profile not in ("runtime", "build"):
+    if profile not in ("browse", "runtime", "build"):
         raise ValueError(f"未知 profile：{profile}")
     pk = platform_key()
     build_required = profile == "build"
@@ -333,6 +337,19 @@ def run_preflight(
         )
     )
     checks.append(_dataset_check())
+
+    if profile == "browse":
+        # 浏览档：只有 Python 版本是硬门禁；其余缺失只提示安装命令。
+        for c in checks:
+            if c.id != "python":
+                c.required = False
+    elif profile == "build":
+        # 源码构建档只硬性要求工具链：待编译的引擎可能还不存在，Python
+        # 运行包也不是编译 C 代码的前提，缺失仅作建议提示。
+        build_ids = {"python", "compiler", "cmake", "make"}
+        for c in checks:
+            if c.id not in build_ids:
+                c.required = False
 
     missing_required = [c.id for c in checks if c.required and c.status == MISSING]
     warned = [c.id for c in checks if (not c.required) and c.status in (MISSING, WARN)]

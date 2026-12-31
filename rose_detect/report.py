@@ -755,6 +755,11 @@ def collect_report_data(artifacts_dir: Path) -> Dict[str, Any]:
             "console_uploads",
             "console_reports",
             "analysis",
+            # Release snapshot mirrors artifacts/release (acceptance JSONs,
+            # rebuilt predict_one figure, logs). Those figures are copies of
+            # the canonical ones above; after a rebuild their bytes differ
+            # (PNG metadata) and must not surface as "extra images".
+            "release",
         }
         for png_path in sorted(root.rglob("*.png")):
             if len(extra_images) >= 12:

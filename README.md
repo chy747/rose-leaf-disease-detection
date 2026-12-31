@@ -78,18 +78,20 @@ WSL / Linux 使用 `python3 -B scripts/build_release.py`（默认编译 `artifac
 python -B scripts\course_acceptance_check.py --repo-root . --artifacts artifacts --out artifacts\course_acceptance\course_acceptance_report.json
 ```
 
-### 3) 安装 Python 依赖
+### 3) 安装 Python 依赖（CPU / CUDA 二选一）
 
-```powershell
-# 推荐：若本机默认 pip 镜像缺少 setuptools<82 等依赖，显式使用官方 PyPI
-python -m pip install --index-url https://pypi.org/simple -r requirements.txt
-# 本机镜像可用时也可直接使用：
-python -m pip install -r requirements.txt
-```
+依赖已拆分为「公共依赖」+「CPU 或 CUDA 版 torch」两份，**按机器类型二选一**（`requirements.txt` 已改为 CPU 可装版本）：
 
-> 首次在无 PyTorch 的环境安装 CUDA 12.8 版时，先执行：
-> `python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128`，
-> 再执行上面的 `pip install -r requirements.txt`。
+| 机器 | 命令（依次执行） |
+| --- | --- |
+| **无 GPU / 只想跑推理** | `python -m pip install --index-url https://pypi.org/simple -r requirements.txt` |
+| **NVIDIA GPU（CUDA 12.8）** | `python -m pip install -r requirements-cu128.txt` 然后 `python -m pip install -r requirements-common.txt` |
+| 只想看结果、不装 torch | 直接启动操控台（`preflight --profile browse`，见 §3.1） |
+
+> ⚠ `+cu128` 是 PyTorch 专用索引的本地版本号，**PyPI 上没有**；旧版 `requirements.txt` 写死了 `torch==2.11.0+cu128`，导致任何机器直接 `pip install -r requirements.txt` 都失败。现已修正：
+> - `requirements.txt` = 公共依赖 + CPU 版 `torch==2.16.0 / torchvision==0.29.2`（PyPI 可装）；
+> - `requirements-cpu.txt` / `requirements-cu128.txt` = 两种 torch 构建，均带 `--extra-index-url` 指向 PyTorch 官方索引；
+> - `requirements-common.txt` = 与 torch 无关的公共依赖。
 
 > 如果使用本机交付的 **Windows 成品系统** `C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win` 或 **WSL 成品系统** `/home/chy/rose-detect-dist-linux`，它们已自带隔离的 `.venv`、已编译引擎、已训练模型与预训练权重缓存，无需再安装依赖。
 
@@ -110,7 +112,9 @@ python -m rose_detect preflight --profile build
 | 档位 | 必需项（缺失即阻止） | 建议项（缺失只提醒） |
 | --- | --- | --- |
 | `runtime`（默认，使用已编译引擎） | Python >= 3.10；`numpy`、`pillow`、`torch`、`torchvision`；可执行的 `rose_engine` | `matplotlib`、`scipy`、`pandas`、`scikit-image`；`gcc`、`cmake`、`make`；数据集目录 |
-| `build`（从源码编译） | 上述全部 + `gcc`、`cmake`（>= 3.16）、`make` / `mingw32-make` / `ninja` | 数据集目录 |
+| `build`（从源码编译 C11 引擎） | Python >= 3.10；`gcc` / `clang` / `cl`、`cmake`（>= 3.16）、`make` / `mingw32-make` / `ninja` | Python 运行包、`rose_engine`（尚未编出属正常）、数据集目录 |
+
+源码构建脚本 `scripts/build.ps1`、`scripts/build.sh`、`scripts/build_dist.py` 在编译前都会执行 `preflight --profile build` 门禁：缺 `gcc` / `cmake` / `make` 时阻止编译并打印可复制的安装命令（`build_dist.py` 可加 `--skip-preflight`，三者均可用 `ROSE_SKIP_PREFLIGHT=1` 跳过）。
 
 本机实测缺失项与安装命令示例（Windows 未装 CMake 时会这样提示，命令可直接复制）：
 
@@ -247,7 +251,10 @@ C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win\rose-console.cmd
 .
 ├── CMakeLists.txt                 # CMake >= 3.16 构建（C11 严格选项 / Debug ASan+UBSan）
 ├── pyproject.toml                 # Python 包与 rose-detect 控制台入口
-├── requirements.txt               # 版本锁定依赖
+├── requirements.txt               # 公共依赖 + CPU 版 torch（默认入口，PyPI 可装）
+├── requirements-common.txt        # 与 torch 无关的公共依赖
+├── requirements-cpu.txt           # CPU 版 torch/torchvision（PyTorch CPU 索引）
+├── requirements-cu128.txt         # CUDA 12.8 版 torch/torchvision（PyTorch cu128 索引）
 ├── rose-detect.cmd / .sh          # 统一 CLI 包装（等价 python -m rose_detect）
 ├── rose-console.cmd / .sh         # 可视化操控台启动器（等价 python -m rose_detect console）
 ├── c/                               # ISO C11 静态库 librosecore + 原生引擎 rose_engine
@@ -274,7 +281,7 @@ C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win\rose-console.cmd
 │   ├── preflight.py               # 运行环境预检（缺依赖时阻止启动并打印可复制的安装命令）
 │   ├── cli.py / __main__.py       # 9 个业务子命令 + console + preflight 统一入口
 ├── tests/                         # Python 单元/集成测试（data_governance 12 / traditional 16 / encoder 7 /
-│                                    #   plots 15 / cli_smoke 9 / report 8 / artifacts_integrity 7 / console 12 / preflight 10 = 96 项）
+│                                    #   plots 15 / cli_smoke 9 / report 8 / artifacts_integrity 7 / console 12 / preflight 10 / review_fixes 36 = 132 项）
 ├── scripts/
 │   ├── build.ps1 / build.sh       # Windows MinGW / Linux-WSL 构建
 │   ├── eval_improvements.py       # 叶容量扫描 + TTA/跨轨融合探针
@@ -318,6 +325,7 @@ C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win\rose-console.cmd
 
 - Windows 11 x64，24 逻辑核，16 GB RAM，NVIDIA GeForce RTX 5070 12 GB（CUDA 12.8）
 - Python 3.12.14：`torch==2.11.0+cu128`、`torchvision==0.26.0+cu128`、`numpy==2.3.5`、`pillow==12.3.0`、`matplotlib==3.11.2`、`scipy==1.18.1`、`pandas==3.0.1`、`scikit-image==0.26.0`
+- 另一台审查机（Python 3.14.2，无 GPU）：`torch==2.16.0`（CPU）、`torchvision==0.29.2`（CPU）按 `requirements.txt` 可安装并可完成推理（训练可用 `--train-mode neck-only` 或 CPU 慢速）
 - Windows C 编译器：MinGW-w64 `gcc 8.1.0`
 - WSL Ubuntu 24：`gcc 15.2.0`（ASan+UBSan+LSan 体检）、`cmake`、`make`
 - 数据集：`<DATASET_ROOT>`（实测 `C:\Users\13998\OneDrive\Desktop\选题3-数据集\ros`，仅读取 `Original_Rose_leaf_Disease_Dataset`）
@@ -755,11 +763,13 @@ python tests\test_cli_smoke.py         # Ran 9 tests ... OK (EXIT_CODE=0)
 python tests\test_report.py            # Ran 8 tests ... OK (EXIT_CODE=0)
 python tests\test_artifacts_integrity.py  # Ran 7 tests ... OK (EXIT_CODE=0)
 python tests\test_console.py           # Ran 12 tests ... OK (EXIT_CODE=0)
+python tests\test_preflight.py         # Ran 10 tests ... OK (EXIT_CODE=0)
+python tests\test_review_fixes.py      # Ran 36 tests ... OK (EXIT_CODE=0)
 .\build\rose_engine.exe test-ds        # 34 passed, 0 failed
 .\build\rose_engine.exe test-ae --e-dist 2.0 --trace
 ```
 
-共 **86** 项 Python 测试（12 + 16 + 7 + 15 + 9 + 8 + 7 + 12）。完整测试日志：[artifacts/logs/python_tests.log](artifacts/logs/python_tests.log)、`artifacts/logs/test_cli_smoke.log`、`artifacts/logs/test_report.log`、`artifacts/logs/test_artifacts_integrity.log`、`artifacts/logs/test_console.log`。
+共 **132** 项 Python 测试（12 + 16 + 7 + 15 + 9 + 8 + 7 + 12 + 10 + 36；实测 `python -m pytest tests -q`：132 passed, 68 subtests passed）。完整测试日志：[artifacts/logs/python_tests.log](artifacts/logs/python_tests.log)、`artifacts/logs/test_cli_smoke.log`、`artifacts/logs/test_report.log`、`artifacts/logs/test_artifacts_integrity.log`、`artifacts/logs/test_console.log`。
 
 ### 11.2 自动验收矩阵（SPEC 11.2，11/11 PASS）
 
@@ -844,3 +854,40 @@ python tests\test_console.py           # Ran 12 tests ... OK (EXIT_CODE=0)
 6. **叶容量**：SPEC 默认 16；实测 leaf=64 在本次扫描中最快（43.20 ms vs 47.65 ms），但会增加平均距离计算（740.70 vs 703.36），因此保留默认 16，可用 `--leaf-size 64` 显式切换（`bench` / `exp2-structures` / `predict-one` 均支持）。TTA 4 种变体全部 489/490；跨轨融合在 w=0.0（纯冻结 768 维）为 481/490，w=0.1/0.2/0.3/0.5/1.0 均为 489/490——均未超过单视角 256 维基线 489/490，详见 [docs/OPTIMIZATION_REPORT.md](docs/OPTIMIZATION_REPORT.md)。
 7. **AVX2 距离核为显式 opt-in**：SPEC 第 260 行要求纯 ISO C11 标准库实现，因此默认构建不编译 `<immintrin.h>` 分支（默认二进制为纯 C11 标量核，425.139 / 47.277 ms）；仅当显式传 `-DROSE_ENABLE_AVX2_KERNEL=1` 时才启用 AVX2（Windows 201.425 / 29.253 ms；WSL 164.445 / 23.291 ms，均 490 TEST 0 差异、确定性计数不变）。证据见 [docs/OPTIMIZATION_REPORT.md](docs/OPTIMIZATION_REPORT.md) §2.3。
 8. **两套成品系统在仓库外**：Windows dist 位于 `C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win`，WSL dist 位于 `/home/chy/rose-detect-dist-linux`；二者各自完成 full GPU 训练与全部测试，但属于不同运行环境（torch 2.11.0+cu128 vs 2.16.0+cu132），WSL 单图 Top-1 近邻 ID 与 Windows 不同（测试集准确率同为 489/490）。详见 [docs/DIST_DELIVERY.md](docs/DIST_DELIVERY.md)。
+
+9. **数据集/成品位于 OneDrive 等云同步目录时会显著变慢**：数据预处理需逐张读取原图并计算 SHA-256/pHash，云占位文件按需下载会拖慢数倍（旧版因全程无输出而表现为“卡死十小时”）。新版已提供 7 阶段进度输出与 60 秒静默心跳；仍建议把数据集与 dist 放在本地磁盘。
+10. **封闭集 5 类分类**：模型只在 5 类玫瑰叶病害上训练，拒识仅按 VAL 95 分位标定的 top-1 距离阈值触发（`artifacts/validate/reject_thresholds.json`），界面展示的是近邻距离 softmax 相对置信度而非概率；非目标图片不保证全部拒识。
+
+---
+
+## 15. v1.1.0 修复摘要（用户反馈 + 评审问题清单）
+
+### 15.1 用户反馈三项（均含根因）
+
+| 反馈 | 根因（旧版） | 修复（v1.1.0） |
+| --- | --- | --- |
+| 强制使用 GPU 没效果，CPU 也几乎没占用 | ① 单图/批量预测硬编码 `--device auto`，不跟随强制选择；② 训练卡在步骤 1 时 GPU/CPU 都轮不到；③ 导入数据集会覆盖 state 丢失设备偏好 | 设备偏好持久化且合并写入；一键训练/提取/单图/批量/quick_evaluate 全链路传 `--device`；`resolve_device("cuda")` 不可用时直接报错（不静默回退 CPU）；训练日志打印实际设备与显存 |
+| 一键完整训练卡在 [步骤 1/10] 数据预处理十小时无动静 | `prepare_data` 旧版全程零输出（单线程逐张读图 + SHA-256/pHash），在 OneDrive 同步目录下极慢；JobManager 无输出可显示 | 7 阶段 stderr 进度（每 250 张扫描/500 同源扫描一行，stderr 合并进日志）；JobManager 每 60 秒静默心跳（含已运行秒数与 pid）；界面不再“看起来死了” |
+| 使用前自检环境，缺失时给出安装命令并阻止使用 | 旧版仅检查文件存在 | `preflight` 三档：`runtime`（缺 numpy/pillow/torch/torchvision/引擎 → 退出码 3 并打印可复制安装命令）、`build`（缺 gcc/cmake/make → 阻断源码构建）、`browse`（仅要求 Python，控制台可浏览但禁用识别/训练并显示安装命令）；`build.ps1`/`build.sh`/`build_dist.py` 均已接入 build 档门禁 |
+
+### 15.2 评审清单 P0–P3 对照
+
+| 编号 | 修复 | 主要位置 |
+| --- | --- | --- |
+| P0-1 | 权重校验（LFS 指针 / <10MB 损坏 / SHA-256 不匹配均判未就绪并给修复命令） | `console.py: inspect_checkpoint_file / model_info / _require_model` |
+| P0-2 | 变体目录白名单：Augmented/Precessed 永不作为原图根；ZIP 导入仅接受 Original 目录并显式报错 | `data_governance.resolve_original_root`、`console.import_dataset_zip_file` |
+| P0-3 | requirements 拆分：common / cpu / cu128；默认 requirements.txt 为 PyPI 可装 CPU 版（torch 2.16.0 / torchvision 0.29.2 已核对 PyPI 存在） | `requirements*.txt`、README §3 |
+| P1-1 | Host/Origin/Sec-Fetch-Site 三重校验（CSRF / DNS rebinding），JSON 接口强制 Content-Type: application/json | `console.py _guard / _read_json_body` |
+| P1-2 | 上传 2GB 上限、解压 4GB 实际字节记账（流式计数，防伪造头 zip bomb）、6 万文件上限、磁盘余量 3× 检查、上传目录占用展示与一键清理、变体子树解压后即删、保留最近 2 份 | `console.py safe_extract_zip / _read_body / import_dataset_zip_file / clean_uploads` |
+| P1-3 | 拒识：VAL 95 分位 top-1 距离阈值 `tau_abs`（`artifacts/validate/reject_thresholds.json`）+ 距离 softmax 相对置信度展示；标定脚本 `scripts/calibrate_reject_thresholds.py` | `predict.py assess_rejection / softmax_confidence` |
+| P1-4 | 准确率来源标注：predict_batch.json 记录 manifest_sha256/host/generated_at，状态页区分“本机现场评测 / 历史产物” | `console.py _accuracy_source`、`predict.py predict_batch` |
+| P2-1 | `.gitignore` 已忽略 console_uploads / console_outputs / console_state | `.gitignore` |
+| P2-2 | 生成端不再向 `latest_report.json` 写绝对路径；读取端兼容旧记录并回退到 `reports_dir/name` | `console.py generate_report / _normalize_report_meta` |
+| P2-3 | preflight 三档；缺 torch 时控制台仍可浏览，仅禁用识别/训练入口；CLI 层放行 console 命令 | `preflight.py`、`cli.py`、`console.py console_main` |
+| P2-4 | 单图识别增加实时耗时提示与设备透传（仍为同步子进程，避免改动现有接口契约） | `console_ui.py predictUploadedFile / predictSample` |
+| P2-5 | 报告内联图降采样 800px / JPEG q85、保留最近 5 份、latest 用硬链接/拷贝而非重复渲染 | `console.py REPORT_IMAGE_MAX_SIZE / REPORT_KEEP_LATEST` |
+| P3-1 | 训练前显存预检：full 模式显存不足直接报错并给出 neck-only / 降 batch / CPU 建议 | `encoder.py estimate_vram_gb / check_vram` |
+| P3-2 | 前端 500 错误脱敏（屏蔽本机家目录路径、截断 800 字） | `console.py _sanitize_error_text` |
+| P3-3 | 非回环绑定启动时打印无鉴权警告；`_guard` 对非环回 bind 仅放行 localhost/IP 字面量 | `console.py console_main / _guard`、`cli.py` |
+| P3-4 | 前端插值统一 `esc()`、CSP 与 X-Frame-Options/Referrer-Policy 头 | `console_ui.py`、`console.py` |
+

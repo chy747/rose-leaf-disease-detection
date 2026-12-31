@@ -30,6 +30,7 @@ REPO = Path(__file__).resolve().parent.parent
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
+from rose_detect import __version__ as ROSE_VERSION  # noqa: E402
 from rose_detect.report import SECTION_ORDER  # noqa: E402
 
 EXPECTED_SUBCOMMANDS = (
@@ -270,7 +271,7 @@ class ArtifactsIntegrityTests(unittest.TestCase):
             msg=f"rose_detect --version exit={proc.returncode} stderr={stderr!r}",
         )
         self.assertIn(
-            "rose-detect 1.0.0",
+            f"rose-detect {ROSE_VERSION}",
             stdout,
             msg=f"rose_detect --version stdout={stdout!r}",
         )

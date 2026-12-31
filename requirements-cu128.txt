@@ -1,0 +1,10 @@
+# 玫瑰花叶病虫害检测系统 · Python 依赖（NVIDIA CUDA 12.8 GPU 版）
+# 安装（先装本文件，再装公共依赖）：
+#   python -m pip install -r requirements-cu128.txt
+#   python -m pip install -r requirements-common.txt
+# 说明：+cu128 是 PyTorch 官方专用索引的本地版本号，PyPI 上没有；
+#       必须使用 --extra-index-url / --index-url 指向 PyTorch 的 cu128 索引。
+#       适用于 RTX 50 系等需要 CUDA 12.8 构建的 NVIDIA GPU 机器。
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128

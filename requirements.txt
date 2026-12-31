@@ -1,15 +1,23 @@
-# 玫瑰花叶病虫害检测系统 Python 依赖
-# 实测环境：Python 3.12.14, Windows 11 x64 + NVIDIA RTX 5070 12GB CUDA 12.8
-#（另已验证 WSL Ubuntu GCC 15.2 + ASan/UBSan 运行 C11 引擎）
+# 玫瑰花叶病虫害检测系统 Python 依赖（兼容旧入口）
+#
+# ⚠ 该文件保留为“CPU 可安装”的默认入口：仅包含公共依赖 + CPU 版 torch。
+#   - 无 GPU / 普通机器：直接
+#       python -m pip install -r requirements.txt
+#   - NVIDIA GPU（CUDA 12.8）：改用
+#       python -m pip install -r requirements-cu128.txt
+#       python -m pip install -r requirements-common.txt
+#   - 只想看结果 / 不装 torch（仅浏览）：见 README §3 的“仅浏览模式”。
+#
+# 拆分原因：旧版把 torch==2.11.0+cu128 写在主文件里，PyPI 上没有 +cu128 构建，
+# 任何机器按 README 直接 `pip install -r requirements.txt` 都会失败。
 numpy==2.3.5
 pillow==12.3.0
 matplotlib==3.11.2
 scipy==1.18.1
 pandas==3.0.1
 scikit-image==0.26.0
-# GPU 全微调主模式（RTX 50 系需要 CUDA 12.8 构建；安装命令见 README）
-torch==2.11.0+cu128
-torchvision==0.26.0+cu128
-# CPU 兜底（--train-mode neck-only 在纯 CPU 上同样可运行）：torch==2.16.0 / torchvision==0.29.2（PyPI CPU 构建）
+# CPU 版 torch（官方 PyPI 可装；无 GPU 时用于推理，训练较慢但可运行）
+torch==2.16.0
+torchvision==0.29.2
 # 测试工具
 pytest

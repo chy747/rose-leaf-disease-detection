@@ -382,9 +382,29 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--extra-cflags", default="")
     ap.add_argument("--skip-selfcheck", action="store_true")
     ap.add_argument("--skip-compile", action="store_true", help="reuse existing engine binary (keeps its SHA-256)")
+    ap.add_argument("--skip-preflight", action="store_true", help="skip the build-profile toolchain gate (gcc/cmake/make)")
     args = ap.parse_args(argv)
 
     repo = Path(args.repo_root).resolve()
+    if (
+        not args.skip_compile
+        and not args.skip_preflight
+        and os.environ.get("ROSE_SKIP_PREFLIGHT", "").strip().lower() not in ("1", "true", "yes", "on")
+    ):
+        gate = run_cmd(
+            [sys.executable, "-B", "-m", "rose_detect", "preflight", "--profile", "build"],
+            cwd=repo,
+            timeout=180,
+        )
+        if gate["returncode"] != 0:
+            sys.stdout.write(gate["stdout"])
+            sys.stderr.write(gate["stderr"])
+            print(
+                "[build_dist] 已阻止源码构建：缺少编译工具链（gcc/cmake/make）。"
+                "请先按上面的安装命令补齐；确认环境后可加 --skip-preflight。",
+                flush=True,
+            )
+            return 3
     dist_dir = Path(args.dist_dir).resolve()
     runtime_python = Path(args.runtime_python)
     if not runtime_python.is_file():

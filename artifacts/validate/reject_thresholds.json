@@ -1,0 +1,19 @@
+{
+  "source": "VAL split (offline predict-batch)",
+  "percentile": 95.0,
+  "n_val": 246,
+  "tau_abs": 0.028196169045624022,
+  "tau_ratio": null,
+  "feature_bank": "artifacts\\features\\deep_trained\\features_deep_trained256.bin",
+  "feature_bank_sha256": "41f36a9f95523595a3460af19817837026b8c3c60e1afba8076a931e2c8679ce",
+  "scaler": "artifacts\\validate\\scaler.bin",
+  "scaler_sha256": "ca7b31e3ec576f1a4317615cce1ecd83516ce6464c1c47298d5301c35a8f49e2",
+  "k": 5,
+  "beta": 0.0,
+  "mode": "balltree",
+  "batch_summary": {
+    "total": 246,
+    "accuracy": 0.9959349593495935
+  },
+  "note": "tau_abs 取 VAL top-1 距离的 95 分位；tau_ratio 需要逐查询的异类次近邻，批处理 CSV 不含该信息，暂未标定（为 null 时仅启用绝对距离拒识）。"
+}

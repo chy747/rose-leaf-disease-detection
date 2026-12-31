@@ -1,12 +1,52 @@
 COMMAND=bash /mnt/c/Users/13998/OneDrive/Desktop/123/scripts/build.sh /mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/rose_engine
 CWD=/mnt/c/Users/13998/OneDrive/Desktop/123
 ENV_OVERRIDES=(none)
-TIMESTAMP_START=2026-12-30 10:16:00 +0800
-TIMESTAMP_END=2026-12-30 10:16:05 +0800
+TIMESTAMP_START=2027-01-01 00:22:23 +0800
+TIMESTAMP_END=2027-01-01 00:22:27 +0800
 EXIT_CODE=0
-STDOUT_BYTES=87
+STDOUT_BYTES=2866
 STDERR_BYTES=0
 ----- STDOUT -----
+========================================================================
+玫瑰花叶病虫害检测系统 · 运行环境预检
+时间 2027-01-01 00:22:23　平台 linux　档位 build
+Python 3.13.7　/home/chy/pwnenv/bin/python3
+========================================================================
+[OK]       Python 解释器版本（必需）
+           当前 Python 3.13.7（要求 >= 3.10）
+[OK]       Python 包 numpy（建议）
+           数值计算与特征库读写；导入名 numpy：已安装
+[OK]       Python 包 pillow（建议）
+           图像解码与 JPEG 数据 URL；导入名 PIL：已安装
+[OK]       Python 包 torch（建议）
+           ConvNeXt-Tiny 深度特征编码器；导入名 torch：已安装
+[MISSING]  Python 包 torchvision（建议）
+           预训练权重加载与图像变换；导入名 torchvision：缺失
+           安装命令: python3 -m pip install --index-url https://pypi.org/simple -r requirements.txt
+           安装命令: python3 -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128
+[OK]       Python 包 matplotlib（建议）
+           300 DPI 可视化与结果图表；导入名 matplotlib：已安装
+[OK]       Python 包 scipy（建议）
+           统计检验与距离核辅助；导入名 scipy：已安装
+[OK]       Python 包 pandas（建议）
+           实验结果表格导出；导入名 pandas：已安装
+[WARN]     Python 包 scikit-image（建议）
+           传统病理特征（颜色/纹理）；导入名 skimage：缺失（图表/统计功能会降级）
+           安装命令: python3 -m pip install --index-url https://pypi.org/simple -r requirements.txt
+[OK]       C11 引擎 rose_engine（建议）
+           已就绪：/mnt/c/Users/13998/OneDrive/Desktop/123/build/rose_engine.exe（version 1.0.0）
+[OK]       C11 编译器（gcc / clang / cl）（必需）
+           从源码编译 C11 引擎；已找到 gcc -> /usr/bin/gcc
+[OK]       CMake（>= 3.16）（必需）
+           用 CMakeLists.txt 生成构建文件；已找到 cmake -> /usr/bin/cmake
+[OK]       构建驱动（make / mingw32-make / ninja）（必需）
+           CMake 或 Makefile 的构建驱动；已找到 make -> /usr/bin/make
+[WARN]     数据集目录（建议）
+           未自动检测到 Original_Rose_leaf_Disease_Dataset；训练/预测前需在操控台导入数据集目录。
+------------------------------------------------------------------------
+必需项全部就绪，可以继续使用系统。
+建议补齐项（3）：pkg:torchvision, pkg:skimage, dataset（不影响基本运行；从源码编译或部分图表功能需补齐）
+========================================================================
 Built: /mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/rose_engine
 
 ----- STDERR -----

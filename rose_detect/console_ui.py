@@ -140,7 +140,7 @@ pre.code{background:#f6f8f7;border:1px solid var(--line);border-radius:9px;paddi
       <h3>下一步怎么做？</h3>
       <p class="lead" id="nextHint">正在读取系统状态…</p>
       <div class="row">
-        <button class="btn big" onclick="startJob('full_pipeline')">🚀 一键完整训练并评测（约 24 分钟）</button>
+        <button class="btn big" onclick="startJob('full_pipeline', readTrainOptions())">🚀 一键完整训练并评测（约 24 分钟）</button>
         <button class="btn big secondary" onclick="startJob('selfcheck')">🩺 立即系统自检（约 1 秒）</button>
         <button class="btn big secondary" onclick="quickGenerateReport()">📝 生成检测报告</button>
       </div>
@@ -186,7 +186,7 @@ pre.code{background:#f6f8f7;border:1px solid var(--line);border-radius:9px;paddi
       <h3>导入之后</h3>
       <div class="row">
         <button class="btn" onclick="startJob('prepare')">🧹 仅运行数据预处理（去重 / 同源聚类 / 7:1:2 划分 / 仅训练集 5× 增强）</button>
-        <button class="btn secondary" onclick="startJob('full_pipeline')">🚀 直接一键完整训练并评测</button>
+        <button class="btn secondary" onclick="startJob('full_pipeline', readTrainOptions())">🚀 直接一键完整训练并评测</button>
       </div>
       <p class="lead">提示：仅导入数据集只是校验目录结构，不会修改原图；真正划分与增强在第 2 步 / 数据预处理中完成。完整预处理约 4–5 分钟。</p>
     </div>
@@ -207,18 +207,18 @@ pre.code{background:#f6f8f7;border:1px solid var(--line);border-radius:9px;paddi
       </div>
       <div class="row">
         <button class="btn big" onclick="startJob('full_pipeline', readTrainOptions())">🚀 一键完整训练并评测（并生成报告）</button>
-        <button class="btn secondary" onclick="startJob('quick_evaluate')">⚡ 不重训，直接用现有模型重新评测并生成报告（约 20–60 秒）</button>
+        <button class="btn secondary" onclick="startJob('quick_evaluate', readTrainOptions())">⚡ 不重训，直接用现有模型重新评测并生成报告（约 20–60 秒）</button>
       </div>
       <h3>分步按钮（某一步失败时便于单独重试）</h3>
       <div class="row">
         <button class="btn secondary" onclick="startJob('prepare')">1. 数据预处理</button>
         <button class="btn secondary" onclick="startJob('train', readTrainOptions())">2. 训练编码器</button>
-        <button class="btn secondary" onclick="startJob('extract')">3. 提取三轨特征</button>
+        <button class="btn secondary" onclick="startJob('extract', readTrainOptions())">3. 提取三轨特征</button>
         <button class="btn secondary" onclick="startJob('validate')">4. VAL 选参</button>
         <button class="btn secondary" onclick="startJob('exp1')">5. 实验一（特征对比）</button>
         <button class="btn secondary" onclick="startJob('exp2')">6. 实验二（检索对比）</button>
-        <button class="btn secondary" onclick="startJob('predict_one')">7. 单图预测（测试集首张）</button>
-        <button class="btn secondary" onclick="startJob('predict_batch')">8. 批量测试（490 张）</button>
+        <button class="btn secondary" onclick="startJob('predict_one', readTrainOptions())">7. 单图预测（测试集首张）</button>
+        <button class="btn secondary" onclick="startJob('predict_batch', readTrainOptions())">8. 批量测试（490 张）</button>
         <button class="btn secondary" onclick="startJob('export_evidence')">9. 导出证据</button>
         <button class="btn secondary" onclick="startJob('generate_report')">10. 生成检测报告</button>
       </div>
@@ -259,7 +259,7 @@ pre.code{background:#f6f8f7;border:1px solid var(--line);border-radius:9px;paddi
     <div class="card">
       <h2>5. 批量测试（TEST 490 张）</h2>
       <div class="row">
-        <button class="btn" onclick="startJob('predict_batch')">🧪 开始批量测试（约 15–30 秒）</button>
+        <button class="btn" onclick="startJob('predict_batch', readTrainOptions())">🧪 开始批量测试（约 15–30 秒）</button>
         <button class="btn secondary" onclick="loadResults()">🔄 刷新批量结果</button>
         <button class="btn secondary" onclick="quickGenerateReport()">📝 根据结果生成检测报告</button>
       </div>
@@ -301,6 +301,15 @@ pre.code{background:#f6f8f7;border:1px solid var(--line);border-radius:9px;paddi
         <button class="btn" onclick="runPreflight(true)">🧪 重新运行环境预检</button>
       </div>
       <div id="preflightArea"><p class="lead">正在读取预检结果…</p></div>
+    </div>
+    <div class="card">
+      <h2>7.2 上传目录占用与清理</h2>
+      <p class="lead">ZIP 导入的数据集解压副本会占用磁盘；系统默认只保留最近的 2 份，并在导入时删除 Augmented/Precessed 变体子树。可在此查看占用并一键清理（不影响当前正在使用的数据集）。</p>
+      <div class="row">
+        <button class="btn secondary" onclick="loadUploads()">🔄 刷新占用</button>
+        <button class="btn warn" onclick="cleanUploads()">🧹 一键清理上传目录</button>
+      </div>
+      <div id="uploadsArea"><p class="lead">正在读取上传目录占用…</p></div>
     </div>
   </section>
 </main>
@@ -380,11 +389,12 @@ async function refreshStatus(){
     const eng = st.engine || {};
     const pre = st.preflight || {};
     const envPill = $("pillEnv");
-    if (pre.ok === true){ envPill.textContent = "环境：预检通过"; envPill.className = "pill ok"; }
-    else if (pre.ok === false){
-      const miss = (pre.missing_required || []).length;
-      envPill.textContent = "环境：缺 " + miss + " 项必需依赖"; envPill.className = "pill err";
-    } else { envPill.textContent = "环境：未检查"; envPill.className = "pill warn"; }
+    const runtimeReady = st.runtime_ready !== false;
+    if (runtimeReady){ envPill.textContent = "环境：完整功能可用"; envPill.className = "pill ok"; }
+    else {
+      const miss = (st.runtime_missing || []).length;
+      envPill.textContent = "环境：缺 " + miss + " 项依赖（识别/训练禁用，可浏览）"; envPill.className = "pill warn";
+    }
     const engPill = $("pillEngine");
     engPill.textContent = "引擎：" + (eng.ok ? "正常 v" + eng.version : "未就绪");
     engPill.className = "pill " + (eng.ok ? "ok" : "err");
@@ -395,23 +405,36 @@ async function refreshStatus(){
     const model = st.model || {};
     const mPill = $("pillModel");
     if (model.ready){ mPill.textContent = "模型：已就绪（VAL " + pct(model.best_val_acc) + "）"; mPill.className = "pill ok"; }
-    else { mPill.textContent = "模型：未训练"; mPill.className = "pill warn"; }
+    else if (model.is_lfs_pointer){ mPill.textContent = "模型：权重为 LFS 指针（未就绪）"; mPill.className = "pill err"; }
+    else { mPill.textContent = "模型：未就绪"; mPill.className = "pill warn"; }
     $("ovDataset").textContent = (ds && ds.valid) ? (ds.total_images + " 张图片") : "未导入";
     $("ovDatasetSub").textContent = st.dataset_root || "请到“1. 导入数据集”";
-    $("ovModel").textContent = model.ready ? ("已就绪 · best epoch " + model.best_epoch) : "尚未训练";
-    $("ovModelSub").textContent = model.ready ? ("VAL 准确率 " + pct(model.best_val_acc) + " · " + model.num_params_total + " 参数") : "可使用成品自带模型或一键训练";
+    $("ovModel").textContent = model.ready ? ("已就绪 · best epoch " + model.best_epoch) : (model.is_lfs_pointer ? "权重为 LFS 指针" : "未就绪");
+    $("ovModelSub").textContent = model.ready ? ("VAL 准确率 " + pct(model.best_val_acc) + " · " + model.num_params_total + " 参数")
+      : (model.error ? (model.error + (model.fix_hint ? "　→ " + model.fix_hint : "")) : "可使用成品自带模型或一键训练");
     const acc = st.test_accuracy;
     $("ovAccuracy").textContent = (acc === null || acc === undefined) ? "—" : pct(acc);
-    $("ovAccuracySub").textContent = (st.test_correct !== undefined && st.test_total !== undefined) ? (st.test_correct + " / " + st.test_total + " 张正确") : "尚无测试结果";
+    const src = st.test_accuracy_source || {};
+    let accSub = (st.test_correct !== undefined && st.test_total !== undefined) ? (st.test_correct + " / " + st.test_total + " 张正确") : "尚无测试结果";
+    if (src.available){
+      accSub += "　·　" + (src.is_current ? "本机现场评测" : "历史产物（非本机最新）");
+      if (src.generated_at) accSub += "　·　" + src.generated_at;
+    }
+    $("ovAccuracySub").textContent = accSub;
     $("ovEngine").textContent = eng.ok ? ("正常 · " + eng.version) : "未就绪";
     $("ovEngineSub").textContent = eng.path || "未找到 rose_engine";
     $("techDocState").textContent = st.technical_dashboard && st.technical_dashboard.exists ? "可用（点击“打开技术文档仪表盘”）" : "未找到（仅源码仓库 artifacts 中提供）";
     $("datasetPath").value = st.dataset_root || $("datasetPath").value || "";
     let hint = "";
     if (!ds || !ds.valid) hint = "下一步：请先打开“1. 导入数据集”，导入包含 Original_Rose_leaf_Disease_Dataset 的目录或 ZIP。";
-    else if (!model.ready) hint = "下一步：数据集已导入，请到“2. 训练与评测”点击“一键完整训练并评测”。";
+    else if (!model.ready) hint = "下一步：模型未就绪（" + (model.error || "尚未训练") + "），请到“2. 训练与评测”点击“一键完整训练并评测”或按提示恢复权重。";
     else hint = "系统已就绪：可直接做“4. 单图识别”“5. 批量测试”或“6. 生成检测报告”。如需用新数据重新训练，到“2. 训练与评测”。";
     $("nextHint").textContent = hint;
+    const modelReady = !!(model && model.ready);
+    ["btnPredictFile", "btnPredictSample"].forEach(function(id){
+      const el = $(id);
+      if (el) { el.disabled = !modelReady; el.title = modelReady ? "" : (model.error || "模型未就绪"); }
+    });
     applyJob(st.job || st.current_job);
     await loadSamples();
   } catch (e){
@@ -569,10 +592,16 @@ function applyJob(job){
     lastLogSig = text;
     $("jobLog").scrollTop = $("jobLog").scrollHeight;
   }
+  const rtBlocked = currentStatus && currentStatus.runtime_ready === false;
   document.querySelectorAll("button.btn").forEach(function(b){
     const oc = b.getAttribute("onclick") || "";
     const mutating = oc.indexOf("startJob(") === 0 || ["btnImportPath","btnUploadZip","btnPredictFile","btnPredictSample","btnGenerateReport"].indexOf(b.id) >= 0;
-    b.disabled = state === "running" && mutating;
+    const modelBlocked = (b.id === "btnPredictFile" || b.id === "btnPredictSample") && currentStatus && currentStatus.model && !currentStatus.model.ready;
+    // 完整功能（识别/训练/评测）依赖 torch 等重依赖；缺失时这些任务按钮禁用。
+    const needsRuntime = oc.indexOf("startJob('") === 0 && !/startJob\('(selfcheck|generate_report)'/.test(oc);
+    const rtDisable = rtBlocked && needsRuntime;
+    b.disabled = (state === "running" && mutating) || !!modelBlocked || !!rtDisable;
+    if (rtDisable) { b.title = "缺少运行依赖：" + ((currentStatus.runtime_missing || []).join("、")) + "（见 7.1 运行环境预检）"; }
   });
   if (job.result && job.result.report && state === "success"){
     $("reportStatus").innerHTML = "<div class='card' style='background:#f0fdf4'><b>✅ 检测报告已生成：</b> <a target='_blank' class='btn secondary' href='" + esc(job.result.report.url) + "'>📄 打开检测报告</a></div>";
@@ -664,7 +693,14 @@ function renderPrediction(res){
   if (res.image_data_url){ h += "<div class='left'><img class='preview' src='" + res.image_data_url + "' alt='输入图片'></div>"; }
   h += "<div class='right'>";
   h += "<div class='k muted'>识别结果</div><div class='big-result'>" + esc(res.pred_label) + " · " + esc(res.pred_zh) + "</div>";
+  if (res.rejected){
+    h += "<p class='bad'>⚠ 无法判定（疑似非玫瑰叶或超出已知病害范围）：" + esc(res.reject_reason || "") + "</p>";
+  }
+  if (res.confidence_pct !== null && res.confidence_pct !== undefined){
+    h += "<p>置信度：<b>" + esc(res.confidence_pct) + "%</b>（基于近邻距离的相对置信度，非概率）</p>";
+  }
   h += "<p>英文类别：<b>" + esc(res.pred_en) + "</b>　|　K=" + esc(res.k_used) + "，β=" + esc(res.beta) + "，叶容量=" + esc(res.leaf_size) + "</p>";
+  if (res.closed_set_note){ h += "<p class='muted'>" + esc(res.closed_set_note) + "</p>"; }
   if (res.compare_equivalence){ h += "<p>线性扫描 vs 球树等价核验：<span class='ok'>" + esc(res.compare_equivalence) + "</span></p>"; }
   h += "<h3>五类得分与票数</h3><table><tr><th>类别</th><th class='num'>得分</th><th class='num'>票数</th></tr>";
   (res.scores || []).forEach(function(sc, i){
@@ -685,13 +721,20 @@ function renderPrediction(res){
 async function predictUploadedFile(){
   const f = $("predictFile").files[0];
   if (!f){ alert("请先选择一张玫瑰花叶图片"); return; }
+  const t0 = Date.now();
+  const tick = setInterval(function(){
+    $("predictResult").innerHTML = "<p>正在识别，请稍候（约 5–10 秒，已用 " + Math.round((Date.now()-t0)/1000) + " 秒）…</p>";
+  }, 500);
   $("predictResult").innerHTML = "<p>正在识别，请稍候（约 5–10 秒）…</p>";
   try{
-    const r = await fetch("/api/predict_image?filename=" + encodeURIComponent(f.name), {method:"POST", headers:{"Content-Type":"application/octet-stream"}, body:f});
+    const dev = (readTrainOptions().device || "auto");
+    const r = await fetch("/api/predict_image?filename=" + encodeURIComponent(f.name) + "&device=" + encodeURIComponent(dev), {method:"POST", headers:{"Content-Type":"application/octet-stream"}, body:f});
     const data = await r.json();
     if (!r.ok || data.ok === false) throw new Error(data.error || ("HTTP " + r.status));
+    clearInterval(tick);
     renderPrediction(data.prediction);
   } catch(e){
+    clearInterval(tick);
     $("predictResult").innerHTML = "<p class='bad'>❌ 识别失败：" + esc(e.message) + "</p>";
   }
 }
@@ -699,11 +742,17 @@ async function predictUploadedFile(){
 async function predictSample(){
   const sid = $("sampleSelect").value;
   if (!sid){ alert("请先在下拉框中选择一张测试集样本"); return; }
+  const t0 = Date.now();
+  const tick = setInterval(function(){
+    $("predictResult").innerHTML = "<p>正在识别选中的测试集样本 sample_id=" + esc(sid) + "，已用 " + Math.round((Date.now()-t0)/1000) + " 秒…</p>";
+  }, 500);
   $("predictResult").innerHTML = "<p>正在识别选中的测试集样本 sample_id=" + esc(sid) + "，请稍候…</p>";
   try{
-    const data = await apiPost("/api/predict_sample", {sample_id: parseInt(sid, 10)});
+    const data = await apiPost("/api/predict_sample", {sample_id: parseInt(sid, 10), device: readTrainOptions().device});
+    clearInterval(tick);
     renderPrediction(data.prediction);
   } catch(e){
+    clearInterval(tick);
     $("predictResult").innerHTML = "<p class='bad'>❌ 识别失败：" + esc(e.message) + "</p>";
   }
 }
@@ -767,7 +816,26 @@ async function runPreflight(refresh){
     $("preflightArea").innerHTML = "<p class='bad'>读取预检结果失败：" + esc(e.message) + "</p>";
   }
 }
-async function refreshAll(){ await refreshStatus(); await loadResults(); await runPreflight(false); }
+async function loadUploads(){
+  try{
+    const d = await apiGet("/api/uploads");
+    const u = d.uploads || {};
+    $("uploadsArea").innerHTML = "<p>上传目录：<code>" + esc(u.path) + "</code></p>" +
+      "<p>占用 <b>" + esc(u.mb) + " MB</b>（" + esc(u.files) + " 个文件，" + esc(u.dirs) + " 个子目录）</p>";
+  } catch(e){
+    $("uploadsArea").innerHTML = "<p class='bad'>读取失败：" + esc(e.message) + "</p>";
+  }
+}
+async function cleanUploads(){
+  if (!confirm("确认清理上传目录？当前正在使用的数据集会保留，其它上传副本会被删除。")) return;
+  try{
+    const d = await apiPost("/api/uploads/clean", {});
+    $("uploadsArea").innerHTML = "<p class='ok'>✅ 已清理 " + esc(d.cleanup.removed) + " 项，剩余占用 <b>" + esc(d.uploads.mb) + " MB</b></p>";
+  } catch(e){
+    $("uploadsArea").innerHTML = "<p class='bad'>清理失败：" + esc(e.message) + "</p>";
+  }
+}
+async function refreshAll(){ await refreshStatus(); await loadResults(); await runPreflight(false); await loadUploads(); }
 
 window.addEventListener("DOMContentLoaded", function(){
   refreshAll();

@@ -1,5 +1,5 @@
 {
-  "checkpoint": "artifacts\\train_encoder\\models\\metric_encoder_convnext_tiny.pt",
+  "checkpoint": "artifacts/train_encoder/models/metric_encoder_convnext_tiny.pt",
   "sha256": "0e2ec8067f5be8767ea4d47b957d10bdacb1a63cc839afcc0a0917ff1d5e4a1a",
   "format": "ROSE_METRIC_ENCODER_V1",
   "arch": "convnext_tiny",

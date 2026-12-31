@@ -150,7 +150,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     # 10. console (offline visual console; not a JSON business subcommand)
     p = sub.add_parser("console", help="启动离线可视化操控台（浏览器点击按钮操作，默认 127.0.0.1:8765）")
-    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--host", default="127.0.0.1", help="监听地址；默认仅本机 127.0.0.1。0.0.0.0 无鉴权，仅限受信网络并会显示警告")
     p.add_argument("--port", type=int, default=8765)
     p.add_argument("--artifacts", default=None)
     p.add_argument("--dataset-root", default=None)
@@ -160,7 +160,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     # 11. preflight (environment self-check before running anything else)
     p = sub.add_parser("preflight", help="运行环境预检：缺失依赖时给出安装命令并阻止继续使用")
-    p.add_argument("--profile", choices=["runtime", "build"], default="runtime",
+    p.add_argument("--profile", choices=["browse", "runtime", "build"], default="runtime",
                    help="runtime=使用已编译引擎（默认）；build=从源码编译，gcc/cmake/make 变为必需")
     p.add_argument("--json", action="store_true", help="以 JSON 输出检查结果")
     p.add_argument("--allow-missing", action="store_true", help="即使缺失必需项也返回 0（仅用于排查）")
@@ -184,11 +184,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 allow_missing=bool(getattr(args, "allow_missing", False)),
             )
 
-        # 环境预检门禁：缺必需项时阻止业务命令与操控台启动。
+        # 环境预检门禁：缺必需项时阻止业务命令启动。操控台例外——它内部按
+        # browse 档自行门禁（缺 torch 等重依赖时仍可浏览结果，仅识别/训练
+        # 入口被禁用），不能在 CLI 层被 runtime 档一刀切拦死。
         from .preflight import enforce_preflight, format_report, skip_requested
 
         explicit_skip = bool(getattr(args, "skip_preflight", False))
-        if not explicit_skip and not skip_requested():
+        if cmd != "console" and not explicit_skip and not skip_requested():
             blocked = enforce_preflight("runtime")
             if blocked is not None:
                 sys.stderr.write(format_report(blocked) + "\n")
@@ -216,6 +218,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 seed=args.seed,
                 ratios=tuple(args.ratios),
                 aug_factor=args.aug_factor,
+                progress=True,
             )
             _print_json(
                 {

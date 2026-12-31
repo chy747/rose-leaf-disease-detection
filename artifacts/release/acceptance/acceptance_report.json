@@ -1,8 +1,8 @@
 {
   "acceptance_matrix": "SPEC 11.2",
   "artifacts": "artifacts",
-  "dataset_root": "C:\\Users\\13998\\OneDrive\\Desktop\\选题3-数据集\\ros",
-  "python": "3.12.14 (main, Sep  1 2026, 14:17:39) [MSC v.1944 64 bit (AMD64)]",
+  "dataset_root": "/mnt/c/Users/13998/OneDrive/Desktop/选题3-数据集/ros",
+  "python": "3.13.7 (main, Oct 17 2026, 05:53:03) [GCC 15.2.0]",
   "passed": true,
   "total": 11,
   "passed_count": 11,
@@ -168,10 +168,10 @@
       "evidence": {
         "source_sample_id": 6,
         "source_rel_image_key": "Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (14).jpg",
-        "original_file": "C:\\Users\\13998\\OneDrive\\Desktop\\选题3-数据集\\ros\\Original_Rose_leaf_Disease_Dataset\\Test\\Black Sport\\Black_Sport (14).jpg",
+        "original_file": "/mnt/c/Users/13998/OneDrive/Desktop/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (14).jpg",
         "decoy_files": [
-          "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_rename_attack_fityggsm\\Insect_Hole_FAKE_Black_Spot.jpg",
-          "C:\\Users\\13998\\AppData\\Local\\Temp\\rose_rename_attack_fityggsm\\Healthy_Leaf_100pct.jpg"
+          "/tmp/rose_rename_attack_4ocdcdas/Insect_Hole_FAKE_Black_Spot.jpg",
+          "/tmp/rose_rename_attack_4ocdcdas/Healthy_Leaf_100pct.jpg"
         ],
         "max_abs_feature_diff": 0.0,
         "same_pred_label": true,
@@ -283,7 +283,7 @@
       "detail": "checked 12 PNGs, all 300 dpi and non-empty=True",
       "evidence": [
         {
-          "path": "artifacts\\evidence\\fig1_system_flow.png",
+          "path": "artifacts/evidence/fig1_system_flow.png",
           "size": [
             4245,
             2647
@@ -296,7 +296,7 @@
           "ok": true
         },
         {
-          "path": "artifacts\\evidence\\fig2_exp2_bench.png",
+          "path": "artifacts/evidence/fig2_exp2_bench.png",
           "size": [
             5277,
             5534
@@ -309,7 +309,7 @@
           "ok": true
         },
         {
-          "path": "artifacts\\evidence\\fig3_single_prediction.png",
+          "path": "artifacts/evidence/fig3_single_prediction.png",
           "size": [
             4788,
             2812
@@ -322,33 +322,7 @@
           "ok": true
         },
         {
-          "path": "artifacts\\evidence\\fig_confusion_pair.png",
-          "size": [
-            4008,
-            1923
-          ],
-          "dpi": [
-            299.9994,
-            299.9994
-          ],
-          "bytes": 325033,
-          "ok": true
-        },
-        {
-          "path": "artifacts\\evidence\\fig_exp1_accuracy.png",
-          "size": [
-            3984,
-            1997
-          ],
-          "dpi": [
-            299.9994,
-            299.9994
-          ],
-          "bytes": 250511,
-          "ok": true
-        },
-        {
-          "path": "artifacts\\evidence\\figA1_ae_flow.png",
+          "path": "artifacts/evidence/figA1_ae_flow.png",
           "size": [
             4128,
             2416
@@ -361,7 +335,7 @@
           "ok": true
         },
         {
-          "path": "artifacts\\evidence\\figS1_balltree_state.png",
+          "path": "artifacts/evidence/figS1_balltree_state.png",
           "size": [
             7001,
             2612
@@ -374,7 +348,7 @@
           "ok": true
         },
         {
-          "path": "artifacts\\evidence\\figS2_heap_state.png",
+          "path": "artifacts/evidence/figS2_heap_state.png",
           "size": [
             4189,
             2607
@@ -387,7 +361,7 @@
           "ok": true
         },
         {
-          "path": "artifacts\\exp1\\figures\\fig_confusion_pair.png",
+          "path": "artifacts/evidence/fig_confusion_pair.png",
           "size": [
             4008,
             1923
@@ -400,7 +374,7 @@
           "ok": true
         },
         {
-          "path": "artifacts\\exp1\\figures\\fig_exp1_accuracy.png",
+          "path": "artifacts/evidence/fig_exp1_accuracy.png",
           "size": [
             3984,
             1997
@@ -413,7 +387,33 @@
           "ok": true
         },
         {
-          "path": "artifacts\\exp2\\figures\\fig2_exp2_bench.png",
+          "path": "artifacts/exp1/figures/fig_confusion_pair.png",
+          "size": [
+            4008,
+            1923
+          ],
+          "dpi": [
+            299.9994,
+            299.9994
+          ],
+          "bytes": 325033,
+          "ok": true
+        },
+        {
+          "path": "artifacts/exp1/figures/fig_exp1_accuracy.png",
+          "size": [
+            3984,
+            1997
+          ],
+          "dpi": [
+            299.9994,
+            299.9994
+          ],
+          "bytes": 250511,
+          "ok": true
+        },
+        {
+          "path": "artifacts/exp2/figures/fig2_exp2_bench.png",
           "size": [
             5277,
             5534
@@ -426,7 +426,7 @@
           "ok": true
         },
         {
-          "path": "artifacts\\predict_one\\fig3_single_prediction.png",
+          "path": "artifacts/predict_one/fig3_single_prediction.png",
           "size": [
             4788,
             2812
@@ -441,5 +441,5 @@
       ]
     }
   ],
-  "timestamp": "2026-12-30 10:16:56"
+  "timestamp": "2027-01-01 00:22:47"
 }

@@ -1,7 +1,11 @@
 """Online single-image prediction and batch evaluation (drives rose_engine via subprocess)."""
 from __future__ import annotations
 
+import datetime
+import hashlib
+import platform
 import random
+import socket
 import tempfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
@@ -37,6 +41,159 @@ def _parse_filter_pair(filter_pair: Union[str, Sequence[int], None]) -> Optional
     if not (0 <= u < NUM_CLASSES and 0 <= v < NUM_CLASSES):
         raise ValueError("filter pair ids must be in 0..4")
     return u, v
+
+
+def softmax_confidence(pred: Dict[str, Any]) -> Optional[float]:
+    """Relative confidence in [0, 1] from a softmax over -d^2 of the top-K neighbors.
+
+    The raw engine score is an unbounded inverse-distance sum (not a probability);
+    this converts the neighbour distances into a normalised confidence the UI can
+    show as a percentage.
+    """
+    neighbors = pred.get("neighbors") or []
+    if not neighbors:
+        return None
+    vals = []
+    for nb in neighbors:
+        try:
+            d = float(nb.get("dist"))
+        except (TypeError, ValueError):
+            continue
+        vals.append(-d * d)
+    if not vals:
+        return None
+    m = max(vals)
+    exps = [__import__("math").exp(v - m) for v in vals]
+    total = sum(exps)
+    if total <= 0:
+        return None
+    # Weight by vote share of the predicted label among the K neighbours.
+    pred_label = pred.get("pred_label")
+    votes = pred.get("votes") or []
+    share = 0.0
+    k_used = pred.get("k_used") or len(neighbors)
+    try:
+        share = float(votes[int(pred_label)]) / max(1.0, float(k_used))
+    except (TypeError, ValueError, IndexError):
+        share = 0.0
+    # Combine distance-softmax mass of the winning class with its vote share.
+    win_mass = 0.0
+    for nb, e in zip(neighbors, exps):
+        try:
+            if int(nb.get("label")) == int(pred_label):
+                win_mass += e / total
+        except (TypeError, ValueError):
+            continue
+    return max(0.0, min(1.0, 0.5 * win_mass + 0.5 * share))
+
+
+def assess_rejection(
+    pred: Dict[str, Any],
+    tau_abs: Optional[float],
+    tau_ratio: Optional[float],
+) -> Dict[str, Any]:
+    """Open-set rejection assessment from the top-2 neighbour distances.
+
+    ``tau_abs``   : reject when the top-1 distance exceeds this absolute bound.
+    ``tau_ratio`` : reject when d1/d2 exceeds this ratio (d2 = second-nearest
+                    neighbour of a *different* class; large ratios mean the
+                    query sits deep inside one class with no competition).
+    Both thresholds are calibrated on the VAL split (see
+    ``scripts/calibrate_reject_thresholds.py``) and default to None (closed-set).
+    """
+    neighbors = pred.get("neighbors") or []
+    d1 = None
+    d2_other = None
+    if neighbors:
+        try:
+            d1 = float(neighbors[0].get("dist"))
+        except (TypeError, ValueError):
+            d1 = None
+        top_label = neighbors[0].get("label")
+        for nb in neighbors[1:]:
+            try:
+                if int(nb.get("label")) != int(top_label):
+                    d2_other = float(nb.get("dist"))
+                    break
+            except (TypeError, ValueError):
+                continue
+    rejected = False
+    reason = None
+    if tau_abs is not None and d1 is not None and d1 > float(tau_abs):
+        rejected = True
+        reason = f"top1_dist={d1:.4f} > tau_abs={float(tau_abs):.4f}"
+    if (
+        not rejected
+        and tau_ratio is not None
+        and d1 is not None
+        and d2_other is not None
+        and d2_other > 0
+    ):
+        ratio = d1 / d2_other
+        if ratio > float(tau_ratio):
+            rejected = True
+            reason = f"top1/top2={ratio:.4f} > tau_ratio={float(tau_ratio):.4f}"
+    return {
+        "rejected": bool(rejected),
+        "reason": reason,
+        "top1_dist": d1,
+        "top2_dist_other_class": d2_other,
+        "tau_abs": tau_abs,
+        "tau_ratio": tau_ratio,
+    }
+
+
+def load_reject_thresholds(
+    path: Optional[Union[str, Path]] = None,
+    train_bank: Optional[Union[str, Path]] = None,
+) -> Dict[str, Any]:
+    """Load calibrated rejection thresholds (see scripts/calibrate_reject_thresholds.py).
+
+    Search order: explicit ``path`` -> ``$ROSE_REJECT_THRESHOLDS`` ->
+    ``<train_bank>/../../validate/reject_thresholds.json`` ->
+    ``<cwd>/artifacts/validate/reject_thresholds.json`` ->
+    ``<package_dir>/../artifacts/validate/reject_thresholds.json`` (source tree).
+    Returns ``{}`` (closed-set, no rejection) when no calibration file is found.
+    """
+    import json as _json
+    import os as _os
+
+    candidates: List[Path] = []
+    if path is not None:
+        candidates.append(Path(path))
+    env = _os.environ.get("ROSE_REJECT_THRESHOLDS")
+    if env:
+        candidates.append(Path(env))
+    if train_bank is not None:
+        bank_path = Path(train_bank)
+        # <artifacts>/features/<track>/bank.bin -> <artifacts>/validate/...
+        for anc in (bank_path.parent.parent, bank_path.parent.parent.parent):
+            candidates.append(anc / "validate" / "reject_thresholds.json")
+    candidates.append(Path("artifacts") / "validate" / "reject_thresholds.json")
+    # Source-tree fallback: works regardless of the current working directory
+    # (e.g. the console runs the CLI with cwd = dist/app, not the repo root).
+    _repo_root = Path(__file__).resolve().parent.parent
+    candidates.append(_repo_root / "artifacts" / "validate" / "reject_thresholds.json")
+    for cand in candidates:
+        try:
+            if cand.is_file():
+                d = _json.loads(cand.read_text(encoding="utf-8"))
+                if isinstance(d, dict):
+                    return {k: d.get(k) for k in ("tau_abs", "tau_ratio", "source", "percentile") if k in d}
+        except Exception:
+            continue
+    return {}
+
+
+def _safe_sha256(path: Path) -> Optional[str]:
+    try:
+        h = hashlib.sha256()
+        with open(path, "rb") as fh:
+            for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+                h.update(chunk)
+        return h.hexdigest()
+    except Exception:
+        return None
 
 
 def predict_one(
@@ -117,6 +274,17 @@ def predict_one(
                 ],
                 engine=engine,
             )
+
+    conf = softmax_confidence(pred)
+    thresholds = load_reject_thresholds(train_bank=train_bank)
+    reject = assess_rejection(pred, thresholds.get("tau_abs"), thresholds.get("tau_ratio"))
+    if conf is not None:
+        pred["confidence"] = float(conf)
+    pred["rejection"] = reject
+    pred["closed_set_note"] = (
+        "本模型为封闭集 5 类分类（黑斑病/霜霉病/干叶/健康叶/虫孔），"
+        "置信度与拒识仅作参考；疑似非玫瑰叶图片请人工复核"
+    )
 
     result: Dict[str, Any] = {
         "image": str(image_path),
@@ -213,6 +381,28 @@ def predict_batch(
         pair_csv = out / f"filter_pair_{pair[0]}_{pair[1]}.csv"
         args += ["--filter-pair", f"{pair[0]},{pair[1]}", "--out-pair", str(pair_csv)]
     pb = run_engine_json(args, engine=engine)
+    # Record provenance so the console can distinguish a live run from a
+    # historical artifact shipped with the repository.
+    try:
+        _mh = hashlib.sha256(Path(manifest).read_bytes()).hexdigest()
+    except Exception:
+        _mh = None
+    pb["provenance"] = {
+        "generated_at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
+        "host": socket.gethostname(),
+        "platform": platform.platform(),
+        "manifest": str(manifest),
+        "manifest_sha256": _mh,
+        "dataset_root": str(dataset_root) if dataset_root else None,
+        "encoder_ckpt": str(encoder_ckpt) if encoder_ckpt else None,
+        "feature_bank": str(feature_bank),
+        "feature_bank_sha256": _safe_sha256(Path(feature_bank)),
+        "device": str(device),
+        "k": int(k),
+        "beta": float(beta),
+        "mode": str(retrieval_mode),
+        "python": platform.python_version(),
+    }
     write_json(out / "predict_batch.json", pb)
 
     graph_json = out / "confusion_graph.json"

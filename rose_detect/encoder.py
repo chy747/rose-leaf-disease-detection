@@ -547,6 +547,64 @@ def _cuda_smoke_test(device: torch.device) -> None:
             raise RuntimeError("CUDA smoke test produced non-finite values")
 
 
+def estimate_vram_gb(train_mode: str, batch_size: int) -> float:
+    """Conservative VRAM estimate (GB) for the ConvNeXt-Tiny encoder.
+
+    Full fine-tuning of the 28M-parameter encoder with batch 32 needs roughly
+    5-6 GB on consumer GPUs (weights + optimizer states + activations);
+    neck-only training keeps the frozen backbone in inference mode and fits
+    smaller cards. The formula is deliberately conservative so that a card
+    below the estimate fails fast with an actionable message instead of
+    dying with CUDA OOM mid-epoch.
+    """
+    canonical = "neck-only" if train_mode in ("neck-only", "neck_only") else "full"
+    base = 2.2 if canonical == "neck-only" else 3.0
+    per_sample = 0.085
+    return base + per_sample * float(int(batch_size))
+
+
+def check_vram(
+    device: torch.device,
+    train_mode: str,
+    batch_size: int,
+    progress: bool = True,
+) -> Optional[float]:
+    """Fail fast when the CUDA card cannot plausibly hold the training run.
+
+    Returns the card's total VRAM in GB, or ``None`` on CPU / on lookup
+    failure (never blocks training on a lookup error).
+    """
+    if device.type != "cuda":
+        return None
+    try:
+        idx = device.index if device.index is not None else torch.cuda.current_device()
+        total_gb = torch.cuda.get_device_properties(idx).total_memory / (1024 ** 3)
+    except Exception:
+        return None
+    need_gb = estimate_vram_gb(train_mode, batch_size)
+    canonical = "neck-only" if train_mode in ("neck-only", "neck_only") else "full"
+    if total_gb + 0.25 < need_gb:
+        msg = (
+            f"GPU 显存不足：{total_gb:.1f} GB 可用，约需 {need_gb:.1f} GB "
+            f"（train-mode={canonical}，batch-size={int(batch_size)}）。"
+        )
+        if canonical == "full":
+            msg += (
+                " 可选：① 训练参数改“仅训练投影头（neck-only）”；"
+                "② 减小 batch-size（如 16）；③ 运行设备改 CPU。"
+            )
+            raise RuntimeError(msg)
+        if progress:
+            print("[train_encoder] ⚠ " + msg + " 建议减小 batch-size 或改用 CPU。", flush=True)
+    elif progress and total_gb < need_gb + 0.5:
+        print(
+            f"[train_encoder] ⚠ 显存余量紧张：{total_gb:.1f} GB 可用，约需 {need_gb:.1f} GB；"
+            "如出现 CUDA OOM 请减小 batch-size 或改用 neck-only。",
+            flush=True,
+        )
+    return total_gb
+
+
 def resolve_device(device: Union[str, torch.device, None] = "auto") -> torch.device:
     """Resolve ``auto|cpu|cuda|cuda:N`` with a real CUDA matmul smoke test."""
     if isinstance(device, torch.device):
@@ -1207,6 +1265,21 @@ def train_encoder(
     dev = resolve_device(device)
     if dev.type == "cuda":
         _cuda_smoke_test(dev)
+        check_vram(dev, canonical_mode, batch_size, progress=progress)
+    if progress:
+        if dev.type == "cuda":
+            try:
+                idx = dev.index if dev.index is not None else torch.cuda.current_device()
+                props = torch.cuda.get_device_properties(idx)
+                print(
+                    f"[train_encoder] device=cuda ({props.name}, {props.total_memory / (1024 ** 3):.1f} GB) "
+                    f"requested={device!r}",
+                    flush=True,
+                )
+            except Exception:
+                print(f"[train_encoder] device=cuda requested={device!r}", flush=True)
+        else:
+            print(f"[train_encoder] device=cpu (CUDA unavailable or requested cpu) requested={device!r}", flush=True)
 
     rows = _load_manifest_rows(manifest_path)
     if not rows:

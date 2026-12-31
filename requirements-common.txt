@@ -1,0 +1,10 @@
+# 玫瑰花叶病虫害检测系统 · Python 依赖（公共部分）
+# 这些包与 torch/torchvision 无关，CPU 与 GPU 环境通用。
+numpy==2.3.5
+pillow==12.3.0
+matplotlib==3.11.2
+scipy==1.18.1
+pandas==3.0.1
+scikit-image==0.26.0
+# 测试工具
+pytest

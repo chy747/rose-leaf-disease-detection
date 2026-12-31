@@ -22,6 +22,7 @@ import os
 import random
 import re
 import shutil
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
@@ -90,12 +91,15 @@ def resolve_original_root(dataset_root: Any) -> Path:
 
     Resolution order:
       1. ``<dataset_root>/Original_Rose_leaf_Disease_Dataset``;
-      2. ``dataset_root`` itself when it directly contains ``Train`` and ``Test``;
+      2. ``dataset_root`` itself when it directly contains ``Train`` and ``Test``
+         **and** its directory name is ``Original_Rose_leaf_Disease_Dataset``
+         (or a name that does not look like a variant set, e.g. ``ros``);
       3. the unique descendant directory containing
          ``Original_Rose_leaf_Disease_Dataset``.
 
-    If none of these matches, ``ValueError`` is raised.  This function never
-    falls back to ``Precessed`` or ``Augmented`` subsets.
+    ``Precessed_*`` / ``Augmented_*`` / ``*_Augmented_*`` variant directories
+    are never accepted, even when they happen to contain ``Train`` and ``Test``.
+    If none of these matches, ``ValueError`` is raised.
     """
     root = Path(dataset_root)
     if not root.exists():
@@ -110,7 +114,8 @@ def resolve_original_root(dataset_root: Any) -> Path:
 
     direct_child_names = {p.name.lower() for p in root.iterdir() if p.is_dir()}
     if "train" in direct_child_names and "test" in direct_child_names:
-        return root
+        if not is_variant_dataset_name(root.name):
+            return root
 
     matches: List[Path] = []
     for dirpath, dirnames, _filenames in os.walk(root):
@@ -132,6 +137,23 @@ def resolve_original_root(dataset_root: Any) -> Path:
         f"cannot locate {ORIGINAL_DATASET_DIR_NAME} under {root}; "
         "Precessed/Augmented subsets are never used as fallback"
     )
+
+
+def is_variant_dataset_name(name: str) -> bool:
+    """Return True for the derived/variant dataset folder names.
+
+    ``Augmented_Train_Rose_Leaf_Dataset`` and ``Precessed_Rose_Leaf_Dataset``
+    (and case variants such as ``precessed_*`` / ``augmented_*``) must never be
+    accepted as the authoritative original-image root.
+    """
+    text = str(name or "").strip().lower()
+    if not text:
+        return False
+    if text.startswith("augmented") or text.startswith("precessed") or text.startswith("processed"):
+        return True
+    if "augmented" in text or "precessed" in text:
+        return True
+    return False
 
 
 def read_manifest(manifest_path: Any) -> List[Dict[str, str]]:
@@ -175,6 +197,32 @@ def _dct_matrix(n: int) -> np.ndarray:
 
 
 _DCT32 = _dct_matrix(32)
+
+
+def _collect_prefix_neighbors(prefix: int, max_bits: int, out: List[int]) -> None:
+    """Collect all 16-bit integers within ``max_bits`` Hamming distance of ``prefix``."""
+    out.append(prefix)
+    if max_bits <= 0:
+        return
+    bits = [1 << b for b in range(16)]
+    if max_bits >= 1:
+        for a in bits:
+            out.append(prefix ^ a)
+    if max_bits >= 2:
+        for a in range(16):
+            for b in range(a + 1, 16):
+                out.append(prefix ^ bits[a] ^ bits[b])
+    if max_bits >= 3:
+        for a in range(16):
+            for b in range(a + 1, 16):
+                for c in range(b + 1, 16):
+                    out.append(prefix ^ bits[a] ^ bits[b] ^ bits[c])
+    if max_bits >= 4:
+        for a in range(16):
+            for b in range(a + 1, 16):
+                for c in range(b + 1, 16):
+                    for d in range(c + 1, 16):
+                        out.append(prefix ^ bits[a] ^ bits[b] ^ bits[c] ^ bits[d])
 
 
 def compute_phash64(rgb: np.ndarray) -> str:
@@ -786,6 +834,7 @@ def prepare_data(
     seed: int = DEFAULT_SEED,
     ratios: Sequence[float] = DEFAULT_RATIOS,
     aug_factor: int = DEFAULT_AUG_FACTOR,
+    progress: bool = False,
 ) -> Dict[str, Any]:
     """Run the complete data-governance pipeline and write all artifacts."""
     aug_factor = int(aug_factor)
@@ -804,6 +853,14 @@ def prepare_data(
     out_abs = Path(out_dir).resolve()
     out_abs.mkdir(parents=True, exist_ok=True)
 
+    def _say(msg: str) -> None:
+        if progress:
+            # Progress goes to stderr so the CLI's JSON stdout stays parseable.
+            print(f"[prepare_data] {msg}", file=sys.stderr, flush=True)
+
+    _say(f"dataset_root={root_abs}")
+    _say(f"original_root={original_root}")
+
     original_prefix = ""
     try:
         original_prefix = original_root.relative_to(root_abs).as_posix()
@@ -818,7 +875,12 @@ def prepare_data(
     p2_candidates: List[Dict[str, Any]] = []
 
     # ---- Scan originals: P1 -> P2 -------------------------------------
+    _say("stage 1/7 scanning original images (P1 label -> P2 decode/pHash)")
+    _scan_total = 0
     for path in _find_image_files(original_root):
+        _scan_total += 1
+        if progress and _scan_total % 250 == 0:
+            _say(f"  scanned {_scan_total} images ...")
         raw_rel_key = path.relative_to(original_root).as_posix()
         try:
             rel_image_key = path.relative_to(root_abs).as_posix()
@@ -889,6 +951,8 @@ def prepare_data(
 
         p2_candidates.append(rec)
 
+    _say(f"stage 2/7 P1-P2 done: received={sum(received)} excluded={sum(excluded)} p2_candidates={len(p2_candidates)}")
+
     # ---- P3: SHA-256 label conflict (exclude all copies) ---------------
     by_sha: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
     for rec in p2_candidates:
@@ -910,6 +974,7 @@ def prepare_data(
     after_p3 = [
         rec for rec in p2_candidates if rec["exclude_reason"] is None
     ]
+    _say(f"stage 3/7 P3 done: after_p3={len(after_p3)}")
 
     # ---- P4: same-label exact duplicate, keep lexicographic first -------
     by_label_sha: Dict[Tuple[int, str], List[Dict[str, Any]]] = defaultdict(list)
@@ -933,8 +998,10 @@ def prepare_data(
     after_p4 = [
         rec for rec in after_p3 if rec["exclude_reason"] is None
     ]
+    _say(f"stage 4/7 P4 done: after_p4={len(after_p4)}")
 
     # ---- P5: dHash homology clustering (union-find) ---------------------
+    _say(f"stage 5/7 P5 homology clustering over {len(after_p4)} images (O(n^2) worst case)")
     n_pre = len(after_p4)
     parent = list(range(n_pre))
     hashes = [int(str(rec["phash64"]), 16) for rec in after_p4]
@@ -954,27 +1021,55 @@ def prepare_data(
             else:
                 parent[ra] = rb
 
+    # Two images can only be near-duplicates if their 64-bit pHashes are within
+    # HOMOLOGY_HAMMING_THRESHOLD bits.  Instead of testing all n(n-1)/2 pairs,
+    # bucket by a coarse key (first 16 bits) and probe the 3x3 neighborhood of
+    # keys that can possibly share <=4 differing bits in the first 16 bits.
+    # This is an exact pruning: pairs with a larger prefix difference cannot
+    # have total Hamming distance <= threshold.
+    from collections import defaultdict as _dd
+
+    buckets: Dict[int, List[int]] = _dd(list)
+    for idx, h in enumerate(hashes):
+        buckets[h >> 48].append(idx)
+    _prefix_candidates = 0
     for i in range(n_pre):
         hi = hashes[i]
+        prefix = hi >> 48
+        # Enumerate prefixes within Hamming distance <= threshold of `prefix`.
+        # 16-bit space: C(16,0)+C(16,1)+C(16,2)+C(16,3)+C(16,4) = 1+16+120+560+1820 = 2517
+        # neighbours worst case, but only non-empty buckets are probed.
+        neigh: List[int] = []
+        _collect_prefix_neighbors(prefix, HOMOLOGY_HAMMING_THRESHOLD, neigh)
+        cand_ids: List[int] = []
+        for npfx in neigh:
+            for j in buckets.get(npfx, ()):
+                if j > i:
+                    cand_ids.append(j)
+        _prefix_candidates += len(cand_ids)
         thumb_i = after_p4[i].get("_thumb32")
-        for j in range(i + 1, n_pre):
-            if (hi ^ hashes[j]).bit_count() <= HOMOLOGY_HAMMING_THRESHOLD:
-                # Pixel-level confirmation: a 64-bit pHash over white-background rose
-                # leaves can collide between visually unrelated images; a true
-                # near-duplicate must also agree at 32x32 RGB (MAE <= threshold).
-                thumb_j = after_p4[j].get("_thumb32")
-                if thumb_i is not None and thumb_j is not None:
-                    mae = float(
-                        np.mean(
-                            np.abs(
-                                thumb_i.astype(np.float32)
-                                - thumb_j.astype(np.float32)
-                            )
+        for j in cand_ids:
+            if (hi ^ hashes[j]).bit_count() > HOMOLOGY_HAMMING_THRESHOLD:
+                continue
+            # Pixel-level confirmation: a 64-bit pHash over white-background rose
+            # leaves can collide between visually unrelated images; a true
+            # near-duplicate must also agree at 32x32 RGB (MAE <= threshold).
+            thumb_j = after_p4[j].get("_thumb32")
+            if thumb_i is not None and thumb_j is not None:
+                mae = float(
+                    np.mean(
+                        np.abs(
+                            thumb_i.astype(np.float32)
+                            - thumb_j.astype(np.float32)
                         )
                     )
-                    if mae > HOMOLOGY_PIXEL_MAE_THRESHOLD:
-                        continue
-                union(i, j)
+                )
+                if mae > HOMOLOGY_PIXEL_MAE_THRESHOLD:
+                    continue
+            union(i, j)
+        if progress and (i + 1) % 500 == 0:
+            _say(f"  homology scan {i + 1}/{n_pre} (candidates={_prefix_candidates}) ...")
+    _say(f"  homology candidate pairs checked={_prefix_candidates} (vs {n_pre * (n_pre - 1) // 2} brute-force)")
     for rec in after_p4:
         rec.pop("_thumb32", None)
 
@@ -1062,6 +1157,10 @@ def prepare_data(
     valid_keys = {str(rec["rel_image_key"]) for rec in valid_sorted}
 
     # ---- Stratified split (homology clusters are atomic) ----------------
+    _say(
+        f"stage 6/7 stratified 7:1:2 split over {len(final_clusters)} "
+        f"homology clusters (valid originals={len(valid_sorted)})"
+    )
     if external_split is not None and str(external_split) != "":
         ext_assignment = _read_external_split(
             external_split, valid_keys, original_prefix
@@ -1223,6 +1322,10 @@ def prepare_data(
         )
 
     # ---- Write CSV artifacts --------------------------------------------
+    _say(
+        f"stage 7/7 writing manifest/audit/demo artifacts to {out_abs} "
+        f"(rows={len(manifest_rows)}, excluded={len(exclusions)})"
+    )
     manifest_path = out_abs / "split_manifest.csv"
     excluded_path = out_abs / "excluded_audit.csv"
     accounting_path = out_abs / "accounting.json"
@@ -1404,6 +1507,7 @@ def prepare_data(
 
 __all__ = [
     "resolve_original_root",
+    "is_variant_dataset_name",
     "read_manifest",
     "apply_augmentation",
     "load_manifest_image",

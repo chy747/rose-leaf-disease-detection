@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import base64
 import csv
+import hashlib
 import html
 import io
 import json
@@ -33,13 +34,23 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from . import __version__
 from .constants import ZH_NAMES, label_zh, normalize_label
-from .data_governance import read_manifest, resolve_original_root
+from .data_governance import is_variant_dataset_name, read_manifest, resolve_original_root
 from .engine import resolve_engine
 
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"}
 _UNSAFE_NAME_RE = re.compile(r"[^A-Za-z0-9_.\-\u4e00-\u9fff]+")
 DATASET_DIR_NAME = "选题3-数据集"
 REPO_MARKER_DIR = "rose_detect"
+# 真实 ConvNeXt-Tiny + Neck 权重约 108 MB；小于该阈值视为 LFS 指针/损坏文件。
+MIN_CHECKPOINT_BYTES = 10 * 1024 * 1024
+# 上传 ZIP 的大小上限（压缩包本身）与解压后的总字节上限。
+MAX_UPLOAD_BYTES = 2 * 1024 * 1024 * 1024
+MAX_EXTRACTED_BYTES = 4 * 1024 * 1024 * 1024
+MAX_EXTRACTED_FILES = 60000
+# 生成报告内联图片的最大边长（降采样以控制 HTML 体积）。
+REPORT_IMAGE_MAX_SIZE = 800
+# 保留最近的检测报告份数，其余自动清理。
+REPORT_KEEP_LATEST = 5
 
 
 # ---------------------------------------------------------------------------
@@ -101,6 +112,67 @@ def _sha256_bytes(data: bytes) -> str:
     import hashlib
 
     return hashlib.sha256(data).hexdigest()
+
+
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def inspect_checkpoint_file(path: Path, expected_sha256: Optional[str] = None) -> Dict[str, Any]:
+    """Validate that a model checkpoint is a real weight file, not a Git LFS pointer.
+
+    Returns ``{"ok": bool, "reason": str, "bytes": int, "is_lfs_pointer": bool,
+    "sha256": str|None}``.
+    """
+    info: Dict[str, Any] = {
+        "ok": False,
+        "reason": "",
+        "bytes": 0,
+        "is_lfs_pointer": False,
+        "sha256": None,
+    }
+    try:
+        if not path.is_file():
+            info["reason"] = "缺少权重文件"
+            return info
+        size = path.stat().st_size
+        info["bytes"] = int(size)
+        if size == 0:
+            info["reason"] = "权重文件为空（0 字节）"
+            return info
+        with open(path, "rb") as fh:
+            head = fh.read(256)
+        if head.lstrip().startswith(b"version https://git-lfs.github.com/spec/v1"):
+            info["is_lfs_pointer"] = True
+            info["reason"] = (
+                f"权重文件是 Git LFS 指针（仅 {size} 字节），请执行 `git lfs pull` "
+                "或下载完整权重后重试"
+            )
+            return info
+        if size < MIN_CHECKPOINT_BYTES:
+            info["reason"] = (
+                f"权重文件过小（{size} 字节，真实权重约 108 MB），"
+                "疑似下载不完整或仍是 LFS 指针"
+            )
+            return info
+        digest = _sha256_file(path)
+        info["sha256"] = digest
+        if expected_sha256 and str(expected_sha256).strip():
+            if digest.lower() != str(expected_sha256).strip().lower():
+                info["reason"] = (
+                    "权重 SHA-256 与元数据不一致："
+                    f"期望 {str(expected_sha256)[:16]}…，实际 {digest[:16]}…"
+                )
+                return info
+        info["ok"] = True
+        return info
+    except Exception as exc:  # pragma: no cover - defensive
+        info["reason"] = f"无法读取权重文件：{type(exc).__name__}: {exc}"
+        return info
 
 
 def _cmd_display(cmd: Sequence[str]) -> str:
@@ -216,10 +288,23 @@ def safe_extract_zip(zip_path: Path, dest_dir: Path) -> Path:
         zf = zipfile.ZipFile(zip_path, "r")
     except zipfile.BadZipFile:
         raise ValueError("上传的文件不是有效的 ZIP 压缩包")
+    total_bytes = 0
+    actual_bytes = 0
+    file_count = 0
     with zf:
         for info in zf.infolist():
             if info.is_dir():
                 continue
+            file_count += 1
+            if file_count > MAX_EXTRACTED_FILES:
+                raise ValueError(
+                    f"ZIP 内文件数超过上限（{MAX_EXTRACTED_FILES}），已拒绝解压"
+                )
+            total_bytes += int(info.file_size or 0)
+            if total_bytes > MAX_EXTRACTED_BYTES:
+                raise ValueError(
+                    f"ZIP 解压后总大小超过上限（{MAX_EXTRACTED_BYTES // (1024 * 1024)} MB），已拒绝解压"
+                )
             target = (dest_dir / info.filename).resolve()
             try:
                 target.relative_to(dest_dir)
@@ -227,8 +312,44 @@ def safe_extract_zip(zip_path: Path, dest_dir: Path) -> Path:
                 raise ValueError(f"不安全的 ZIP 条目：{info.filename}")
             target.parent.mkdir(parents=True, exist_ok=True)
             with zf.open(info, "r") as src, target.open("wb") as dst:
-                shutil.copyfileobj(src, dst)
+                # Stream and count the *actual* decompressed bytes so a zip
+                # bomb with forged file_size headers cannot bypass the cap.
+                while True:
+                    chunk = src.read(1 << 20)
+                    if not chunk:
+                        break
+                    actual_bytes += len(chunk)
+                    if actual_bytes > MAX_EXTRACTED_BYTES:
+                        dst.close()
+                        try:
+                            target.unlink()
+                        except OSError:
+                            pass
+                        raise ValueError(
+                            f"ZIP 实际解压字节数超过上限（{MAX_EXTRACTED_BYTES // (1024 * 1024)} MB），已拒绝解压"
+                        )
+                    dst.write(chunk)
     return dest_dir
+
+
+def _sanitize_error_text(exc: BaseException, limit: int = 800) -> str:
+    """User-safe error text: type + message with local paths masked.
+
+    Raw exception strings frequently embed absolute paths (tracebacks, subprocess
+    stderr). They are replaced with ``~``-relative fragments so the frontend
+    never echoes the author's directory layout, while keeping the actionable
+    part of the message intact. Full details stay in the server log.
+    """
+    text = f"{type(exc).__name__}: {exc}"
+    try:
+        home = str(Path.home())
+        if home:
+            text = text.replace(home, "~").replace(home.replace("\\", "/"), "~")
+    except Exception:
+        pass
+    if len(text) > limit:
+        text = text[: limit - 1] + "…"
+    return text
 
 
 # ---------------------------------------------------------------------------
@@ -245,6 +366,11 @@ class JobManager:
         self._process: Optional[subprocess.Popen] = None
         self._thread: Optional[threading.Thread] = None
         self._history: List[Dict[str, Any]] = []
+
+    # When a step produces no output for this long, log a heartbeat so the
+    # UI keeps showing liveness (IO-bound phases such as dataset scanning on
+    # OneDrive/network drives can legitimately stay silent for minutes).
+    HEARTBEAT_SEC = 60.0
 
     # -- helpers ---------------------------------------------------------
     @property
@@ -405,11 +531,38 @@ class JobManager:
                     )
                     with self._lock:
                         self._process = proc
-                    if proc.stdout is not None:
-                        for line in proc.stdout:
-                            self._log(job, line.rstrip("\r\n"))
-                        proc.stdout.close()
-                    step_rc = proc.wait()
+                    hb_last = {"ts": time.time()}
+                    hb_stop = threading.Event()
+
+                    def _heartbeat(name: str = name, t0: float = t0) -> None:
+                        while not hb_stop.wait(self.HEARTBEAT_SEC):
+                            try:
+                                still_running = proc.poll() is None
+                            except Exception:
+                                return
+                            if not still_running:
+                                return
+                            silent = time.time() - hb_last["ts"]
+                            elapsed = time.time() - t0
+                            self._log(
+                                job,
+                                f"[心跳] {name} 仍在运行（已 {elapsed:.0f}s，其中无输出 {silent:.0f}s，pid={proc.pid}）。"
+                                "IO 阶段（扫描/解压 OneDrive 或网盘上的数据）可能长时间无输出，属正常现象。",
+                            )
+
+                    hb_thread = threading.Thread(
+                        target=_heartbeat, name=f"rose-hb-{job['id']}", daemon=True
+                    )
+                    hb_thread.start()
+                    try:
+                        if proc.stdout is not None:
+                            for line in proc.stdout:
+                                hb_last["ts"] = time.time()
+                                self._log(job, line.rstrip("\r\n"))
+                            proc.stdout.close()
+                        step_rc = proc.wait()
+                    finally:
+                        hb_stop.set()
                     with self._lock:
                         self._process = None
                 elif step.get("fn") is not None:
@@ -551,7 +704,11 @@ class RoseConsole:
         self._dataset_cache = None
         try:
             self.state_file.parent.mkdir(parents=True, exist_ok=True)
-            state = {"dataset_root": self.dataset_root, "imported_at": _now()}
+            # Merge into the existing state instead of overwriting the whole
+            # file: the persisted device preference must survive re-imports.
+            state = dict(self._state or {})
+            state["dataset_root"] = self.dataset_root
+            state["imported_at"] = _now()
             self.state_file.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
             self._state = state
         except Exception:
@@ -626,7 +783,27 @@ class RoseConsole:
         meta = _read_json(self.artifacts / "train_encoder" / "models" / "metric_encoder_metadata.json")
         ckpt = self.artifacts / "train_encoder" / "models" / "metric_encoder_convnext_tiny.pt"
         if not isinstance(meta, dict) or not ckpt.is_file():
-            return {"ready": False, "checkpoint_path": str(ckpt), "error": "尚未训练模型或缺少权重文件"}
+            return {
+                "ready": False,
+                "checkpoint_path": str(ckpt),
+                "error": "尚未训练模型或缺少权重文件",
+                "fix_hint": "请在“2. 训练与评测”点击“一键完整训练并评测”，或恢复随包提供的权重文件。",
+            }
+        ckpt_state = inspect_checkpoint_file(ckpt, meta.get("checkpoint_sha256"))
+        if not ckpt_state.get("ok"):
+            reason = str(ckpt_state.get("reason") or "权重文件校验失败")
+            return {
+                "ready": False,
+                "checkpoint_path": str(ckpt),
+                "checkpoint_bytes": ckpt_state.get("bytes"),
+                "is_lfs_pointer": bool(ckpt_state.get("is_lfs_pointer")),
+                "error": "模型权重不可用：" + reason,
+                "fix_hint": (
+                    "在仓库根目录执行 `git lfs pull`，或重新下载完整权重文件 "
+                    "artifacts/train_encoder/models/metric_encoder_convnext_tiny.pt"
+                    "（约 108 MB），然后刷新本页。"
+                ),
+            }
         head_audit = _read_json(self.artifacts / "train_encoder" / "models" / "head_strip_audit.json")
         info: Dict[str, Any] = {
             "ready": True,
@@ -639,7 +816,8 @@ class RoseConsole:
             "test_rows_excluded_from_training": meta.get("test_rows_excluded_from_training"),
             "checkpoint_sha256": meta.get("checkpoint_sha256"),
             "checkpoint_path": str(ckpt),
-            "checkpoint_bytes": ckpt.stat().st_size,
+            "checkpoint_bytes": ckpt_state.get("bytes"),
+            "checkpoint_verified": True,
             "train_mode": meta.get("train_mode"),
             "device": meta.get("device"),
             "head_strip_passed": head_audit.get("passed") if isinstance(head_audit, dict) else None,
@@ -650,6 +828,39 @@ class RoseConsole:
     @property
     def manifest_path(self) -> Path:
         return self.artifacts / "work_data" / "split_manifest.csv"
+
+    def _accuracy_source(self) -> Dict[str, Any]:
+        """Describe where the displayed test accuracy came from and whether it is current."""
+        pb_path = self.artifacts / "predict_batch" / "predict_batch.json"
+        pb = _read_json(pb_path)
+        if not isinstance(pb, dict):
+            return {"available": False, "is_current": False}
+        prov = pb.get("provenance") if isinstance(pb.get("provenance"), dict) else {}
+        current_sha = None
+        manifest_path = self.manifest_path
+        if manifest_path.is_file():
+            try:
+                import hashlib as _hl
+
+                current_sha = _hl.sha256(manifest_path.read_bytes()).hexdigest()
+            except Exception:
+                current_sha = None
+        recorded_sha = prov.get("manifest_sha256")
+        is_current = bool(recorded_sha and current_sha and str(recorded_sha) == str(current_sha))
+        return {
+            "available": True,
+            "accuracy": pb.get("accuracy"),
+            "correct": pb.get("correct"),
+            "total": pb.get("total"),
+            "source_path": str(pb_path),
+            "generated_at": prov.get("generated_at"),
+            "host": prov.get("host"),
+            "dataset_root": prov.get("dataset_root"),
+            "manifest_sha256": recorded_sha,
+            "current_manifest_sha256": current_sha,
+            "is_current": is_current,
+            "label": "本机现场评测结果" if is_current else "历史产物（非本机最新评测）",
+        }
 
     def _manifest_rows(self) -> List[Dict[str, str]]:
         try:
@@ -817,8 +1028,9 @@ class RoseConsole:
         return self.dataset_root
 
     def _require_model(self) -> None:
-        if not self.ckpt.is_file():
-            raise RuntimeError("尚未训练模型（缺少权重文件），请先运行“一键完整训练并评测”。")
+        info = self.model_info()
+        if not info.get("ready"):
+            raise RuntimeError(str(info.get("error") or "尚未训练模型或缺少权重文件"))
 
     def _test_image_path(self) -> Path:
         row = self.first_test_row()
@@ -970,8 +1182,11 @@ class RoseConsole:
             ),
         }
 
-    def _predict_one_cmd(self, image: Path, out_dir: Path) -> List[str]:
+    def _predict_one_cmd(self, image: Path, out_dir: Path, device: Optional[str] = None) -> List[str]:
         k, beta = self.best_k_beta()
+        dev = str(device or self._default_device() or "auto").strip().lower()
+        if dev not in ("auto", "cpu", "cuda"):
+            dev = "auto"
         return self._cli(
             "predict-one",
             "--image", str(image),
@@ -986,7 +1201,7 @@ class RoseConsole:
             "--compare-modes",
             "--out-json", str(out_dir / "pred_one.json"),
             "--figure-out", str(out_dir / "fig3_single_prediction.png"),
-            "--device", "auto",
+            "--device", dev,
         )
 
     def _step_predict_one(self, image: Optional[Path] = None, out_dir: Optional[Path] = None) -> Dict[str, Any]:
@@ -1003,6 +1218,7 @@ class RoseConsole:
             raise RuntimeError("缺少微调特征库，请先完成训练与特征提取。")
         ds = self.manifest_dataset_root()
         k, beta = self.best_k_beta()
+        device = self._default_device()
         return {
             "name": "批量测试 TEST 490 张 + 5×5 混淆矩阵 + 在线离线一致性抽检",
             "cmd": self._cli(
@@ -1018,9 +1234,27 @@ class RoseConsole:
                 "--verify-online-subset", 20,
                 "--dataset-root", ds,
                 "--encoder-ckpt", str(self.ckpt),
-                "--device", "auto",
+                "--device", device,
             ),
         }
+
+    def _default_device(self) -> str:
+        """Default inference/training device chosen by the user's last training request."""
+        return str(self._state.get("device") or "auto")
+
+    def _set_device_preference(self, device: Any) -> str:
+        dev = str(device or "auto").strip().lower()
+        if dev not in ("auto", "cpu", "cuda"):
+            dev = "auto"
+        try:
+            self.state_file.parent.mkdir(parents=True, exist_ok=True)
+            state = dict(self._state or {})
+            state["device"] = dev
+            self.state_file.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+            self._state = state
+        except Exception:
+            pass
+        return dev
 
     def _step_export_evidence(self) -> Dict[str, Any]:
         self._require_model()
@@ -1047,8 +1281,33 @@ class RoseConsole:
     def _step_generate_report(self) -> Dict[str, Any]:
         return {"name": "生成玫瑰花叶病虫害检测报告", "fn": lambda: {"report": self.generate_report()}}
 
+    def _normalize_report_meta(self, info: Any) -> Optional[Dict[str, Any]]:
+        """Make a persisted report record portable across machines.
+
+        Legacy records (and the previous generator) stored absolute ``path``/
+        ``latest_path`` values from the machine that produced them. On any other
+        machine those paths do not exist. New records persist only relative
+        names; reading falls back to ``reports_dir / name`` so the API stays
+        truthful instead of echoing a foreign absolute path.
+        """
+        if not isinstance(info, dict):
+            return info if isinstance(info, dict) else None
+        out = dict(info)
+        name = out.get("name") or ""
+        for key in ("path", "latest_path"):
+            p = out.get(key)
+            if isinstance(p, str) and p and not Path(p).is_file():
+                base = name if key == "path" else (out.get("latest_name") or name)
+                if base:
+                    cand = self.reports_dir / base
+                    out[key] = str(cand)
+        return out
+
     def build_steps(self, task: str, params: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
         params = params or {}
+        if "device" in params:
+            params = dict(params)
+            params["device"] = self._set_device_preference(params.get("device"))
         if task == "selfcheck":
             eng = self.engine_info(refresh=True)
             engine_path = eng.get("path") or str(resolve_engine(None))
@@ -1062,7 +1321,7 @@ class RoseConsole:
         if task == "train":
             return [self._step_train(params)]
         if task == "extract":
-            return [self._step_extract()]
+            return [self._step_extract(str(params.get("device") or self._default_device()))]
         if task == "validate":
             return [self._step_validate()]
         if task == "exp1":
@@ -1085,7 +1344,7 @@ class RoseConsole:
             return [
                 {"name": "数据预处理", "deferred": lambda: self._step_prepare()},
                 {"name": "训练编码器", "deferred": lambda: self._step_train(params)},
-                {"name": "提取三轨特征", "deferred": lambda: self._step_extract(str(params.get("device") or "auto"))},
+                {"name": "提取三轨特征", "deferred": lambda: self._step_extract(str(params.get("device") or self._default_device()))},
                 {"name": "VAL 选参", "deferred": lambda: self._step_validate()},
                 {"name": "实验一（特征对比）", "deferred": lambda: self._step_exp1()},
                 {"name": "实验二（检索对比）", "deferred": lambda: self._step_exp2()},
@@ -1103,7 +1362,9 @@ class RoseConsole:
         model = self.model_info()
         pb = _read_json(self.artifacts / "predict_batch" / "predict_batch.json") or {}
         latest_report = _read_json(self.reports_dir / "latest_report.json")
+        latest_report = self._normalize_report_meta(latest_report)
         pre = self.preflight_info()
+        runtime_ok = self.runtime_capability()
         return {
             "ok": True,
             "app": {
@@ -1123,6 +1384,8 @@ class RoseConsole:
                 "missing_optional": pre.get("missing_optional"),
                 "required_count": sum(1 for c in pre.get("checks", []) if c.get("required")),
             },
+            "runtime_ready": runtime_ok.get("ok"),
+            "runtime_missing": runtime_ok.get("missing_required") or [],
             "dataset": ds if (self.dataset_root or ds.get("valid")) else None,
             "dataset_root": self.dataset_root,
             "model": model,
@@ -1140,8 +1403,19 @@ class RoseConsole:
             },
             "technical_dashboard": self.technical_dashboard_info(),
             "latest_report": latest_report,
+            "uploads": self.uploads_info(),
+            "test_accuracy_source": self._accuracy_source(),
             "job": self.jobs.snapshot(include_logs=False),
         }
+
+    def runtime_capability(self) -> Dict[str, Any]:
+        """Whether the full inference/training stack is available on this machine."""
+        from . import preflight as _preflight
+
+        try:
+            return _preflight.cached_report("runtime")
+        except Exception as exc:  # pragma: no cover - defensive
+            return {"ok": True, "missing_required": [], "error": f"{type(exc).__name__}: {exc}"}
 
     def preflight_info(self, refresh: bool = False) -> Dict[str, Any]:
         """Return the cached environment preflight report (TTL 120s)."""
@@ -1231,6 +1505,7 @@ class RoseConsole:
         leaf_size = doc.get("leaf_size")
         if leaf_size is None:
             leaf_size = p.get("leaf_size", 16)
+        rejection = p.get("rejection") if isinstance(p.get("rejection"), dict) else None
         out: Dict[str, Any] = {
             "image_path": str(img) if img is not None else None,
             "image_name": img.name if img is not None else None,
@@ -1249,6 +1524,16 @@ class RoseConsole:
             "top1": neighbors[0] if neighbors else None,
             "ops": p.get("ops"),
             "compare_equivalence": _compare_equivalence(p.get("compare_modes")),
+            "confidence": p.get("confidence"),
+            "confidence_pct": (
+                round(float(p["confidence"]) * 100.0, 1)
+                if isinstance(p.get("confidence"), (int, float))
+                else None
+            ),
+            "rejection": rejection,
+            "rejected": bool(rejection.get("rejected")) if rejection else False,
+            "reject_reason": (rejection or {}).get("reason"),
+            "closed_set_note": p.get("closed_set_note"),
         }
         if include_image and img is not None:
             out["image_data_url"] = _image_data_url(img, max_size=480)
@@ -1390,36 +1675,148 @@ class RoseConsole:
         zip_path = Path(zip_path)
         if not zip_path.is_file() or zip_path.stat().st_size == 0:
             raise ValueError("上传的 ZIP 内容为空")
+        zip_bytes = zip_path.stat().st_size
+        if zip_bytes > MAX_UPLOAD_BYTES:
+            raise ValueError(
+                f"ZIP 超过上传上限（{MAX_UPLOAD_BYTES // (1024 * 1024)} MB），已拒绝"
+            )
         self.uploads_dir.mkdir(parents=True, exist_ok=True)
+        try:
+            free = shutil.disk_usage(self.uploads_dir).free
+        except Exception:
+            free = None
+        if free is not None and free < zip_bytes * 3:
+            raise ValueError(
+                f"磁盘剩余空间不足：需要约 {zip_bytes * 3 // (1024 * 1024)} MB，"
+                f"当前仅 {free // (1024 * 1024)} MB；请清理 artifacts/console_uploads 后重试"
+            )
         stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         dest = self.uploads_dir / f"dataset_{stamp}_{uuid.uuid4().hex[:6]}"
         try:
             safe_extract_zip(zip_path, dest)
             info = inspect_dataset_root(dest)
             if not info.get("valid"):
-                for cand in sorted(p for p in dest.rglob("*") if p.is_dir()):
-                    if not any(
-                        (cand / n).exists() for n in ("Train", "Test", "Original_Rose_leaf_Disease_Dataset")
-                    ):
-                        continue
+                # 兜底：只接受名为 Original_Rose_leaf_Disease_Dataset 的目录，
+                # 绝不把 Augmented_* / Precessed_* 变体集当作原图源。
+                candidates = [
+                    p for p in sorted(dest.rglob("*"))
+                    if p.is_dir() and p.name == "Original_Rose_leaf_Disease_Dataset"
+                ]
+                if not candidates:
+                    raise ValueError(
+                        "ZIP 中未找到 Original_Rose_leaf_Disease_Dataset："
+                        "只接受 Original_Rose_leaf_Disease_Dataset 原图目录，"
+                        "Augmented_* / Precessed_* 等变体数据集不会被接受。"
+                    )
+                for cand in candidates:
                     info = inspect_dataset_root(cand)
                     if info.get("valid"):
                         break
             if not info.get("valid"):
                 raise ValueError("ZIP 中未找到 Original_Rose_leaf_Disease_Dataset：" + str(info.get("error")))
+            # 只保留原图子树：Augmented_* / Precessed_* 解压副本对系统无用，立即删除以节省磁盘。
+            self._prune_variant_subtrees(dest)
             self.set_dataset_root(dest)
+            self._prune_old_dataset_dirs(keep=dest)
             return self.dataset_info(refresh=True)
         except Exception:
             shutil.rmtree(dest, ignore_errors=True)
             raise
 
-    def run_single_prediction(self, image_path: Any) -> Dict[str, Any]:
+    @staticmethod
+    def _prune_variant_subtrees(root: Path) -> int:
+        """Delete Augmented_* / Precessed_* subtrees extracted from a dataset ZIP."""
+        removed = 0
+        try:
+            for p in sorted(root.rglob("*"), reverse=True):
+                if p.is_dir() and is_variant_dataset_name(p.name):
+                    shutil.rmtree(p, ignore_errors=True)
+                    removed += 1
+        except Exception:
+            pass
+        return removed
+
+    def _prune_old_dataset_dirs(self, keep: Optional[Path] = None) -> int:
+        """Keep only the newest few extracted dataset copies under uploads_dir."""
+        removed = 0
+        try:
+            keep_path = keep.resolve() if keep is not None else None
+            dirs = sorted(
+                [p for p in self.uploads_dir.iterdir() if p.is_dir() and p.name.startswith("dataset_")],
+                key=lambda p: p.stat().st_mtime,
+                reverse=True,
+            )
+            for i, p in enumerate(dirs):
+                if i < 2:
+                    continue
+                if keep_path is not None and p.resolve() == keep_path:
+                    continue
+                shutil.rmtree(p, ignore_errors=True)
+                removed += 1
+        except Exception:
+            pass
+        return removed
+
+    def uploads_info(self) -> Dict[str, Any]:
+        """Report the size and entry count of the uploads directory."""
+        total_bytes = 0
+        files = 0
+        dirs = 0
+        try:
+            for p in self.uploads_dir.rglob("*"):
+                if p.is_file():
+                    files += 1
+                    try:
+                        total_bytes += p.stat().st_size
+                    except OSError:
+                        pass
+                elif p.is_dir():
+                    dirs += 1
+        except Exception:
+            pass
+        return {
+            "path": str(self.uploads_dir),
+            "bytes": total_bytes,
+            "mb": round(total_bytes / (1024 * 1024), 1),
+            "files": files,
+            "dirs": dirs,
+        }
+
+    def clean_uploads(self) -> Dict[str, Any]:
+        """Delete extracted dataset copies and uploaded images, keeping the active dataset intact."""
+        before = self.uploads_info()
+        active = None
+        if self.dataset_root:
+            try:
+                active = Path(self.dataset_root).resolve()
+            except Exception:
+                active = None
+        removed = 0
+        try:
+            for p in list(self.uploads_dir.iterdir()):
+                if active is not None and p.is_dir() and p.resolve() == active:
+                    continue
+                if p.is_dir():
+                    shutil.rmtree(p, ignore_errors=True)
+                    removed += 1
+                elif p.is_file():
+                    try:
+                        p.unlink()
+                        removed += 1
+                    except OSError:
+                        pass
+        except Exception:
+            pass
+        after = self.uploads_info()
+        return {"removed": removed, "before": before, "after": after}
+
+    def run_single_prediction(self, image_path: Any, device: Optional[str] = None) -> Dict[str, Any]:
         self._require_model()
         if not self.deep_bank.is_file() or not self.scaler.is_file():
             raise RuntimeError("缺少特征库或标准化参数，请先完成训练与验证。")
         out_dir = self.console_pred_dir
         out_dir.mkdir(parents=True, exist_ok=True)
-        cmd = self._predict_one_cmd(Path(image_path), out_dir)
+        cmd = self._predict_one_cmd(Path(image_path), out_dir, device=device)
         proc = subprocess.run(
             cmd,
             stdout=subprocess.PIPE,
@@ -1454,7 +1851,17 @@ class RoseConsole:
         path = out_dir / filename
         path.write_text(content, encoding="utf-8", newline="\n")
         latest = out_dir / "rose_leaf_detection_report_latest.html"
-        latest.write_text(content, encoding="utf-8", newline="\n")
+        # Share the latest copy's bytes (hardlink when the filesystem allows,
+        # else copy) instead of rendering the 6 MB HTML twice.
+        try:
+            if latest.exists():
+                latest.unlink()
+            try:
+                os.link(path, latest)
+            except OSError:
+                shutil.copyfile(path, latest)
+        except Exception:
+            latest.write_text(content, encoding="utf-8", newline="\n")
         info: Dict[str, Any] = {
             "name": filename,
             "latest_name": latest.name,
@@ -1467,9 +1874,28 @@ class RoseConsole:
             "latest_url": "/api/report/download?name=" + urllib.parse.quote(latest.name),
         }
         if out_dir == self.reports_dir:
+            portable = {
+                k: v for k, v in info.items() if k not in ("path", "latest_path")
+            }
             (out_dir / "latest_report.json").write_text(
-                json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8"
+                json.dumps(portable, ensure_ascii=False, indent=2), encoding="utf-8"
             )
+            # 只保留最近 REPORT_KEEP_LATEST 份带时间戳的报告，其余清理（P2-5）。
+            try:
+                old_reports = sorted(
+                    [
+                        q
+                        for q in out_dir.glob("rose_leaf_detection_report_*.html")
+                        if q.name != latest.name
+                    ],
+                    key=lambda q: q.stat().st_mtime,
+                )
+                excess = old_reports[:-REPORT_KEEP_LATEST] if len(old_reports) > REPORT_KEEP_LATEST else []
+                for q in excess:
+                    q.unlink(missing_ok=True)
+                info["pruned_old_reports"] = len(excess)
+            except Exception:
+                info["pruned_old_reports"] = 0
         return info
 
     def _render_report_html(self, generated_at: str) -> str:
@@ -1543,7 +1969,10 @@ class RoseConsole:
         parts: List[str] = []
 
         def fig(path: Path, caption: str) -> str:
-            url = _image_data_url(path)
+            # 报告内联图降采样到 800px / JPEG，控制单文件体积（P2-5）。
+            url = _image_data_url(path, max_size=REPORT_IMAGE_MAX_SIZE)
+            if not url:
+                url = _image_data_url(path)
             if not url:
                 return ""
             return (
@@ -2016,6 +2445,15 @@ class ConsoleHTTPHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("X-Frame-Options", "DENY")
+            self.send_header("Referrer-Policy", "no-referrer")
+            if content_type.startswith("text/html"):
+                self.send_header(
+                    "Content-Security-Policy",
+                    "default-src 'self'; img-src 'self' data: blob:; "
+                    "style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; "
+                    "connect-src 'self'; frame-ancestors 'none'; base-uri 'none'",
+                )
             if extra_headers:
                 for k, v in extra_headers.items():
                     self.send_header(k, v)
@@ -2039,6 +2477,10 @@ class ConsoleHTTPHandler(BaseHTTPRequestHandler):
             length = 0
         if length <= 0:
             return b""
+        if length > MAX_UPLOAD_BYTES:
+            raise ValueError(
+                f"请求体超过上限（{MAX_UPLOAD_BYTES // (1024 * 1024)} MB），已拒绝"
+            )
         chunks: List[bytes] = []
         remaining = length
         while remaining > 0:
@@ -2053,20 +2495,73 @@ class ConsoleHTTPHandler(BaseHTTPRequestHandler):
         raw = self._read_body()
         if not raw:
             return {}
+        ctype = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+        if "json" not in ctype:
+            raise ValueError("JSON 接口必须使用 Content-Type: application/json")
         try:
             data = json.loads(raw.decode("utf-8"))
         except Exception as exc:
             raise ValueError("请求 JSON 无效：" + str(exc))
         return data if isinstance(data, dict) else {}
 
+    def _guard(self, is_post: bool) -> Optional[str]:
+        """Validate Host/Origin/Sec-Fetch-Site to block CSRF and DNS rebinding."""
+        import ipaddress
+
+        host_header = (self.headers.get("Host") or "").strip()
+        srv = self.server
+        try:
+            bind_host = str(srv.server_address[0])
+            port = int(srv.server_address[1])
+        except Exception:
+            bind_host = ""
+            port = 0
+        host_only = host_header.split(":")[0].strip("[]").lower()
+        loopback_bind = bind_host in ("127.0.0.1", "localhost", "::1")
+        if loopback_bind:
+            if host_only not in ("127.0.0.1", "localhost", "::1"):
+                return "Host 校验失败：仅允许通过 127.0.0.1 / localhost 访问本机操控台"
+        elif host_only:
+            # Non-loopback bind (e.g. --host 0.0.0.0): allow only localhost or
+            # IP literals; reject arbitrary hostnames to block DNS rebinding.
+            is_ip = False
+            try:
+                ipaddress.ip_address(host_only)
+                is_ip = True
+            except ValueError:
+                is_ip = False
+            if host_only not in ("127.0.0.1", "localhost", "::1", "0.0.0.0") and not is_ip:
+                return "Host 校验失败：拒绝非 IP/本机主机名访问（防 DNS 重绑定）"
+        if is_post:
+            origin = self.headers.get("Origin")
+            if origin is not None:
+                origin_l = origin.strip().lower()
+                allowed = {
+                    f"http://127.0.0.1:{port}",
+                    f"http://localhost:{port}",
+                    f"http://[::1]:{port}",
+                }
+                if not loopback_bind and bind_host and bind_host not in ("0.0.0.0", "::"):
+                    allowed.add(f"http://{bind_host}:{port}")
+                if origin_l not in allowed:
+                    return "Origin 校验失败：拒绝跨站请求"
+            sfs = (self.headers.get("Sec-Fetch-Site") or "").strip().lower()
+            if sfs and sfs not in ("same-origin", "none"):
+                return "拒绝跨站请求（Sec-Fetch-Site）"
+        return None
+
     # -- GET ---------------------------------------------------------------
     def do_GET(self) -> None:
+        blocked = self._guard(is_post=False)
+        if blocked:
+            self._error(403, blocked)
+            return
         try:
             self._handle_get()
         except ValueError as exc:
             self._error(400, str(exc))
         except Exception as exc:
-            self._error(500, f"{type(exc).__name__}: {exc}")
+            self._error(500, _sanitize_error_text(exc))
 
     def _handle_get(self) -> None:
         srv = self.server
@@ -2094,6 +2589,9 @@ class ConsoleHTTPHandler(BaseHTTPRequestHandler):
             return
         if path == "/api/reports":
             self._json({"ok": True, "reports": console.list_reports()})
+            return
+        if path == "/api/uploads":
+            self._json({"ok": True, "uploads": console.uploads_info()})
             return
         if path == "/api/preflight":
             refresh = (q.get("refresh") or ["0"])[0] in ("1", "true", "yes")
@@ -2155,6 +2653,10 @@ class ConsoleHTTPHandler(BaseHTTPRequestHandler):
 
     # -- POST --------------------------------------------------------------
     def do_POST(self) -> None:
+        blocked = self._guard(is_post=True)
+        if blocked:
+            self._error(403, blocked)
+            return
         try:
             self._handle_post()
         except ValueError as exc:
@@ -2162,7 +2664,7 @@ class ConsoleHTTPHandler(BaseHTTPRequestHandler):
         except RuntimeError as exc:
             self._error(409 if "已有任务正在运行" in str(exc) else 400, str(exc))
         except Exception as exc:
-            self._error(500, f"{type(exc).__name__}: {exc}")
+            self._error(500, _sanitize_error_text(exc))
 
     def _handle_post(self) -> None:
         srv = self.server
@@ -2177,6 +2679,14 @@ class ConsoleHTTPHandler(BaseHTTPRequestHandler):
             return
         if path == "/api/dataset/upload":
             filename = (q.get("filename") or ["dataset.zip"])[0]
+            try:
+                declared = int(self.headers.get("Content-Length", "0") or 0)
+            except Exception:
+                declared = 0
+            if declared > MAX_UPLOAD_BYTES:
+                raise ValueError(
+                    f"上传的 ZIP 超过上限（{MAX_UPLOAD_BYTES // (1024 * 1024)} MB），已拒绝"
+                )
             console.uploads_dir.mkdir(parents=True, exist_ok=True)
             stamp = datetime.now().strftime("%Y%m%d_%H%M%S_")
             zname = _safe_filename(filename, "dataset.zip")
@@ -2227,8 +2737,9 @@ class ConsoleHTTPHandler(BaseHTTPRequestHandler):
         if path == "/api/predict_image":
             data = self._read_body()
             filename = (q.get("filename") or ["upload.jpg"])[0]
+            device = (q.get("device") or [None])[0]
             image_path = console.save_uploaded_image(data, filename)
-            pred = console.run_single_prediction(image_path)
+            pred = console.run_single_prediction(image_path, device=device)
             self._json({"ok": True, "prediction": pred})
             return
         if path == "/api/predict_sample":
@@ -2243,13 +2754,18 @@ class ConsoleHTTPHandler(BaseHTTPRequestHandler):
             img = console.resolve_manifest_image(row.get("rel_image_key", ""))
             if img is None:
                 raise ValueError("无法定位样本图片：" + str(row.get("rel_image_key")))
-            pred = console.run_single_prediction(img)
+            pred = console.run_single_prediction(img, device=body.get("device"))
             self._json({"ok": True, "prediction": pred})
             return
         if path == "/api/report/generate":
             self._read_body()
             info = console.generate_report()
             self._json({"ok": True, "report": info})
+            return
+        if path == "/api/uploads/clean":
+            self._read_body()
+            report = console.clean_uploads()
+            self._json({"ok": True, "cleanup": report, "uploads": console.uploads_info()})
             return
         self._error(404, "未知接口：" + path)
 
@@ -2299,26 +2815,42 @@ def console_main(
     from .preflight import format_report, run_preflight, skip_requested
 
     if not skip_preflight and not skip_requested():
-        report = run_preflight("runtime")
+        # 启动门槛用 browse 档（只硬性要求 Python 版本），缺 torch 等重依赖时
+        # 操控台仍可启动浏览历史结果/生成报告；识别与训练入口在页面上被禁用并
+        # 给出安装命令（业务子命令 CLI 仍以 runtime 档硬门禁）。
+        report = run_preflight("browse")
         if not report.get("ok"):
             print(format_report(report), flush=True)
             print(
-                "[rose-console] 已阻止启动：运行环境缺失必需项。"
+                "[rose-console] 已阻止启动：基础运行环境缺失。"
                 "请先按上面的安装命令补齐后重试；确认环境无误时可加 --skip-preflight 或设置 ROSE_SKIP_PREFLIGHT=1。",
                 flush=True,
             )
             return 3
         miss_opt = report.get("missing_optional") or []
         print(
-            "[rose-console] 运行环境预检通过："
-            + f"{sum(1 for c in report.get('checks', []) if c.get('required'))} 项必需项就绪"
-            + (f"；建议补齐 {len(miss_opt)} 项（见页面“7. 系统自检 → 运行环境预检”）" if miss_opt else ""),
+            "[rose-console] 基础环境预检通过（browse 档）"
+            + (f"；建议补齐 {len(miss_opt)} 项（识别/训练等完整功能需要，见页面“7.1 运行环境预检”）" if miss_opt else "；识别/训练功能可用"),
             flush=True,
         )
+        runtime_report = run_preflight("runtime")
+        if not runtime_report.get("ok"):
+            print(
+                "[rose-console] ⚠ 完整功能（单图识别/训练）不可用：缺少 "
+                + "、".join(runtime_report.get("missing_required") or [])
+                + "；页面会禁用相关入口并显示安装命令（README §3）。",
+                flush=True,
+            )
 
     server = create_server(host=host, port=port, artifacts=artifacts, dataset_root=dataset_root)
     actual_port = server.server_address[1]
     url = f"http://{host}:{actual_port}/"
+    if str(host).strip().lower() not in ("127.0.0.1", "localhost", "::1"):
+        print(
+            "[rose-console] ⚠ 警告：当前绑定非回环地址 " + str(host) + "，同网段的任何设备都能在浏览器中访问本操控台；"
+            "本服务无登录鉴权，仅适合受信任局域网或本机使用。日常使用请改回 --host 127.0.0.1。",
+            flush=True,
+        )
     print("[rose-console] 可视化操控台已启动：" + url, flush=True)
     print("[rose-console] 数据集：" + (server.console.dataset_root or "（未导入，请在页面导入）"), flush=True)
     print("[rose-console] 结果与报告目录：" + str(server.console.artifacts), flush=True)

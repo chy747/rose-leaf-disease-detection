@@ -56,7 +56,7 @@ Host / Origin / Sec-Fetch-Site 三重校验（防 CSRF / DNS rebinding）；JSON
 旧版 `prepare_data` 全程无输出，在 OneDrive 同步目录下极慢；新版输出 7 阶段进度（每 250 张扫描/500 同源扫描一行），JobManager 每 60 秒无输出打印心跳（已运行秒数 + pid）。
 
 ### 15. 测试与验收证据？
-- Python：`python -m pytest tests -q` → **134 passed, 68 subtests passed**（含 `test_review_fixes.py` 36 项、`test_demo_package.py` 2 项）
+- Python：`python -m pytest tests -q` → **140 passed, 68 subtests passed**（含 `test_review_fixes.py` 36 项、`test_demo_package.py` 2 项、`test_code_level_fixes.py` 6 项）
 - C11：`rose_engine test-ds` **34/34**；ASan+UBSan+LSan 下 test-ds/test-ae/verify-equiv/bench 全部 exit 0、零泄漏
 - 自动验收矩阵：**11/11 PASS**（`artifacts/acceptance/acceptance_report.json`）
 - 双端 dist：Windows 与 WSL 各完成全流程，TEST 均为 **489/490 = 99.7959%**
@@ -85,6 +85,9 @@ Host / Origin / Sec-Fetch-Site 三重校验（防 CSRF / DNS rebinding）；JSON
 
 # 6) 混淆图分析
 .\rose_engine.exe graph-analyze --cm-csv out_cm.csv --out out_graph.json
+
+# 6b) 由逐图预测 CSV 重建混淆矩阵 + 误分清单 + 筛对
+\rose_engine.exe cm-from-csv --pred-csv out_pred.csv --cm-out out_cm2.csv --mis-out out_mis.csv --filter-pair 4,3
 
 # 7) 可视化操控台（源码环境）
 python -m rose_detect console --host 127.0.0.1 --port 8765
@@ -117,7 +120,7 @@ python -m rose_detect console --host 127.0.0.1 --port 8765
 | 单图样例 | R00005 → 黑斑病，0 diffs | `artifacts/predict_one/pred_one.json` |
 | C11 自测 | 34/34 | `artifacts/evidence/c11_test_ds.json` |
 | 验收矩阵 | 11/11 PASS | `artifacts/acceptance/acceptance_report.json` |
-| 测试总数 | 134 passed | `python -m pytest tests -q` |
+| 测试总数 | 140 passed | `python -m pytest tests -q` |
 
 ## 第五部分：防意外预案
 

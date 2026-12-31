@@ -1,8 +1,8 @@
 COMMAND=/home/chy/rose-detect-dist-linux/.venv/bin/python -B -m rose_detect predict-one --image "/mnt/c/Users/13998/OneDrive/Desktop/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (14).jpg" --encoder-ckpt artifacts/train_encoder/models/metric_encoder_convnext_tiny.pt --train-bank artifacts/features/deep_trained/features_deep_trained256.bin --scaler artifacts/validate/scaler.bin --k 1 --beta 0.0 --retrieval-mode balltree --leaf-size 16 --compare-modes --device auto --trace-out artifacts/release/predict_one/trace_one.json --out-json artifacts/release/predict_one/pred_one.json --figure-out artifacts/release/predict_one/fig3_single_prediction.png
 CWD=/mnt/c/Users/13998/OneDrive/Desktop/123
 ENV_OVERRIDES=ROSE_ENGINE=/mnt/c/Users/13998/OneDrive/Desktop/123/artifacts/release/bin/linux/rose_engine
-TIMESTAMP_START=2027-01-01 02:53:56 +0800
-TIMESTAMP_END=2027-01-01 02:54:15 +0800
+TIMESTAMP_START=2027-01-01 04:15:01 +0800
+TIMESTAMP_END=2027-01-01 04:15:19 +0800
 EXIT_CODE=0
 STDOUT_BYTES=11683
 STDERR_BYTES=16477

@@ -140,8 +140,16 @@ int rose_engine_load(RoseEngine **out_engine, const char *bank_path, const char 
         }
     }
 
-    while (bucket_count < e->bank.num_samples * 2u + 1u) {
-        bucket_count *= 2u;
+    {
+        /* 64-bit need + doubling overflow guard (bucket_count is uint32_t). */
+        uint64_t need = (uint64_t)e->bank.num_samples * 2u + 1u;
+        while ((uint64_t)bucket_count < need) {
+            if (bucket_count > UINT32_MAX / 2u) {
+                rose_engine_free(e);
+                return ROSE_ERR_OUT_OF_MEMORY;
+            }
+            bucket_count *= 2u;
+        }
     }
     if (bucket_count < ROSE_HASH_DEFAULT_BUCKETS) {
         bucket_count = ROSE_HASH_DEFAULT_BUCKETS;

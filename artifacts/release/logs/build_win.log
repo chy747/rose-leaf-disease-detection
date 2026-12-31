@@ -1,15 +1,15 @@
 COMMAND=C:\Users\13998\AppData\Local\Microsoft\WindowsApps\Microsoft.PowerShell_8wekyb3d8bbwe\pwsh.EXE -NoProfile -File C:\Users\13998\OneDrive\Desktop\123\scripts\build.ps1 -Out artifacts/release/bin/win/rose_engine.exe
 CWD=C:\Users\13998\OneDrive\Desktop\123
 ENV_OVERRIDES=(none)
-TIMESTAMP_START=2027-01-01 02:52:46 +0800
-TIMESTAMP_END=2027-01-01 02:52:49 +0800
+TIMESTAMP_START=2027-01-01 04:13:54 +0800
+TIMESTAMP_END=2027-01-01 04:13:57 +0800
 EXIT_CODE=0
-STDOUT_BYTES=3625
+STDOUT_BYTES=3681
 STDERR_BYTES=0
 ----- STDOUT -----
 ========================================================================
 玫瑰花叶病虫害检测系统 · 运行环境预检
-时间 2027-01-01 02:52:47　平台 windows　档位 build
+时间 2027-01-01 04:13:54　平台 windows　档位 build
 Python 3.12.14　C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\python\python.exe
 ========================================================================
 [OK]       Python 解释器版本（必需）
@@ -43,7 +43,7 @@ Python 3.12.14　C:\Users\13998\AppData\Local\Programs\DeepSeek Harness\resource
 ------------------------------------------------------------------------
 必需项全部就绪，可以继续使用系统。
 ========================================================================
-gcc -std=c11 -O2 -Wall -Wextra -Wpedantic -Wvla -Werror -D__USE_MINGW_ANSI_STDIO=1 -finput-charset=UTF-8 -fexec-charset=UTF-8 -IC:\Users\13998\OneDrive\Desktop\123\c\include -o C:\Users\13998\OneDrive\Desktop\123\artifacts\release\bin\win\rose_engine.exe C:\Users\13998\OneDrive\Desktop\123\c\src\rose_ae.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_balltree.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_bank.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_confusion.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_engine.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_graph.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_hash.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_heap.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_label_map.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_platform.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_scaler.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_seqlist.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_tests.c C:\Users\13998\OneDrive\Desktop\123\c\cli\rose_engine_main.c
+gcc -std=c11 -O2 -Wall -Wextra -Wpedantic -Wvla -Werror -D__USE_MINGW_ANSI_STDIO=1 -finput-charset=UTF-8 -fexec-charset=UTF-8 -IC:\Users\13998\OneDrive\Desktop\123\c\include -o C:\Users\13998\OneDrive\Desktop\123\artifacts\release\bin\win\rose_engine.exe C:\Users\13998\OneDrive\Desktop\123\c\src\rose_ae.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_balltree.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_bank.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_cm_csv.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_confusion.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_engine.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_graph.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_hash.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_heap.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_label_map.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_platform.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_scaler.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_seqlist.c C:\Users\13998\OneDrive\Desktop\123\c\src\rose_tests.c C:\Users\13998\OneDrive\Desktop\123\c\cli\rose_engine_main.c
 Built: C:\Users\13998\OneDrive\Desktop\123\artifacts\release\bin\win\rose_engine.exe
 
 ----- STDERR -----

@@ -3,8 +3,8 @@
   "source_rel_image_key": "Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (14).jpg",
   "original_file": "/mnt/c/Users/13998/OneDrive/Desktop/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (14).jpg",
   "decoy_files": [
-    "/tmp/rose_rename_attack_t4dc72c6/Insect_Hole_FAKE_Black_Spot.jpg",
-    "/tmp/rose_rename_attack_t4dc72c6/Healthy_Leaf_100pct.jpg"
+    "/tmp/rose_rename_attack_u7qn3vbh/Insect_Hole_FAKE_Black_Spot.jpg",
+    "/tmp/rose_rename_attack_u7qn3vbh/Healthy_Leaf_100pct.jpg"
   ],
   "max_abs_feature_diff": 0.0,
   "same_pred_label": true,

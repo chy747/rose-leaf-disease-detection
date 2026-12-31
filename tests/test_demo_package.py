@@ -86,6 +86,7 @@ class DemoPackageUnitTests(unittest.TestCase):
                     "04_predict_one.bat",
                     "05_verify_equiv.bat",
                     "06_graph_analyze.bat",
+                    "07_cm_from_csv.bat",
                     "使用说明_看这里.txt",
                     "VERSION_INFO.txt",
                     "SHA256SUMS.txt",

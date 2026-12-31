@@ -22,6 +22,9 @@ int hash_init(SampleHashIndex *ht, size_t bucket_count, RoseHashFn hash_fn) {
     if (bucket_count == 0) {
         bucket_count = ROSE_HASH_DEFAULT_BUCKETS;
     }
+    if (bucket_count > SIZE_MAX / sizeof(HashNode *)) {
+        return ROSE_ERR_INVALID_ARG;
+    }
     ht->buckets = (HashNode **)calloc(bucket_count, sizeof(HashNode *));
     if (ht->buckets == NULL) {
         return ROSE_ERR_OUT_OF_MEMORY;

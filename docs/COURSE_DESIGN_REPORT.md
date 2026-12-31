@@ -817,6 +817,25 @@ EXIT_CODE=0
 | v1.1.0 | #4 | `v1.1.0-course` | `rose-release-1.1.0-win-x64.zip`、`rose-release-1.1.0-linux-x64.tar.gz` |
 | v1.2.0 | #5 | `v1.2.0-course` | `rose-release-1.2.0-win-x64.zip`、`rose-release-1.2.0-linux-x64.tar.gz`、`rose-demo-win64-1.2.0.zip` |
 
+### 7.7　v1.3.0 代码级对比与修复（算法 / 框架 / 实现细节）
+
+对比对象：`MSZ047/datastructure`（`main` `6afe21c`）。本轮不比较子命令数量，逐模块阅读双方源码，结论均带 `文件:行号` 证据（详见 `docs/CODE_LEVEL_COMPARISON.md`）。
+
+| 对比维度 | 对方实现 | 本项目实现 | 结论 |
+| --- | --- | --- | --- |
+| KNN 距离核 | `knn.c:39` double 累加 + 单次 sqrt | `rose_scaler.c:40` 双精度四路累加 + 单次 sqrt（可选 AVX2） | 等价；我方多可选加速 |
+| 检索后端 | 归并全排序 + 大根堆（2 种） | Linear+Heap / BallTree+Heap（`rose_balltree.c:637` 环形边界剪枝）/ FullSort+Heap（3 种） | 我方多球树后端，三模式等价 0 差异 |
+| 投票/破平 | `knn.c:291` 票数→距离和→小类号 | `rose_engine.c:330` score 容差→距离和容差→小类号（三级 tie_break_level）+ β 类先验 | 我方多先验与可观测破平 |
+| 选 K 规则 | `knn.c:515` 平局取较大 K | 按 SPEC 平局取较小 K（`K*=1, β*=0.0`） | 规格约定，保留我方 |
+| 哈希表 | `hash_table.c` FNV-1a 字符串键、无扩容 | `rose_hash.c` SplitMix32 uint32 键、可注入哈希、rehash/delete | 我方能力更强 |
+| 混淆图 | `confusion_graph.c` 打印到 FILE | `rose_graph.c` 结构化数组 + JSON | 我方接口可断言 |
+| 数据 IO | `data_io.c:50` `SIZE_MAX` 溢出守卫 | `rose_bank.c` 本轮补 uint64 溢出守卫 | 对齐 |
+| CLI 解析 | `data_io.c:82` `parse_u32_strict` | 本轮 `parse_u32/parse_int/parse_double_str` 严格化；`split_csv_*` 显式逗号扫描（拒空项/超额/截断） | 对齐并修复真实输入漏洞 |
+| 工具能力 | `cm_from_csv.c`（宽松 `sscanf`） | 本轮新增 `rose_cm_csv.c` + `cm-from-csv` 子命令（严格表头列名、坏行计数、误分 CSV、筛对 JSON） | 补齐且更严格 |
+| 框架 | CMake + `ENABLE_SANITIZERS` + CTest 5 目标 + Ubuntu/Windows CI | 本轮新增 `include(CTest)` 4 目标、`c/tests/test_rose_cm_csv.c`、`.github/workflows/ci.yml`（Ubuntu Release + ASan） | 补齐 CTest 与 CI |
+
+**验证**：WSL CMake Release 与 ASan 构建 `ctest` 均 4/4；Windows `build.ps1` 编译成功、`test-ds` 34/34；`cm-from-csv` 真实 predict-batch 输出 490/489/99.7959%，筛对 (4,3) → `[2423]`；`pytest` 140 passed, 68 subtests passed（新增 `tests/test_code_level_fixes.py` 6 项）。
+
 ## 附录　过程学习抽查单（教师填写）
 
 （由指导教师填写）

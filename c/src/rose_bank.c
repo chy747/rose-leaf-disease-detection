@@ -67,8 +67,16 @@ int bank_load(FeatureBank *bank, const char *path) {
         free(raw);
         return ROSE_ERR_BAD_FORMAT;
     }
-    expected = (size_t)ROSE_BANK_HEADER_BYTES + (size_t)n * sizeof(uint32_t) +
-               (size_t)n * (size_t)d * sizeof(float) + (size_t)n + (size_t)n;
+    {
+        /* Overflow-safe expected size (uint64_t arithmetic; mirrors data_io.c guards). */
+        uint64_t expected64 = (uint64_t)ROSE_BANK_HEADER_BYTES + (uint64_t)n * 4u +
+                              (uint64_t)n * (uint64_t)d * 4u + (uint64_t)n * 2u;
+        if (expected64 > (uint64_t)SIZE_MAX) {
+            free(raw);
+            return ROSE_ERR_BAD_FORMAT;
+        }
+        expected = (size_t)expected64;
+    }
     if (size != expected) {
         free(raw);
         return ROSE_ERR_BAD_FORMAT;

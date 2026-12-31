@@ -31,7 +31,7 @@
 - 所有百分比、耗时、样本数均取自 `artifacts/` 下的 JSON；PPT 中每个数字标注来源文件。
 - 单图样例：R00005 → `0 黑斑病`，Top-1 近邻 sample_id=22，距离 0.0102249。
 - 验收矩阵 11/11 PASS：`artifacts/acceptance/acceptance_report.json`。
-- 测试：134 passed（Python）、test-ds 34/34（C11）。
+- 测试：140 passed（Python）、test-ds 34/34（C11）。
 
 ## 4. 答辩日备份检查表
 

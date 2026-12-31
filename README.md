@@ -281,7 +281,7 @@ C:\Users\13998\OneDrive\Desktop\rose-detect-dist-win\rose-console.cmd
 │   ├── preflight.py               # 运行环境预检（缺依赖时阻止启动并打印可复制的安装命令）
 │   ├── cli.py / __main__.py       # 9 个业务子命令 + console + preflight 统一入口
 ├── tests/                         # Python 单元/集成测试（data_governance 12 / traditional 16 / encoder 7 /
-│                                    #   plots 15 / cli_smoke 9 / report 8 / artifacts_integrity 7 / console 12 / preflight 10 / review_fixes 36 / demo_package 2 = 134 项）
+│                                    #   plots 15 / cli_smoke 9 / report 8 / artifacts_integrity 7 / console 12 / preflight 10 / review_fixes 36 / demo_package 2 / code_level_fixes 6 = 140 项）
 ├── scripts/
 │   ├── build.ps1 / build.sh       # Windows MinGW / Linux-WSL 构建
 │   ├── eval_improvements.py       # 叶容量扫描 + TTA/跨轨融合探针
@@ -715,7 +715,7 @@ rose-console.cmd
 | 特征库 / 查询向量二进制 | [c/src/rose_bank.c](c/src/rose_bank.c) | `FEATURE_BANK_BIN`（64 字节头 + uint32 ids + float32 features + int8 labels + uint8 splits）、`QUERY_VEC_BIN`（16 字节头 + float32），严格校验 magic/version/dtype/track/dim/文件长度 |
 | 引擎与 FW-KkNN | [c/src/rose_engine.c](c/src/rose_engine.c) | 不透明 `RoseEngine`；`rose_engine_predict_vector(engine, raw_vec, dim, k, beta, mode, result, neighbors, cap)`——参数中无路径、无真实标签；`pi_c=(N_train/(5*N_train_c))^beta`；`score=Σ pi_c/(d_r²+1e-6)`；`votes`；`dist_sum` 累加真实开方距离；三级破平：score(容差 1e-12) → dist_sum(容差 1e-12) → label id 小者 |
 | 原生测试 / A–E | [c/src/rose_tests.c](c/src/rose_tests.c)、[c/src/rose_ae.c](c/src/rose_ae.c) | 34 项测试 + A–E 手算验收 + S1/S2 快照 |
-| 原生 CLI | [c/cli/rose_engine_main.c](c/cli/rose_engine_main.c) | `test-ds / test-ae / fit-scaler / select-k / verify-equiv / predict-one / predict-batch / bench / trace-one / dump-vec / graph-analyze` + `version/help`；Windows `SetConsoleOutputCP(CP_UTF8)`、stdout/stdin 二进制模式保证 LF |
+| 原生 CLI | [c/cli/rose_engine_main.c](c/cli/rose_engine_main.c) | `test-ds / test-ae / fit-scaler / select-k / verify-equiv / predict-one / predict-batch / bench / trace-one / dump-vec / graph-analyze / cm-from-csv` + `version/help`；Windows `SetConsoleOutputCP(CP_UTF8)`、stdout/stdin 二进制模式保证 LF |
 
 ### 10.2 二进制协议常量
 
@@ -769,11 +769,12 @@ python tests\test_console.py           # Ran 12 tests ... OK (EXIT_CODE=0)
 python tests\test_preflight.py         # Ran 10 tests ... OK (EXIT_CODE=0)
 python tests\test_review_fixes.py      # Ran 36 tests ... OK (EXIT_CODE=0)
 python tests\test_demo_package.py      # Ran 2 tests ... OK (EXIT_CODE=0)
+python tests\test_code_level_fixes.py  # Ran 6 tests ... OK (EXIT_CODE=0)
 .\build\rose_engine.exe test-ds        # 34 passed, 0 failed
 .\build\rose_engine.exe test-ae --e-dist 2.0 --trace
 ```
 
-共 **134** 项 Python 测试（12 + 16 + 7 + 15 + 9 + 8 + 7 + 12 + 10 + 36 + 2；实测 `python -m pytest tests -q`：134 passed, 68 subtests passed）。完整测试日志：[artifacts/logs/python_tests.log](artifacts/logs/python_tests.log)、`artifacts/logs/test_cli_smoke.log`、`artifacts/logs/test_report.log`、`artifacts/logs/test_artifacts_integrity.log`、`artifacts/logs/test_console.log`。
+共 **140** 项 Python 测试（12 + 16 + 7 + 15 + 9 + 8 + 7 + 12 + 10 + 36 + 2 + 6；实测 `python -m pytest tests -q`：140 passed, 68 subtests passed）。完整测试日志：[artifacts/logs/python_tests.log](artifacts/logs/python_tests.log)、`artifacts/logs/test_cli_smoke.log`、`artifacts/logs/test_report.log`、`artifacts/logs/test_artifacts_integrity.log`、`artifacts/logs/test_console.log`。
 
 ### 11.2 自动验收矩阵（SPEC 11.2，11/11 PASS）
 
@@ -911,4 +912,23 @@ python tests\test_demo_package.py      # Ran 2 tests ... OK (EXIT_CODE=0)
 | 实验报告更新 | `docs/COURSE_DESIGN_REPORT.md` 新增 7.6 节；重新生成 `COURSE_DESIGN_REPORT.docx`；重建 `artifacts/report/dashboard.html` | `build_course_report_docx.py` / `build_report.py` 执行成功 |
 
 发布：PR #5 + Release `v1.2.0-course`（含 `rose-release-1.2.0-win-x64.zip`、`rose-release-1.2.0-linux-x64.tar.gz` 与 `rose-demo-win64-1.2.0.zip`）。
+
+---
+
+## 17. v1.3.0 代码级对比改进摘要（算法/框架/实现细节）
+
+对比对象与逐项 `文件:行号` 证据见 [docs/CODE_LEVEL_COMPARISON.md](docs/CODE_LEVEL_COMPARISON.md)。本轮不看子命令数量，直接读双方源码，发现并修复的代码级差距：
+
+| 差距（对方做法 → 我方旧实现） | 本轮修复 | 验证 |
+| --- | --- | --- |
+| CLI 数字解析：对方 `parse_u32_strict` 逐字符数字校验；我方 `strtoul/strtod` 接受前导空白、`+`、十六进制浮点 | `parse_u32` / `parse_int` / `parse_double_str` 改为严格解析（显式溢出检查） | `tests/test_code_level_fixes.py`；`--k ' 1'`、`--beta 0x1p0` 均被拒 |
+| CSV 列表解析：我方 `strtok` 会吞掉空项（`1,,3` → `[1,3]`）并静默截断超额项 | `split_csv_u32/double` 改为显式逗号扫描：空项/超长/超额一律报错；`verify-equiv --modes` 同 | `--ks '1,,3'`、`--modes 'linear,,balltree'` 被拒 |
+| 溢出保护：对方 `data_io.c` 与 `hash_table.c` 有 `SIZE_MAX` 守卫；我方特征库期望大小直接相乘、`hash_init` 未守卫、桶数倍增可能溢出 | `rose_bank.c` uint64 溢出守卫；`rose_hash.c hash_init` 分配守卫；`rose_engine.c` 桶数倍增守卫 | WSL CMake Release/ASan ctest 4/4 |
+| 分配失败：我方 `verify-equiv` 的 `calloc` 未判空 | 全部检查并清理返回 `ROSE_ERR_OUT_OF_MEMORY` | 同上 |
+| 工具能力：对方有 `cm-from-csv`（预测 CSV 重建混淆矩阵）；我方缺 | 新增 `rose_cm_csv` C 模块与 `cm-from-csv` 子命令（严格表头列名解析、坏行计数、误分 CSV、筛对 JSON；坏行存在时 exit 3） | 真实 predict-batch 输出：490/489/99.7959%，筛对 (4,3) → `[2423]`；`test_rose_cm_csv` ctest |
+| 框架：对方 CMake 有 CTest 5 目标 + Ubuntu/Windows CI；我方无 ctest、无 CI | `CMakeLists.txt` 新增 `include(CTest)` + 4 个 ctest 目标（version / test-ds / test-ae / cm_csv）；新增 `c/tests/test_rose_cm_csv.c` 独立单测；新增 `.github/workflows/ci.yml`（Ubuntu Release + ASan 两套 CMake/CTest） | WSL 实跑两套构建 ctest 均 4/4；Windows `build.ps1` 编译成功 |
+
+新增子命令：`cm-from-csv --pred-csv <CSV> --cm-out <CSV> [--mis-out <CSV>] [--filter-pair u,v]`；引擎子命令总数 14 → **15**。
+
+发布：PR #6 + Release `v1.3.0-course`（含 `rose-release-1.3.0-win-x64.zip`、`rose-release-1.3.0-linux-x64.tar.gz` 与 `rose-demo-win64-1.3.0.zip`）。
 
